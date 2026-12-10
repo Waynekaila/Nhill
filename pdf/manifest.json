@@ -1,0 +1,1284 @@
+{
+ "files": {
+  "README.en.pdf": {
+   "bytes": 50525,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:24+00:00",
+   "lang": "en",
+   "pdf_sha256": "c1dcbd2c98a3ef159c56bcf80122e00d138e31799eb35a725df377e14e2eb469",
+   "source": "README.en.md",
+   "source_sha256": "7f475b9eff823d86edb98570bc50da8355def7a09bae44d1ca94429a8cdb9a38",
+   "title": "Nhill 3.0"
+  },
+  "README.pdf": {
+   "bytes": 51420,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:24+00:00",
+   "lang": "fr",
+   "pdf_sha256": "0959ee362eb744060ed313a7bd853fcb443bc6c53fd0e43a8de630bd5e11f262",
+   "source": "README.md",
+   "source_sha256": "bc9223cc0e088357cd3e0cb96912879990b4c814320f9ce8a6a2f802ce3f9c29",
+   "title": "Nhill 3.0"
+  },
+  "docs/pdf/RELEASE-NOTES.pdf": {
+   "bytes": 28003,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:24+00:00",
+   "lang": "fr",
+   "pdf_sha256": "7ec970473dfb0ddcf574701221e247255128eb6d2300c299e26dc39a7638c0a2",
+   "source": "RELEASE-NOTES.md",
+   "source_sha256": "85570c01ed78018aa0cc1477d2f36e780f7b081fbbc1bf88f82c5966eeb89706",
+   "title": "Nhill 3.1.0 — notes de version / release notes"
+  },
+  "docs/pdf/en/01-technical-audit.pdf": {
+   "bytes": 64456,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:48+00:00",
+   "lang": "en",
+   "pdf_sha256": "3e1cf287a8a1cb0eca8218fedc6b68cbacc59965c71af990cba8458e8b5194fe",
+   "source": "docs/en/01-technical-audit.md",
+   "source_sha256": "6cd946a1ecf95978e4d2db0d95a9b14800e2791bf5a6c3328ff0d2e5a0fcf121",
+   "title": "Technical audit — Nhill (baseline 0.1.0, target version 2.0.0)"
+  },
+  "docs/pdf/en/02-ui-ux-audit.pdf": {
+   "bytes": 77167,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:48+00:00",
+   "lang": "en",
+   "pdf_sha256": "2df506065c976febed6c220b6bae1bb3117cc5712d49d714a537905c5cbce638",
+   "source": "docs/en/02-ui-ux-audit.md",
+   "source_sha256": "b8c8cead30a34e6845597376501bc5c0a2fa99aa9d376b8cf9d64726f7374987",
+   "title": "UI/UX audit — Nhill Business, Nhill POS, Nhill Console"
+  },
+  "docs/pdf/en/03-security-audit.pdf": {
+   "bytes": 57768,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:49+00:00",
+   "lang": "en",
+   "pdf_sha256": "dc1ee5b27415ef6d7c4a2fc916c9f8437366a7eb94fbfefeaa2541c6d8663d54",
+   "source": "docs/en/03-security-audit.md",
+   "source_sha256": "a153e29e4cae1b439064ac5d1cf8444949b76bef0401ca8f8b0059bf175211a7",
+   "title": "Security audit — Nhill 3.0.0, updated in 3.0.1"
+  },
+  "docs/pdf/en/api-reference.pdf": {
+   "bytes": 203715,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:42+00:00",
+   "lang": "en",
+   "pdf_sha256": "2b140127936cb66700a90b558e60acaed984469635ad6ecf3a2356606602b62e",
+   "source": "docs/en/api-reference.md",
+   "source_sha256": "f68d80598c90a7c9e271f564e3216139e896efa842adea6d258d1f8b31ae5c4a",
+   "title": "Nhill — API v1 reference"
+  },
+  "docs/pdf/en/build-guide.pdf": {
+   "bytes": 59461,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:49+00:00",
+   "lang": "en",
+   "pdf_sha256": "c1a6a0a5755743e4f2549c9e0364c6c0d5151484f194ebd8594e4b5386f3f235",
+   "source": "docs/en/build-guide.md",
+   "source_sha256": "32f8668097ca12c346fd00789186259afdc8d6e6ff213e5ef09a1f87eb70905e",
+   "title": "Nhill 3.0 — Build and release guide"
+  },
+  "docs/pdf/en/changelog.pdf": {
+   "bytes": 58024,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:50+00:00",
+   "lang": "en",
+   "pdf_sha256": "a9b96c25756298cdfac2c1c006c4ffeecdebee0ab732d10365d4f907f6181cc8",
+   "source": "docs/en/changelog.md",
+   "source_sha256": "38c296d1322042f183390c1ec6e6f938c6dd7a9752d017f93bf048a556caa5b8",
+   "title": "Changelog"
+  },
+  "docs/pdf/en/configuration-guide.pdf": {
+   "bytes": 61601,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:50+00:00",
+   "lang": "en",
+   "pdf_sha256": "f0b17c7cfb8fc8c81e8a8f39fbf206ec07a1397193aff0f11b54790aa5b8ba23",
+   "source": "docs/en/configuration-guide.md",
+   "source_sha256": "f2e07b623855a5a4d253148739df6cab6c78131ccfa6c600f854c77c20d9f153",
+   "title": "Nhill 3.0 — Configuration guide"
+  },
+  "docs/pdf/en/database-reference.pdf": {
+   "bytes": 453690,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:46+00:00",
+   "lang": "en",
+   "pdf_sha256": "b58e12aa12cd6fc182d8002f7cc18948e5a4dfd7062c8b6d8da53aca0d68ef1e",
+   "source": "docs/en/database-reference.md",
+   "source_sha256": "fbd132463b45b55b8dde118ae1e0df83384fd7a24f27a0f84e24a42be4d6bed6",
+   "title": "Nhill — Database reference"
+  },
+  "docs/pdf/en/database.pdf": {
+   "bytes": 38390,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:40+00:00",
+   "lang": "en",
+   "pdf_sha256": "c8f5c92775827e2533e9ad6d41a475e526118e77eccb2e4fcf62b31b8a10b40b",
+   "source": "docs/en/database.md",
+   "source_sha256": "2695c7918b4692c5900350237a693177cf358dc61506dc8c35dc34bb96043ae1",
+   "title": "Nhill 3.0 — Database component"
+  },
+  "docs/pdf/en/developer-guide.pdf": {
+   "bytes": 66718,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:50+00:00",
+   "lang": "en",
+   "pdf_sha256": "0a4fa9c78fc9b99341af66b86a46c71840e7b7d7f82d2350710f06c4d567274f",
+   "source": "docs/en/developer-guide.md",
+   "source_sha256": "8e5be88198a3d4c06c842fc4bbb88b7ab60d9ebe1a86861639da2a13a28d0f54",
+   "title": "Nhill 3.0 — Developer guide"
+  },
+  "docs/pdf/en/index.pdf": {
+   "bytes": 25690,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:39+00:00",
+   "lang": "en",
+   "pdf_sha256": "956ac797fd0cf03a81814dfb4e93e8e02307069b5c584be2aaf79014c052091f",
+   "source": "docs/en/index.md",
+   "source_sha256": "a8333299da0d7cba6ca687f5a8fc6d22e036483c9217f8dac8f05513beade519",
+   "title": "Nhill 3.0 documentation"
+  },
+  "docs/pdf/en/installation-guide.pdf": {
+   "bytes": 51646,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:51+00:00",
+   "lang": "en",
+   "pdf_sha256": "c19fbcf8b30f3fd845f05b66001435bf5158ab6e649bb41c015a33e06c5aad0d",
+   "source": "docs/en/installation-guide.md",
+   "source_sha256": "a6203318b82ffd99f785b717fc9a9b7c0588f70147aed6e87fbc13f9b206d2a9",
+   "title": "Nhill 3.0 — Installation guide"
+  },
+  "docs/pdf/en/legal-parameters.pdf": {
+   "bytes": 34455,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:52+00:00",
+   "lang": "en",
+   "pdf_sha256": "c78449759a720cd7911569f89b8a57367159a628737d13ff38706783526d6999",
+   "source": "docs/en/legal-parameters.md",
+   "source_sha256": "d366b221eb30237c442033f56660f62424dad63f11208c9145560cd281620950",
+   "title": "Nhill 3.0 legal parameters"
+  },
+  "docs/pdf/en/nhill-business.pdf": {
+   "bytes": 41846,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:46+00:00",
+   "lang": "en",
+   "pdf_sha256": "866a04ef08d9d335f3698a40e4cb4002e415dcc768437eabcb15cedb5f08b9cf",
+   "source": "docs/en/nhill-business.md",
+   "source_sha256": "de2272828ae6944e2c3b5bbe69207f44039f08094c12ae8d1f830bd7fc07add3",
+   "title": "Nhill Business 3.0 — Application guide"
+  },
+  "docs/pdf/en/nhill-console.pdf": {
+   "bytes": 32801,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:47+00:00",
+   "lang": "en",
+   "pdf_sha256": "6a3e95588d734e4becaeee015b2f55f6d1072f36eb8d542f62178ad96f3a384f",
+   "source": "docs/en/nhill-console.md",
+   "source_sha256": "d6dca8a573b5cdb6490fcf0f8de68907d0afc485dc29f015d762262400635985",
+   "title": "Nhill Console 3.0 — Operator guide"
+  },
+  "docs/pdf/en/nhill-pos.pdf": {
+   "bytes": 26354,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:47+00:00",
+   "lang": "en",
+   "pdf_sha256": "649139649afefe7c7c14dc36460480861aadeb73d80d59c357c4ea8cadff2028",
+   "source": "docs/en/nhill-pos.md",
+   "source_sha256": "fd4032ec0b79e0add43e7c8825258770d337a9050a9fda3c3c623f64f61e1b89",
+   "title": "Nhill POS 3.0 — Till guide"
+  },
+  "docs/pdf/en/security.pdf": {
+   "bytes": 42356,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:52+00:00",
+   "lang": "en",
+   "pdf_sha256": "5d6a6931b4be92921bbfb1cc49b2f59e6c64cd9ea3fdf0102bf5138060b8eab4",
+   "source": "docs/en/security.md",
+   "source_sha256": "2e28f49326aa247d53bcecbba4e2ab9affeccb1452f2ca5a3866ced6ecc39bc9",
+   "title": "Nhill 3.0 — Security"
+  },
+  "docs/pdf/en/server.pdf": {
+   "bytes": 40617,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:40+00:00",
+   "lang": "en",
+   "pdf_sha256": "e5758acf4141d1ab20fa8e880c0669702282fcb8d765be8b9fdb28255e5a0b84",
+   "source": "docs/en/server.md",
+   "source_sha256": "27fa4b0cec2c3e23328d747b8c262a212ed907a824f164779a16dd5a72335907",
+   "title": "Nhill Server 3.0 — Server component"
+  },
+  "docs/pdf/en/user-guide.pdf": {
+   "bytes": 26027,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:52+00:00",
+   "lang": "en",
+   "pdf_sha256": "a91d4caff6e066a9ae6cca674cf2f4d5eef3a9e25f71844f515b4403e656c54c",
+   "source": "docs/en/user-guide.md",
+   "source_sha256": "6a6e926340439dd3714303831cb08cc4820803cafbbd61f720731eabebde109a",
+   "title": "Nhill 3.0 — User guide"
+  },
+  "docs/pdf/en/validation-report.pdf": {
+   "bytes": 92906,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:53+00:00",
+   "lang": "en",
+   "pdf_sha256": "e57208a580074c4b8e8309d645265e3000138645c18378a9c78fec65da6ff817",
+   "source": "docs/en/validation-report.md",
+   "source_sha256": "88e7b2975c02592dde1de8cd01fca6d1f8390c266b58a2f0573085aa85b1bf74",
+   "title": "Validation report — Nhill 3.1.0"
+  },
+  "docs/pdf/en/vps-deployment-hostinger.pdf": {
+   "bytes": 74050,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:51+00:00",
+   "lang": "en",
+   "pdf_sha256": "079cbdc829d9084918ada4d08cb5b25eb58982e055ac8ff05b558fe0c61be405",
+   "source": "docs/en/vps-deployment-hostinger.md",
+   "source_sha256": "2b114d2ffba736489fc9dd45b5cf343d034fedaca7eeaf1feca17606feec8f35",
+   "title": "Deploying Nhill Server on a Hostinger VPS (France)"
+  },
+  "docs/pdf/en/website-compliance-matrix.pdf": {
+   "bytes": 52502,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:52+00:00",
+   "lang": "en",
+   "pdf_sha256": "6e97fc74c7d41f1903c0800de92f7f38de9185a7f0304a017b9bf03b4b2d4a4e",
+   "source": "docs/en/website-compliance-matrix.md",
+   "source_sha256": "cda502e7ddf774a01717cc641f61ca35ef89864f9f5813ac45fb2a39b445318a",
+   "title": "Compliance matrix: marketing website and application (3.0.0)"
+  },
+  "docs/pdf/en/website.pdf": {
+   "bytes": 87938,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:54+00:00",
+   "lang": "en",
+   "pdf_sha256": "2bffafc49f6868811da422a8a18c104d7539fe4100fcc4c9bfe11169b10e6c99",
+   "source": "website/README.en.md",
+   "source_sha256": "f22ef2722394bc48bf845f35beefd7d90f660fc4e8c889084a739cc23969490a",
+   "title": "Nhill website — deployment and database"
+  },
+  "docs/pdf/fr/01-audit-technique.pdf": {
+   "bytes": 66546,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:33+00:00",
+   "lang": "fr",
+   "pdf_sha256": "f473ff491993d0c025fbc64c9859490019d185401dff23ea3bc4d46d23432c30",
+   "source": "docs/fr/01-audit-technique.md",
+   "source_sha256": "eac4578ea833ea4f8872702ba7da0a35100ec8de8cb553e28fb57b7b94234ddf",
+   "title": "Audit technique — Nhill (base 0.1.0, version cible 2.0.0)"
+  },
+  "docs/pdf/fr/02-audit-ui-ux.pdf": {
+   "bytes": 80220,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:34+00:00",
+   "lang": "fr",
+   "pdf_sha256": "292953b9b65934c7b65b58c79a53f26c47fd0f354f1dcfb743a6f877bac10fcf",
+   "source": "docs/fr/02-audit-ui-ux.md",
+   "source_sha256": "7a0d1a6dfbd32cc44446ebc4530f5ffc937cc6f7be8c17f56049c23687ab99b1",
+   "title": "Audit UI/UX — Nhill Business, Nhill POS, Nhill Console"
+  },
+  "docs/pdf/fr/03-audit-securite.pdf": {
+   "bytes": 60500,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:34+00:00",
+   "lang": "fr",
+   "pdf_sha256": "aadab10bef5f76e94885ea1c9198f6cffe2bf63c559c0f029769311e788eb52e",
+   "source": "docs/fr/03-audit-securite.md",
+   "source_sha256": "d43f325d26c9c8e39a1d2ae8315874caf74d4b3dc5193efacb077756bae13e28",
+   "title": "Audit de sécurité — Nhill 3.0.0, mis à jour en 3.0.1"
+  },
+  "docs/pdf/fr/base-de-donnees.pdf": {
+   "bytes": 39722,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:25+00:00",
+   "lang": "fr",
+   "pdf_sha256": "a1f111edd3ab0233786aa50e526e31b3760246af41f78a2b3a95fb1a3e13ab71",
+   "source": "docs/fr/base-de-donnees.md",
+   "source_sha256": "e7fc81998cc474f5c6730cc94631a002ef1919aa5fccf8500370ef8175be1a37",
+   "title": "Nhill 3.0 — Composant base de données"
+  },
+  "docs/pdf/fr/changelog.pdf": {
+   "bytes": 60607,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:34+00:00",
+   "lang": "fr",
+   "pdf_sha256": "0ef0a8ca6836ced238e9f49cd7c5841090043d69531f40695eb201de5195bcaa",
+   "source": "docs/fr/changelog.md",
+   "source_sha256": "d8031cf7bf73ae99d47426627c993e26ef866c80f3d90c6a684c0e5c30a79eea",
+   "title": "Journal des modifications"
+  },
+  "docs/pdf/fr/deploiement-vps-hostinger.pdf": {
+   "bytes": 75900,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:37+00:00",
+   "lang": "fr",
+   "pdf_sha256": "64baec61fd6336f2315a3ab93783d18b3b17071c6977bff86a4ba850cf26571e",
+   "source": "docs/fr/deploiement-vps-hostinger.md",
+   "source_sha256": "34e803ea344846d14f040187c56c06f3f05dc7f465bfc0673990ceda44f67a69",
+   "title": "Déploiement de Nhill Server sur un VPS Hostinger (France)"
+  },
+  "docs/pdf/fr/guide-compilation.pdf": {
+   "bytes": 60565,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:35+00:00",
+   "lang": "fr",
+   "pdf_sha256": "f2399df99f4d66f9ff57a07eb5b9ab61260452ca3ea9ed66cb3383495493d01b",
+   "source": "docs/fr/guide-compilation.md",
+   "source_sha256": "f53c99fc705f5e34e98a3a32f52bbca2c94cc56f65d685e482431430fca00aff",
+   "title": "Nhill 3.0 — Guide de compilation et de livraison"
+  },
+  "docs/pdf/fr/guide-configuration.pdf": {
+   "bytes": 64429,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:35+00:00",
+   "lang": "fr",
+   "pdf_sha256": "ebe230762a34a252d2cb387185e84aefb67e263108c40e862cda8bc281374027",
+   "source": "docs/fr/guide-configuration.md",
+   "source_sha256": "b82699ff3e3aec63d18790041e93c6f6b275a92b5a03bb9718e6581dc8c65c25",
+   "title": "Nhill 3.0 — Guide de configuration"
+  },
+  "docs/pdf/fr/guide-developpement.pdf": {
+   "bytes": 68042,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:36+00:00",
+   "lang": "fr",
+   "pdf_sha256": "1c294ec1fb5af62702af47966c8b0217e162bd6f4743f17693a4dd4998cf0a68",
+   "source": "docs/fr/guide-developpement.md",
+   "source_sha256": "9687f9104df3f9ae1ad7f5567632639144232645260474c4215f1a011b283da8",
+   "title": "Nhill 3.0 — Guide du développeur"
+  },
+  "docs/pdf/fr/guide-installation.pdf": {
+   "bytes": 53493,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:36+00:00",
+   "lang": "fr",
+   "pdf_sha256": "85ea85d69e76c6f7bbf8990f4e357a3f25e0e9fff448db0b1ee6087e680aee01",
+   "source": "docs/fr/guide-installation.md",
+   "source_sha256": "526c0d362d2cb618dd23dd2b8f3adfc837e237957250f2be283c8387c47c8d6f",
+   "title": "Nhill 3.0 — Guide d'installation"
+  },
+  "docs/pdf/fr/guide-utilisateur.pdf": {
+   "bytes": 27101,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:37+00:00",
+   "lang": "fr",
+   "pdf_sha256": "1de63545be74c4778632ce5d4b37225e10629df56652c47c73ca661380bc2cd1",
+   "source": "docs/fr/guide-utilisateur.md",
+   "source_sha256": "51a052b39a9b834c5427c482e71f4bf100dec8b9512c70b895d260edb393c2a7",
+   "title": "Nhill 3.0 — Guide utilisateur"
+  },
+  "docs/pdf/fr/index.pdf": {
+   "bytes": 26820,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:24+00:00",
+   "lang": "fr",
+   "pdf_sha256": "96c0ec715cae1de683e2a077e2c251700228142e330fb81e75623e4d9676a253",
+   "source": "docs/fr/index.md",
+   "source_sha256": "7fb4e6b1104fabc6dccc2cb4dcd6f78fb2e25a05e26964c30c86ffeb75af110e",
+   "title": "Documentation de Nhill 3.0"
+  },
+  "docs/pdf/fr/licences-dependances.pdf": {
+   "bytes": 32249,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:32+00:00",
+   "lang": "fr",
+   "pdf_sha256": "102144278a22d6942de129c414da6063de5767e97f9b2bf3b373eb83e25ab95c",
+   "source": "docs/licences-dependances.md",
+   "source_sha256": "467122aba5fb60d8d10db067ea3835f541ae3517f5f6aee960a5c6040ff06d46",
+   "title": "Dépendances et licences (Nhill 3.0)"
+  },
+  "docs/pdf/fr/matrice-conformite-site.pdf": {
+   "bytes": 54036,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:37+00:00",
+   "lang": "fr",
+   "pdf_sha256": "af1eab988511d6f6eff762bcfe5aa52bb9441035500dc63ffe66e15fc892253f",
+   "source": "docs/fr/matrice-conformite-site.md",
+   "source_sha256": "20409bcbbb111caabc0981553739ed3675fe09af0f909dd186fc97ca90465bfe",
+   "title": "Matrice de conformité : site vitrine et application (3.0.0)"
+  },
+  "docs/pdf/fr/nhill-business.pdf": {
+   "bytes": 43405,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:32+00:00",
+   "lang": "fr",
+   "pdf_sha256": "4abdd02cf832da082d04e000c7ffd0951a958b1e20f811420deda618574cb66b",
+   "source": "docs/fr/nhill-business.md",
+   "source_sha256": "4cea7e67d971d6957ac8eb4d0102e08ddc26e2de2205013e639903b32bd7e4ee",
+   "title": "Nhill Business 3.0 — Guide de l'application"
+  },
+  "docs/pdf/fr/nhill-console.pdf": {
+   "bytes": 33984,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:32+00:00",
+   "lang": "fr",
+   "pdf_sha256": "3bac4cf958ccc65063bdc9f9a88ef500f0e558929d4df2dfc94bc67aeec0a855",
+   "source": "docs/fr/nhill-console.md",
+   "source_sha256": "82735af4e3208ca455cddae811198263b15bec0205468cba48dbe361f940033e",
+   "title": "Nhill Console 3.0 — Guide de l'exploitant"
+  },
+  "docs/pdf/fr/nhill-pos.pdf": {
+   "bytes": 27267,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:32+00:00",
+   "lang": "fr",
+   "pdf_sha256": "d96a4834132c9ef823882fcffefa26cd6b440a35c488cc35f3e5d779c12669b5",
+   "source": "docs/fr/nhill-pos.md",
+   "source_sha256": "b5fdb9cdf165fcd26c797fe99d70fc8e2ccd4e33da1b695afac5a2407d3fe9d9",
+   "title": "Nhill POS 3.0 — Guide de la caisse"
+  },
+  "docs/pdf/fr/parametres-legaux.pdf": {
+   "bytes": 35851,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:37+00:00",
+   "lang": "fr",
+   "pdf_sha256": "f3fa9327bc349e68dd8a2283cc432d8ea33ab4f9409a456f056044394cd63e85",
+   "source": "docs/fr/parametres-legaux.md",
+   "source_sha256": "5d7d7beef0586e9ee5a84f2168b6dede7850fe5a122f0dc21665d2dd800f9a48",
+   "title": "Paramètres légaux de Nhill 3.0"
+  },
+  "docs/pdf/fr/rapport-validation.pdf": {
+   "bytes": 97146,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:38+00:00",
+   "lang": "fr",
+   "pdf_sha256": "41b35872f0fb3b7bf59348ed3b1d18f20537d626d93fa66fb7f969e48565be81",
+   "source": "docs/fr/rapport-validation.md",
+   "source_sha256": "2623e157a426e959a6e87460b3505635f8df8aa81300e1808776d8a2e1aec5f5",
+   "title": "Rapport de validation — Nhill 3.1.0"
+  },
+  "docs/pdf/fr/reference-api.pdf": {
+   "bytes": 208308,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:27+00:00",
+   "lang": "fr",
+   "pdf_sha256": "cb1c69bdfe0eef61bc266ff290b0a3daec1a1fa69b2ad0e6b05d7cc6f62a2ac7",
+   "source": "docs/fr/reference-api.md",
+   "source_sha256": "62c417f88ca6692f0e6fdfb5a174f96c0c200f2f1709b58d8c06798f15eb26db",
+   "title": "Nhill — Référence de l'API v1"
+  },
+  "docs/pdf/fr/reference-base-de-donnees.pdf": {
+   "bytes": 455099,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:31+00:00",
+   "lang": "fr",
+   "pdf_sha256": "83b69a5d2fcaa206a802aec98e3e5d8136898e3e73921286c29e563c52ff2324",
+   "source": "docs/fr/reference-base-de-donnees.md",
+   "source_sha256": "e24475e8a24eb4eebd7c38d15f23c1e2251e3dc6764c2d7123efdf1977a18ee2",
+   "title": "Nhill — Référence de la base de données"
+  },
+  "docs/pdf/fr/securite.pdf": {
+   "bytes": 45246,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:39+00:00",
+   "lang": "fr",
+   "pdf_sha256": "ed331df72712612a4e5f826283da4f069a50dca53751deecbac1dca217d84b79",
+   "source": "docs/fr/securite.md",
+   "source_sha256": "9cfeeb161e11ad407204032b94d023604a3998a63e3203a9088884c8e95959e6",
+   "title": "Nhill 3.0 — Sécurité"
+  },
+  "docs/pdf/fr/serveur.pdf": {
+   "bytes": 41534,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:25+00:00",
+   "lang": "fr",
+   "pdf_sha256": "9ec405619ea8b9cf548696ee4008948dd9975c0818e153e1af1736b0c591b7b7",
+   "source": "docs/fr/serveur.md",
+   "source_sha256": "e5686212f7e895e32948cca1db2c37ee9a6b30588232c2cd1c7e4fffdfe37ec5",
+   "title": "Nhill Server 3.0 — Composant serveur"
+  },
+  "docs/pdf/fr/site-vitrine.pdf": {
+   "bytes": 91749,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:39+00:00",
+   "lang": "fr",
+   "pdf_sha256": "f52c13ccbc0a278b1d51d35124a5822ac99328800a46fa6f33a544fdef302902",
+   "source": "website/README.md",
+   "source_sha256": "55b4e3dc3e0c332b6a3cdb6df8304af276760bff6dc89b34684cdd6334d1621c",
+   "title": "Site vitrine Nhill — mise en service et base de données"
+  },
+  "legal/pdf/en/00-legal-research.pdf": {
+   "bytes": 67249,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:58+00:00",
+   "lang": "en",
+   "pdf_sha256": "0e26eeff1efbcbe4555e799b01321272df4bc90cfc61871940734a014f1c8403",
+   "source": "legal/en/00-legal-research.md",
+   "source_sha256": "b90d9d0569ddabfcc934bdebe45447a50815144a859dc3edc30944da933a76d8",
+   "title": "Legal research — Nhill in the Democratic Republic of the Congo"
+  },
+  "legal/pdf/en/01-terms-of-use.pdf": {
+   "bytes": 29213,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:58+00:00",
+   "lang": "en",
+   "pdf_sha256": "fdbf6f22f9a2a8cfbb70e71bc7d3fc40111ecce300def097390077a80c78996d",
+   "source": "legal/en/01-terms-of-use.md",
+   "source_sha256": "f52c62cef1d4553662e70b896085e4130de955afabdb19d0f1cfc04c7193302e",
+   "title": "01 — Terms of use"
+  },
+  "legal/pdf/en/02-saas-terms-of-service.pdf": {
+   "bytes": 29620,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:59+00:00",
+   "lang": "en",
+   "pdf_sha256": "06a08f0a854a2261c545eecc8946fc71befe234797b3b3685bd4a8bc99d454e8",
+   "source": "legal/en/02-saas-terms-of-service.md",
+   "source_sha256": "d311c087593b38ebb947664e1f5558aa381b0e54e577a2210535c20987d4eebe",
+   "title": "02 — Terms of service (a business's subscription)"
+  },
+  "legal/pdf/en/03-privacy-policy.pdf": {
+   "bytes": 31096,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:59+00:00",
+   "lang": "en",
+   "pdf_sha256": "f2733a0f7d0137c84a04b79f9232ed73bd87fdac581768f09241e095967733a4",
+   "source": "legal/en/03-privacy-policy.md",
+   "source_sha256": "7e12c55eb0db862934604235c19f2fd50cf046f77904b3884a4a3f94c5517867",
+   "title": "03 — Privacy policy"
+  },
+  "legal/pdf/en/04-cookie-policy.pdf": {
+   "bytes": 18506,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:59+00:00",
+   "lang": "en",
+   "pdf_sha256": "05252947d29fa80df692b8364751cc14c5baeff29b1330324607ac8a5c9cd469",
+   "source": "legal/en/04-cookie-policy.md",
+   "source_sha256": "1ed33d356ec0fb5c800c283acee245d702960a3496a5d604aa070fcd982f674b",
+   "title": "04 — Cookie and tracker policy (marketing website)"
+  },
+  "legal/pdf/en/05-legal-notice.pdf": {
+   "bytes": 20493,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:59+00:00",
+   "lang": "en",
+   "pdf_sha256": "1a848847fda81127603c2fb392ac810db6359aaf20f2774e8701c7c2f584ebf8",
+   "source": "legal/en/05-legal-notice.md",
+   "source_sha256": "e0d637ffe4c77f9617ed08241dc819352a01f7561103025c73c70b72c9f9bdc7",
+   "title": "05 — Legal notice (marketing website)"
+  },
+  "legal/pdf/en/06-data-processing-agreement.pdf": {
+   "bytes": 24197,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:59+00:00",
+   "lang": "en",
+   "pdf_sha256": "1dd1c17a6e8ce545ed9a78994335033f44f900a393b576ea04892f24356fe614",
+   "source": "legal/en/06-data-processing-agreement.md",
+   "source_sha256": "55a176441e33f5a2880962728cfaefc2502f83571e04ffcf325b5b867141df0b",
+   "title": "06 — Data processing agreement"
+  },
+  "legal/pdf/en/07-service-commitment.pdf": {
+   "bytes": 20482,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:59+00:00",
+   "lang": "en",
+   "pdf_sha256": "5d7e6690d79bd2f57fd4558de60535f14cfea4ccf1c61bcc0cae6488a4999f88",
+   "source": "legal/en/07-service-commitment.md",
+   "source_sha256": "9eea190e96299b1448290acf500c0883bdefb06fb3b5e8efac7ddc2309d4c169",
+   "title": "07 — Service commitment"
+  },
+  "legal/pdf/en/07-service-level-agreement.pdf": {
+   "bytes": 36162,
+   "engine": "playwright",
+   "generated": "2026-10-28T09:06:24+00:00",
+   "lang": "en",
+   "pdf_sha256": "b17c239b975245fa1b9fe4992b8e770e5da1b5308e1bf820868d0e6b26d98a41",
+   "source": "legal/en/07-service-level-agreement.md",
+   "source_sha256": "551664616643c697b27b287639aaf14884b8fc258dddf09a1a40b7e60b23b54e",
+   "title": "07 — Service level agreement (SLA)"
+  },
+  "legal/pdf/en/08-acceptable-use-policy.pdf": {
+   "bytes": 16406,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:59+00:00",
+   "lang": "en",
+   "pdf_sha256": "1fe3e5dcaab8ad3218e2a08d1ad5b331e427c5938906d2a49992442b9a9c6153",
+   "source": "legal/en/08-acceptable-use-policy.md",
+   "source_sha256": "a0e3af7f2d2005b6585b9f471df9d64a44ab93dad70e493101f06de8188e671c",
+   "title": "08 — Acceptable use policy"
+  },
+  "legal/pdf/en/09-assisted-trial-terms.pdf": {
+   "bytes": 24243,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:00+00:00",
+   "lang": "en",
+   "pdf_sha256": "a7623bd0de1f0e3b9daae8dc32ffd110c0980cefdb3c9adb09209c6ee27a6e49",
+   "source": "legal/en/09-assisted-trial-terms.md",
+   "source_sha256": "fdec22814935eae67482ecb2c873d3ccf73627139c3334c6d85957e54e2a62c1",
+   "title": "09 — Assisted free trial terms"
+  },
+  "legal/pdf/en/09-pilot-programme-agreement.pdf": {
+   "bytes": 45281,
+   "engine": "playwright",
+   "generated": "2026-10-28T09:06:26+00:00",
+   "lang": "en",
+   "pdf_sha256": "83349d7262b0341fde76bdd3ec007dc239c06b8ce6a6fd3b9701f1e378c0c5e5",
+   "source": "legal/en/09-pilot-programme-agreement.md",
+   "source_sha256": "7bf76a294d1f4fb9da90c99ad843ce4295584a3ac5c9ad709846688914e42227",
+   "title": "09 — Pilot programme agreement"
+  },
+  "legal/pdf/en/10-partnership-agreement.pdf": {
+   "bytes": 25085,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:00+00:00",
+   "lang": "en",
+   "pdf_sha256": "ba180c96c3a3634f520d5d909cbc28839c601592a6c27b18d8d7989c0561f7ad",
+   "source": "legal/en/10-partnership-agreement.md",
+   "source_sha256": "f2cd9f16487f7f374e2aea17a308829065d9757ef3006ecca57390c301945572",
+   "title": "10 — General partnership terms"
+  },
+  "legal/pdf/en/11-non-disclosure-agreement.pdf": {
+   "bytes": 20206,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:00+00:00",
+   "lang": "en",
+   "pdf_sha256": "89bc8592d776d6ab885fdb13b0bd33257b23c6dd5976acbd5edabe7873768683",
+   "source": "legal/en/11-non-disclosure-agreement.md",
+   "source_sha256": "8a50e3d2c79f062d01d37833d83ea37f8637c4c1bf4c61dcde8e64a938b709e9",
+   "title": "11 — Non-disclosure agreement"
+  },
+  "legal/pdf/en/12-application-licence.pdf": {
+   "bytes": 21372,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:00+00:00",
+   "lang": "en",
+   "pdf_sha256": "7a05ec66e149d0a184b8c1df2081f3ac7563dc6142d12ad94604a7da83753fdc",
+   "source": "legal/en/12-application-licence.md",
+   "source_sha256": "365ce7ccf29897a1dbccada185968054ae2243e88201cc43b461be8dac5c708a",
+   "title": "12 — Nhill application licence"
+  },
+  "legal/pdf/en/13-security-policy.pdf": {
+   "bytes": 24841,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:00+00:00",
+   "lang": "en",
+   "pdf_sha256": "c94096f564c5e50ab4c4a78c28f85ee6f7c035422a208a1eb465fee295ce2b48",
+   "source": "legal/en/13-security-policy.md",
+   "source_sha256": "cb6d72dab252b8ba24a24cb5378cb760fb558a9237d599229b45e975e59a5ecb",
+   "title": "13 — Information security policy (public summary)"
+  },
+  "legal/pdf/en/14-data-breach-procedure.pdf": {
+   "bytes": 26382,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:00+00:00",
+   "lang": "en",
+   "pdf_sha256": "988e7c77ac6201e501c209902efbcae2f6658732966b96cd3016f358cacf6045",
+   "source": "legal/en/14-data-breach-procedure.md",
+   "source_sha256": "c3c7ace1052d7c74175c89ff3481744345c295e88d4dc6be2fa429aba0b095f2",
+   "title": "14 — Data breach procedure"
+  },
+  "legal/pdf/en/15-retention-policy.pdf": {
+   "bytes": 29005,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:00+00:00",
+   "lang": "en",
+   "pdf_sha256": "65f263cc41a11034a20461576faa6492113463369b77e20f72f740891367ab5a",
+   "source": "legal/en/15-retention-policy.md",
+   "source_sha256": "b0a2f118abf5376fe1a671cf26e8444c05635b32532f96044514f177fe4889c7",
+   "title": "15 — Data retention and deletion policy"
+  },
+  "legal/pdf/en/16-marketing-consent.pdf": {
+   "bytes": 26283,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:01+00:00",
+   "lang": "en",
+   "pdf_sha256": "bb1b8a09f6cbecc87367b01b74088bbe90f621c111f9c97ba561b055e899f356",
+   "source": "legal/en/16-marketing-consent.md",
+   "source_sha256": "164cd2c0e026a5ac7705b0616801dd6c9071abb9d90dc056a1b5472f662679b1",
+   "title": "16 — Consent form and register for news"
+  },
+  "legal/pdf/en/17-staff-notice.pdf": {
+   "bytes": 20025,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:01+00:00",
+   "lang": "en",
+   "pdf_sha256": "dac51d7ea070efe592a6392aafe13dcce1a0a8992255243cafc529cb04d36918",
+   "source": "legal/en/17-staff-notice.md",
+   "source_sha256": "223c901765db85395d5b44f47d9e242178a213ae8323395010fa34273c9c9407",
+   "title": "17 — Staff information notice (Nhill activity log)"
+  },
+  "legal/pdf/en/18-processing-register.pdf": {
+   "bytes": 30215,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:01+00:00",
+   "lang": "en",
+   "pdf_sha256": "94d9883a5df05363d4d9eebb7de54bcc3c14eb8b2113cd1552015cfc6a392f1b",
+   "source": "legal/en/18-processing-register.md",
+   "source_sha256": "de2ce9f9728771b4b148746ae9d9da78f3addcd53886c532c4c69f662b7e8123",
+   "title": "18 — Record of processing activities (Nhill Solution)"
+  },
+  "legal/pdf/en/19-data-subject-request.pdf": {
+   "bytes": 27853,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:01+00:00",
+   "lang": "en",
+   "pdf_sha256": "63850e135e763419e7a70a0b51182c815b9c9cc67ae848d01880056fae255f6f",
+   "source": "legal/en/19-data-subject-request.md",
+   "source_sha256": "88011f129d4145f0396e6d40bfeb988bf4d6b78c3e6030d58375f27d91b179c3",
+   "title": "19 — Personal data rights request form"
+  },
+  "legal/pdf/en/20-testimonial-image-consent.pdf": {
+   "bytes": 29829,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:01+00:00",
+   "lang": "en",
+   "pdf_sha256": "acfec7822cec5dd09825e2fc32f978a053542052d1e88bf9b88cd062bbd813c9",
+   "source": "legal/en/20-testimonial-image-consent.md",
+   "source_sha256": "6c46535c3a78242a87f80af14308e306452d2aa2fca0deb09a772fd654281a2f",
+   "title": "20 — Consent to use a name, testimonial or image"
+  },
+  "legal/pdf/fr/00-recherche-juridique.pdf": {
+   "bytes": 71119,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:54+00:00",
+   "lang": "fr",
+   "pdf_sha256": "d1ef3309789937c562ee1584621248df9369c9ac2c3b67c4162ea92075718552",
+   "source": "legal/fr/00-recherche-juridique.md",
+   "source_sha256": "90e2d2a887737b15fa29184a2df943da23a5a995b8017ac2ed0dde0da09312ab",
+   "title": "Recherche juridique — Nhill en République démocratique du Congo"
+  },
+  "legal/pdf/fr/01-conditions-generales-utilisation.pdf": {
+   "bytes": 30497,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:55+00:00",
+   "lang": "fr",
+   "pdf_sha256": "b7adce305f253618e1978d0313cc56e2a735bd40a2be944d1fd366df1c5611f8",
+   "source": "legal/fr/01-conditions-generales-utilisation.md",
+   "source_sha256": "c74b68c1cdb101ac1adb69a7f3c0bb23b1a117feb614e8833d4a6f4da8866f62",
+   "title": "01 — Conditions générales d'utilisation (CGU)"
+  },
+  "legal/pdf/fr/02-conditions-service-saas.pdf": {
+   "bytes": 31006,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:55+00:00",
+   "lang": "fr",
+   "pdf_sha256": "147069d8f5a65c78ea100d6cffbf50df6a9b19d28506f831efae3057e6250913",
+   "source": "legal/fr/02-conditions-service-saas.md",
+   "source_sha256": "d6dd783e216c01a6f0fa6652d1d41f90c3bd80faa81feabcca2712a5bd914411",
+   "title": "02 — Conditions de service (abonnement d'un établissement)"
+  },
+  "legal/pdf/fr/03-politique-confidentialite.pdf": {
+   "bytes": 31899,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:55+00:00",
+   "lang": "fr",
+   "pdf_sha256": "40760ced223f072c8588dd36ac7ba7d17904f484c7520b8c4a0c5743b7578f7a",
+   "source": "legal/fr/03-politique-confidentialite.md",
+   "source_sha256": "4c287f9960bda724ed45ce66084b92f7dc7198ddf263f39499b29079a6214894",
+   "title": "03 — Politique de confidentialité"
+  },
+  "legal/pdf/fr/04-politique-cookies.pdf": {
+   "bytes": 18794,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:55+00:00",
+   "lang": "fr",
+   "pdf_sha256": "e4c3e40e76695e101b75cb6672f9fdb251adbb6fce3592904d2ef09dafcb3bff",
+   "source": "legal/fr/04-politique-cookies.md",
+   "source_sha256": "1be0dc464d1ba6354b3769848a1b1858bca080e6f27cb93306ac47812dcb4a46",
+   "title": "04 — Politique relative aux cookies et traceurs (site vitrine)"
+  },
+  "legal/pdf/fr/05-mentions-legales.pdf": {
+   "bytes": 20750,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:55+00:00",
+   "lang": "fr",
+   "pdf_sha256": "fd7076d947b0d2ba45b243f750a8b6006e42516c59c5d097b5c4ff042227af18",
+   "source": "legal/fr/05-mentions-legales.md",
+   "source_sha256": "a899354303a879749b7e68b05f51eab6cbabf1c5d642f63296ba8939d108028d",
+   "title": "05 — Mentions légales (site vitrine)"
+  },
+  "legal/pdf/fr/06-accord-traitement-donnees.pdf": {
+   "bytes": 26468,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:55+00:00",
+   "lang": "fr",
+   "pdf_sha256": "81bfd5d87f0b81a047ff233b88652edb130495c7cbce886740522a6c520d7a76",
+   "source": "legal/fr/06-accord-traitement-donnees.md",
+   "source_sha256": "6aeb5d86a9c32f11b17b2287889adfca30145ec993fa86359676bae832c91640",
+   "title": "06 — Accord de traitement des données (sous-traitance)"
+  },
+  "legal/pdf/fr/07-engagement-de-service.pdf": {
+   "bytes": 20806,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:55+00:00",
+   "lang": "fr",
+   "pdf_sha256": "3ea5bdff4cebcbee1ad045fd0c4c7654e4916c6ed4403b5bf373e7b75893594d",
+   "source": "legal/fr/07-engagement-de-service.md",
+   "source_sha256": "4fec99b9e13445bbe48da7c42b62fe942b5e32ac288417a7eb6d3d61697c0881",
+   "title": "07 — Engagement de service"
+  },
+  "legal/pdf/fr/07-engagement-niveau-service.pdf": {
+   "bytes": 36431,
+   "engine": "playwright",
+   "generated": "2026-10-28T09:06:11+00:00",
+   "lang": "fr",
+   "pdf_sha256": "3106ae71b469420d2c5c9034395b544ba4e7bb2882a3e96bcd12dff9dfe50d9d",
+   "source": "legal/fr/07-engagement-niveau-service.md",
+   "source_sha256": "d087fea97f81a81f54795f93bd61e1043ca84b4be197922fa466ce06b10cfaf2",
+   "title": "07 — Engagement de niveau de service (SLA)"
+  },
+  "legal/pdf/fr/08-politique-utilisation-acceptable.pdf": {
+   "bytes": 16733,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:56+00:00",
+   "lang": "fr",
+   "pdf_sha256": "87b979d8a3bad59c0b3691c14df2f09cb57601454b02c24e7fae7c64ee91f68d",
+   "source": "legal/fr/08-politique-utilisation-acceptable.md",
+   "source_sha256": "ae9397631f168511afb9bdf9cf0043e868add05038b9a40f0ed6be9ff3e9a53b",
+   "title": "08 — Politique d'utilisation acceptable"
+  },
+  "legal/pdf/fr/09-conditions-essai-accompagne.pdf": {
+   "bytes": 24125,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:56+00:00",
+   "lang": "fr",
+   "pdf_sha256": "a551dab65a16054e825d7238fc9a63f8518d7e295853a4819f531b5ee2ec700d",
+   "source": "legal/fr/09-conditions-essai-accompagne.md",
+   "source_sha256": "d1445d6d334dfaddce4ebbafcb15444bf3af8d0db20c0ccdb91dba268f2865df",
+   "title": "09 — Conditions de l'essai gratuit accompagné"
+  },
+  "legal/pdf/fr/09-convention-programme-pilote.pdf": {
+   "bytes": 46500,
+   "engine": "playwright",
+   "generated": "2026-10-28T09:06:12+00:00",
+   "lang": "fr",
+   "pdf_sha256": "ea8083099e590172e0e7a1003f22c3d5ba0646ef312129c6fc903a83a8c66689",
+   "source": "legal/fr/09-convention-programme-pilote.md",
+   "source_sha256": "c42a5bb39d59e0e2907fd351ce7a541a9644f77f7fae2f6d7c609366bb437c1b",
+   "title": "09 — Convention de programme pilote"
+  },
+  "legal/pdf/fr/10-contrat-partenariat.pdf": {
+   "bytes": 25504,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:56+00:00",
+   "lang": "fr",
+   "pdf_sha256": "39a666212f397e4c1f8e13bdef1c3877f95690064362fd998f5d3d5f5fa28cb5",
+   "source": "legal/fr/10-contrat-partenariat.md",
+   "source_sha256": "8b4da72441f88829004c91a17f8130a027a9938c6d2618372538b4db005bfd68",
+   "title": "10 — Conditions générales de partenariat"
+  },
+  "legal/pdf/fr/11-accord-confidentialite.pdf": {
+   "bytes": 20290,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:56+00:00",
+   "lang": "fr",
+   "pdf_sha256": "e5fb9ea7230c8d195003168b4b76ab3901c23848c1fa88946f7c439655eb3761",
+   "source": "legal/fr/11-accord-confidentialite.md",
+   "source_sha256": "3b72e914441aa7636d43815a6fccab889cca491c558b6d8674f583d3ecc2157e",
+   "title": "11 — Accord de confidentialité"
+  },
+  "legal/pdf/fr/12-licence-applications.pdf": {
+   "bytes": 21686,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:56+00:00",
+   "lang": "fr",
+   "pdf_sha256": "9d6437a1f6a21b0990897283df5b7e865cd1a98c2256ce4d4f7123fa439520b8",
+   "source": "legal/fr/12-licence-applications.md",
+   "source_sha256": "671a0a5cd5ad82b5b2203093529d8ef30e5abc4136f7fdb76fa46142aaa80b7b",
+   "title": "12 — Licence d'utilisation des applications Nhill"
+  },
+  "legal/pdf/fr/13-politique-securite.pdf": {
+   "bytes": 25558,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:56+00:00",
+   "lang": "fr",
+   "pdf_sha256": "349ea47ae2ec5e9bb89e30f0d5287f0038611115df562c3ac8bc007bd2021da4",
+   "source": "legal/fr/13-politique-securite.md",
+   "source_sha256": "71b341407abe23e18495dd4f73fd84ae5857d28d44b7bc39c91f140e495f90f2",
+   "title": "13 — Politique de sécurité de l'information (résumé public)"
+  },
+  "legal/pdf/fr/14-procedure-violation-donnees.pdf": {
+   "bytes": 26982,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:56+00:00",
+   "lang": "fr",
+   "pdf_sha256": "137dadc09f6716c04cad93b16386d439174b3f0f11a74e2581a3688823416a0d",
+   "source": "legal/fr/14-procedure-violation-donnees.md",
+   "source_sha256": "964598cab5513408310688361e62b01f4f077ce0ed135c5da68a92873ce0e392",
+   "title": "14 — Procédure de gestion des violations de données"
+  },
+  "legal/pdf/fr/15-politique-conservation.pdf": {
+   "bytes": 30018,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:57+00:00",
+   "lang": "fr",
+   "pdf_sha256": "9e5b61cc2f622f71c1e76d3a61fafe39e1888dba422e9813ab48145880cce39a",
+   "source": "legal/fr/15-politique-conservation.md",
+   "source_sha256": "49e4f26cfc7877c839e32ed3342c6cc345b4099292f807884482fa2c953078d9",
+   "title": "15 — Politique de conservation et de suppression des données"
+  },
+  "legal/pdf/fr/16-consentement-prospection.pdf": {
+   "bytes": 26766,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:57+00:00",
+   "lang": "fr",
+   "pdf_sha256": "123f752271bf36af597a17fb9ed0ceab9277cc0a3f3352c3623fc8888a720642",
+   "source": "legal/fr/16-consentement-prospection.md",
+   "source_sha256": "72a0d6cacbaaf5fc379ebc7915239ac0b8366d6568e5e35d8956e167584103bf",
+   "title": "16 — Formulaire et registre d'accord pour recevoir des nouvelles"
+  },
+  "legal/pdf/fr/17-information-personnel.pdf": {
+   "bytes": 20694,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:57+00:00",
+   "lang": "fr",
+   "pdf_sha256": "de57f1cd15218dcd8b1b670ba39b0faf7c03a523d6c9cd6b26a3a6482a36ace3",
+   "source": "legal/fr/17-information-personnel.md",
+   "source_sha256": "f8675a9bf3f18cb67f3a0fcd59c7e19dfd08b84a6601c116fd02051976e306a0",
+   "title": "17 — Note d'information du personnel (journal d'activité Nhill)"
+  },
+  "legal/pdf/fr/18-registre-traitements.pdf": {
+   "bytes": 30295,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:57+00:00",
+   "lang": "fr",
+   "pdf_sha256": "7b469193221e383265e4ff5751247b3ab073306b39d6027a78a0a6972d358a55",
+   "source": "legal/fr/18-registre-traitements.md",
+   "source_sha256": "64c82e47d612058c6f3776eed97e9bd62f4e19994694158168ecdbed5cf7427b",
+   "title": "18 — Registre des activités de traitement (Nhill Solution)"
+  },
+  "legal/pdf/fr/19-demande-exercice-droits.pdf": {
+   "bytes": 27760,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:57+00:00",
+   "lang": "fr",
+   "pdf_sha256": "9342b18b1ff535602a359309d630256d693e13d1ed1c6889bf7bfad67a7cf670",
+   "source": "legal/fr/19-demande-exercice-droits.md",
+   "source_sha256": "b97143ac3fdc697165d2eb24539f244e66923247067d2d73977594c86a1d5a1e",
+   "title": "19 — Formulaire d'exercice des droits sur les données personnelles"
+  },
+  "legal/pdf/fr/20-autorisation-temoignage-image.pdf": {
+   "bytes": 30581,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:31:58+00:00",
+   "lang": "fr",
+   "pdf_sha256": "4bd58d92fe990f0b102da2391a181d32a4d6840b6f2c72f3240e96a437a8f1ba",
+   "source": "legal/fr/20-autorisation-temoignage-image.md",
+   "source_sha256": "d1f31f2692291e0fa30180353797794cb6a1e235dcfe0a67607e252b776d9c51",
+   "title": "20 — Autorisation d'utiliser un nom, un témoignage ou une image"
+  },
+  "marketing/pdf/en/01-market-study.pdf": {
+   "bytes": 36236,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:06+00:00",
+   "lang": "en",
+   "pdf_sha256": "fff38ff931054f2e9f6dbc16aced9978dbaccb3f8be8bfabc90886bc1474a957",
+   "source": "marketing/en/01-market-study.md",
+   "source_sha256": "479438254168ea87e75ad81ed3f7690154d25032d3338b107ceae5699cfc9dee",
+   "title": "Market study — Nhill in Kinshasa (DRC)"
+  },
+  "marketing/pdf/en/02-pilot-programme.pdf": {
+   "bytes": 32372,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:07+00:00",
+   "lang": "en",
+   "pdf_sha256": "ce5c9b9045f991c1125d493f8fb81dd8526c4319ee3ab147e8a743ae2d34a9b6",
+   "source": "marketing/en/02-pilot-programme.md",
+   "source_sha256": "884f864dfd14c112874e6fbb9fa18caac6a3692e06079eaa59e6601c78398c66",
+   "title": "Nhill pilot programme — Kinshasa"
+  },
+  "marketing/pdf/en/03-90-day-plan.pdf": {
+   "bytes": 35872,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:07+00:00",
+   "lang": "en",
+   "pdf_sha256": "8a12b7baab64b82866d4d1f8e7537a9a9b561d637ad36881ca1ed0171f606dd7",
+   "source": "marketing/en/03-90-day-plan.md",
+   "source_sha256": "4279f28c0fccd98c7a727205a5699da8f55817aa70b4cdfc9461c7a913a0ffc6",
+   "title": "90-day launch plan — Kinshasa"
+  },
+  "marketing/pdf/en/04-icp-qualification.pdf": {
+   "bytes": 27570,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:07+00:00",
+   "lang": "en",
+   "pdf_sha256": "5911f56a7074635269d4e65948c43b724fe728f545aa7a58be93ce6e456fa029",
+   "source": "marketing/en/04-icp-qualification.md",
+   "source_sha256": "0f4b6b37a14b5f608fa14c07e910a6f023ed39a661ab952e2533cab4ecea0ac6",
+   "title": "Ideal customer profile (ICP) and qualification grid"
+  },
+  "marketing/pdf/en/05-prospecting-scripts.pdf": {
+   "bytes": 29420,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:07+00:00",
+   "lang": "en",
+   "pdf_sha256": "8e373ed81a024338efa1fa98def06d2552f6314fc60fb89473ef39084b9bf251",
+   "source": "marketing/en/05-prospecting-scripts.md",
+   "source_sha256": "33d4911a9a9463673c1492a06fde95353180cca9fd7da4b717daa119ab7ef846",
+   "title": "Prospecting scripts (shop visit, call, WhatsApp voice note)"
+  },
+  "marketing/pdf/en/06-message-templates.pdf": {
+   "bytes": 37218,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:08+00:00",
+   "lang": "en",
+   "pdf_sha256": "15804dd577feca0bb36eeb7db7d019a439f1fdeeca5d8f85a0d7206822192937",
+   "source": "marketing/en/06-message-templates.md",
+   "source_sha256": "622dc4cedd8378f1b14d3c6e3f614ce63cfdc524ce6f05e30ea012572a17a227",
+   "title": "Message templates (WhatsApp, e-mail)"
+  },
+  "marketing/pdf/en/07-demo-script.pdf": {
+   "bytes": 27759,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:08+00:00",
+   "lang": "en",
+   "pdf_sha256": "a52f9fc1102e027ab3cc7572d8ad07493dc016b5071b9a0121e66ed1c9bb49e1",
+   "source": "marketing/en/07-demo-script.md",
+   "source_sha256": "1ac04f3098334ed2d31de38e3458a76bc441692c3f6e10a3514503fe7c48a125",
+   "title": "Demo script (15 to 30 minutes)"
+  },
+  "marketing/pdf/en/08-sales-process-and-tracking.pdf": {
+   "bytes": 34254,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:08+00:00",
+   "lang": "en",
+   "pdf_sha256": "81e4664d24bb104e6cc199805abe579538f18e6fb589ca45c9980a74690d19a3",
+   "source": "marketing/en/08-sales-process-and-tracking.md",
+   "source_sha256": "039d8836964dbd214d49b5737cd21194c6c148b792ab6a728fe6156c0eb4ecd7",
+   "title": "Sales process, prospect tracking and questionnaires"
+  },
+  "marketing/pdf/en/09-partner-model.pdf": {
+   "bytes": 27293,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:08+00:00",
+   "lang": "en",
+   "pdf_sha256": "f2ac8ee18de4585475c3c08a85b7b1a113750d89ba335eeff7117d4db73b5f93",
+   "source": "marketing/en/09-partner-model.md",
+   "source_sha256": "149dc3bc9862f3c7074897cfceca934bbb501038e81c336311360535e84b5eba",
+   "title": "Partner model"
+  },
+  "marketing/pdf/en/10-kpis.pdf": {
+   "bytes": 25687,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:08+00:00",
+   "lang": "en",
+   "pdf_sha256": "0ab913535602f3f1107012ead592b42c123033edad705c2efa418ba0cc811de1",
+   "source": "marketing/en/10-kpis.md",
+   "source_sha256": "5e2629eb5bdd7a44bd86cee0c09e71fd69eed1cfc3a70c4545ed28f15059157e",
+   "title": "Key performance indicators (KPIs) and dashboard"
+  },
+  "marketing/pdf/en/11-video-scripts.pdf": {
+   "bytes": 35426,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:09+00:00",
+   "lang": "en",
+   "pdf_sha256": "0e927272952314827d7479308fcb87c162c05a1d0cea70303d14bb9218478188",
+   "source": "marketing/en/11-video-scripts.md",
+   "source_sha256": "e25edb009e71e8f94e2c91e7c72885670a2a3b6ff0e9fe4524a843f18af68d88",
+   "title": "Video scripts (30, 60 and 90 seconds) — storyboards and FR/EN voice-over"
+  },
+  "marketing/pdf/en/12-brand-voice.pdf": {
+   "bytes": 24640,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:09+00:00",
+   "lang": "en",
+   "pdf_sha256": "f871d3c07ae66ddaf06405394f7dcb909e1b3d84222ffc14fdaa5f1742e353e9",
+   "source": "marketing/en/12-brand-voice.md",
+   "source_sha256": "a871e2c86b881495c4905e3a2f6b37e98d0b284e53f4ba0c238e1cf6f08a452b",
+   "title": "Nhill brand voice"
+  },
+  "marketing/pdf/en/13-pitches.pdf": {
+   "bytes": 20751,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:09+00:00",
+   "lang": "en",
+   "pdf_sha256": "88e02c5c9bf04f0929c2fc0f27c89d9f5d800e3198aedc1513f11ef1592044b2",
+   "source": "marketing/en/13-pitches.md",
+   "source_sha256": "bb92028c777797cc5245dbc1b20d4580598477400e9e6533f98bb2b93783ac51",
+   "title": "30-second and 2-minute pitches"
+  },
+  "marketing/pdf/en/14-sales-presentation.pdf": {
+   "bytes": 1224625,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:09+00:00",
+   "lang": "en",
+   "pdf_sha256": "e5c48715c9f48a9594ae6dc12fdb2bb220286ca11ed13bcc47dc69f0622e771e",
+   "source": "marketing/en/14-sales-presentation.md",
+   "source_sha256": "6879dabff0642e089d62c540a323be7cf6ba7c2c01d3c667c4a138a4240e2785",
+   "title": "Sales presentation (10 slides)"
+  },
+  "marketing/pdf/en/15-sales-faq.pdf": {
+   "bytes": 24408,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:10+00:00",
+   "lang": "en",
+   "pdf_sha256": "52f33c63303816436a4a2fb9cf724834ae492be85b61969d5a410ab9a636470b",
+   "source": "marketing/en/15-sales-faq.md",
+   "source_sha256": "576a34f27e390687f8198c9aeb3587c26898af8ba77d2172e61a44cea08e97e1",
+   "title": "Sales FAQ (answers for the team and partners)"
+  },
+  "marketing/pdf/en/16-subscription-financial-study.pdf": {
+   "bytes": 136649,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:11+00:00",
+   "lang": "en",
+   "pdf_sha256": "9f11b49cec4f53d6d9b32c275db88972d7ad5b68935d3cdde670167dd6f58b7e",
+   "source": "marketing/en/16-subscription-financial-study.md",
+   "source_sha256": "611b21f76a514655f0bb8e29292229aa17abd43b15d4df23304cccec4b1df5bd",
+   "title": "Nhill subscriptions: financial and marketing study"
+  },
+  "marketing/pdf/fr/01-etude-marche.pdf": {
+   "bytes": 38459,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:02+00:00",
+   "lang": "fr",
+   "pdf_sha256": "797d056c2e8058201aa364b8029fc1bf52db6ca15ae52bef249ebea84bdeb348",
+   "source": "marketing/fr/01-etude-marche.md",
+   "source_sha256": "c366e81c9eda91dcc69343e1a9dd3f41b745fb4b32f8285c52f30bdb388d34c8",
+   "title": "Étude de marché — Nhill à Kinshasa (RDC)"
+  },
+  "marketing/pdf/fr/02-programme-pilote.pdf": {
+   "bytes": 33558,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:02+00:00",
+   "lang": "fr",
+   "pdf_sha256": "1dde16d568ab6acc704c889155c6f12e38b3fb8f9e36174c8809c543c422d534",
+   "source": "marketing/fr/02-programme-pilote.md",
+   "source_sha256": "6143831bab0f67f7aa6495b7383c4b0366bb3296af7bbb60f05e939a962dbee2",
+   "title": "Programme pilote Nhill — Kinshasa"
+  },
+  "marketing/pdf/fr/03-plan-90-jours.pdf": {
+   "bytes": 36645,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:02+00:00",
+   "lang": "fr",
+   "pdf_sha256": "994a3442f55afc21eff50a41a762ddf16ea30ced3cae06ec9e7e1d7ea1aebbfe",
+   "source": "marketing/fr/03-plan-90-jours.md",
+   "source_sha256": "b4593542cbf60d259a6cd6e39130303a3b9e848a66251e84e0ce387a96edad41",
+   "title": "Plan de lancement sur 90 jours — Kinshasa"
+  },
+  "marketing/pdf/fr/04-icp-qualification.pdf": {
+   "bytes": 28779,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:03+00:00",
+   "lang": "fr",
+   "pdf_sha256": "1a974c62b4df45e92cbc2766b52bd8280746d2ac51592bb3f2af02fea99122aa",
+   "source": "marketing/fr/04-icp-qualification.md",
+   "source_sha256": "fd5d5c04edae5f1284f874c27cbfdd6743eb7ee96d5a84d7b24143676c94bf14",
+   "title": "Client idéal (ICP) et grille de qualification"
+  },
+  "marketing/pdf/fr/05-scripts-prospection.pdf": {
+   "bytes": 30529,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:03+00:00",
+   "lang": "fr",
+   "pdf_sha256": "fc0835335e39ebceb91b6da97872a1e6a9fbcafc856bc8318482720757278644",
+   "source": "marketing/fr/05-scripts-prospection.md",
+   "source_sha256": "282c4cde02a7cc5754d29ba2b3930fcd644406f26265e62b12add44099a2e9fb",
+   "title": "Scripts de prospection (visite, appel, WhatsApp vocal)"
+  },
+  "marketing/pdf/fr/06-modeles-messages.pdf": {
+   "bytes": 38613,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:03+00:00",
+   "lang": "fr",
+   "pdf_sha256": "73be7b4d1388ef3cf2618d432dfc46df990d55039a91ec60b6dfd8e7c25da9cf",
+   "source": "marketing/fr/06-modeles-messages.md",
+   "source_sha256": "d623fd9cfbcc64ba2171c1a3f4f46bd01fa44300efd49c11937b4210bb144e63",
+   "title": "Modèles de messages (WhatsApp, e-mail)"
+  },
+  "marketing/pdf/fr/07-script-demonstration.pdf": {
+   "bytes": 28753,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:03+00:00",
+   "lang": "fr",
+   "pdf_sha256": "7f3a268f597e2fc30e8b532e7af55cbce8b8a1e4291cc4040c743a00733642d7",
+   "source": "marketing/fr/07-script-demonstration.md",
+   "source_sha256": "4c8271eee0171d8f9116a553d165dc8201077caee10635449e3317c4f379b54b",
+   "title": "Script de démonstration (15 à 30 minutes)"
+  },
+  "marketing/pdf/fr/08-suivi-et-processus.pdf": {
+   "bytes": 34409,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:03+00:00",
+   "lang": "fr",
+   "pdf_sha256": "3c1ec78125c863e9a90a82b37cd7cfc523d02e8f10794bb7951399efec8b41d8",
+   "source": "marketing/fr/08-suivi-et-processus.md",
+   "source_sha256": "2018d53a3230191253208a45c0e0c8697082fc5e72c2a11db25d9c930c271c9d",
+   "title": "Processus commercial, suivi des prospects et questionnaires"
+  },
+  "marketing/pdf/fr/09-modele-partenaires.pdf": {
+   "bytes": 28345,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:03+00:00",
+   "lang": "fr",
+   "pdf_sha256": "997fbb7d1cb09325b1015f7d96aa149fe00af5abd028511f2e75651224394f0c",
+   "source": "marketing/fr/09-modele-partenaires.md",
+   "source_sha256": "b54f19a220e7c142a48af880de5409e5f1fbd5835631ca1e17a63eee02de725c",
+   "title": "Modèle de partenariat"
+  },
+  "marketing/pdf/fr/10-indicateurs.pdf": {
+   "bytes": 26102,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:04+00:00",
+   "lang": "fr",
+   "pdf_sha256": "043ee7c46d55921bcd86df6c17f58ce16a6fb78e3b19b79b7aa323c48c3fb337",
+   "source": "marketing/fr/10-indicateurs.md",
+   "source_sha256": "693725536135413e6e7559b7e79e92a894d56925d16575d470df5f03d7e133ea",
+   "title": "Indicateurs clés (KPI) et tableau de bord"
+  },
+  "marketing/pdf/fr/11-scripts-videos.pdf": {
+   "bytes": 35892,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:04+00:00",
+   "lang": "fr",
+   "pdf_sha256": "c091a08c2e638c4457ad457bb5df9b23dd7183eca0ebcc93ae089ddeacb82b38",
+   "source": "marketing/fr/11-scripts-videos.md",
+   "source_sha256": "74aefbdad964d40928c86a185e04ce6469d573a524787ca7884df03e4636a979",
+   "title": "Scripts vidéo (30, 60 et 90 secondes) — storyboards et voix off FR/EN"
+  },
+  "marketing/pdf/fr/12-voix-de-marque.pdf": {
+   "bytes": 25293,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:04+00:00",
+   "lang": "fr",
+   "pdf_sha256": "550066d9902ebeb91c075d1079e8e9aff0f5cfc5bf4884b28f5d40aca2cd5100",
+   "source": "marketing/fr/12-voix-de-marque.md",
+   "source_sha256": "5a0c8c27ae5a46bbbe7fbdfbd923bc80e93e041a50c4b3def70b705a34d5c4aa",
+   "title": "Voix de la marque Nhill"
+  },
+  "marketing/pdf/fr/13-pitchs.pdf": {
+   "bytes": 21434,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:04+00:00",
+   "lang": "fr",
+   "pdf_sha256": "9aa07569dcf0a13b021f5dfeb7ab41042e809e08d04412aabccad9d374963a5d",
+   "source": "marketing/fr/13-pitchs.md",
+   "source_sha256": "d701122e5da213318861813cf638ef11a17fd4744ad51a21bb667c11b57fbfdc",
+   "title": "Pitchs de 30 secondes et de 2 minutes"
+  },
+  "marketing/pdf/fr/14-presentation-commerciale.pdf": {
+   "bytes": 1225814,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:05+00:00",
+   "lang": "fr",
+   "pdf_sha256": "a9bb14831ab34c6419ecb2ff826df2ecad005faf6bb9a419ef8aa7e6db0b051e",
+   "source": "marketing/fr/14-presentation-commerciale.md",
+   "source_sha256": "8b832bee1cf4c5aa35dee217722d78779459bbabbaa3d93670f861b25eb0b0f9",
+   "title": "Présentation commerciale (10 diapositives)"
+  },
+  "marketing/pdf/fr/15-faq-commerciale.pdf": {
+   "bytes": 26026,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:05+00:00",
+   "lang": "fr",
+   "pdf_sha256": "1287f9758b24c28db53274e640c363f1bf7ed443984b17abe93306f5dae15bbd",
+   "source": "marketing/fr/15-faq-commerciale.md",
+   "source_sha256": "24f1b9d98b420e1109a15c67a5e9652d8c80fa60365f7ff711ce543c7a2728f5",
+   "title": "FAQ commerciale (réponses pour l'équipe et les partenaires)"
+  },
+  "marketing/pdf/fr/16-etude-financiere-abonnements.pdf": {
+   "bytes": 135554,
+   "engine": "weasyprint",
+   "generated": "2026-12-10T13:32:06+00:00",
+   "lang": "fr",
+   "pdf_sha256": "1229152f2f021dad31029f442a6134007fde36cd8c06fc2189ed09840b46a421",
+   "source": "marketing/fr/16-etude-financiere-abonnements.md",
+   "source_sha256": "5136b1533b711dc397faa4a3918ce951e95891a5e38c07d1229c0102831b849a",
+   "title": "Étude financière et marketing des abonnements Nhill"
+  }
+ }
+}
