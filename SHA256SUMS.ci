@@ -1,0 +1,9 @@
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./ABSENT.txt
+b9c3406b6f00b8da0f47542fe341d9d960a8f8c20da9695ec4552494c4972e35  ./RUN-INFO.txt
+670e42467cd2fd56532c76d7db512a759b0309a383e01d8768b92829e36853db  ./vps-report/acceptance.log
+14d05150d16db9a0cc6c67a34d9b9007759036142e31a40e17ec137c7a373f62  ./vps-report/health.json
+c697e4b619433becbf960bd266a95cbed207fb982b20f3dd6cab3c9e07da489c  ./vps-report/journal.log
+6cb8ef34f8806c35ff2765e1db1d659815d49fca439fc540de5c5662b8d3aa1b  ./vps-report/listening.txt
+a15d75cf6aff558378c3dd43f2f065b5283d91436df190e4b90fb7acb9c4f107  ./vps-report/provision.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./vps-report/shellcheck.txt
+8b3e7812317a71a0832ec1b450e18f2264c7fcd93c6afe9ccbdde73952e5ddfd  ./vps-report/ufw.txt

@@ -1,0 +1,6 @@
+workflow : linux-packages
+job      : vps-test 
+état     : success
+commit   : dff41d7becf684390c8fd2f0da4dd40871286dcd (refs/tags/v3.1.0)
+exécution: https://github.com/Waynekaila/Nhill/actions/runs/48568841977
+date UTC : 2026-12-10T14:45:07Z
