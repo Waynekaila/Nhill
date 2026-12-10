@@ -1,8 +1,32 @@
-# Nhill 3.0.1 — notes de version / release notes
+# Nhill 3.1.0 — notes de version / release notes
 
-Version corrective de la 3.0.0 · API `v1` inchangée · schéma de base inchangé
-(migrations 0001-0015, aucune nouvelle) · les applications 3.0.0 restent acceptées par le
-serveur
+Comprend les corrections de la 3.0.1 · API `v1` compatible · schéma de base inchangé
+(migrations 0001-0015, aucune nouvelle) · les applications 3.0.x restent acceptées
+
+## 3.1.0 — Français
+
+**Forme de la facture normalisée (RDC)** sur les documents de Nhill Business et Nhill POS :
+lettre du groupe de taxation par ligne et par total (B = 16 %, A = exonéré), heure
+d'émission et opérateur sur tout document émis, total en toutes lettres, et bloc
+**Éléments de sécurité DGI** (code DEF/DGI, NID, compteurs, date et heure du DEF, ISF,
+**code QR**) sur la facture A4 et le ticket. Ces éléments sont **recopiés à la main** depuis
+le dispositif électronique fiscal : Nhill n'appelle pas la DGI, **n'est pas homologué** et ne
+normalise rien lui-même ; sans ces éléments, le document reste un document de gestion.
+Détail : `docs/fr/changelog.md`.
+
+## 3.1.0 — English
+
+**Form of the standardised invoice (DRC)** on Nhill Business and Nhill POS documents:
+taxation group letter per line and per total (B = 16%, A = exempt), time of issue and
+operator on every issued document, total in words, and a **DGI security elements** block
+(DEF/DGI code, NID, counters, DEF date and time, ISF, **QR code**) on the A4 invoice and the
+receipt. These elements are **copied by hand** from the electronic fiscal device: Nhill does
+not call the DGI, **is not homologated** and standardises nothing itself; without these
+elements a document remains a management document. Details: `docs/en/changelog.md`.
+
+---
+
+# 3.0.1
 
 ## Français
 

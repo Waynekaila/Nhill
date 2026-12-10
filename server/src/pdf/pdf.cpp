@@ -12,6 +12,8 @@
 #include <filesystem>
 #include <stdexcept>
 
+#include "qrcodegen.hpp"
+
 namespace nh::pdf {
 
 namespace {
@@ -191,6 +193,26 @@ void rect(HPDF_Page p, float x, float y, float w, float h, Rgb c) {
     color(p, c);
     HPDF_Page_Rectangle(p, x, y, w, h);
     HPDF_Page_Fill(p);
+}
+
+// QR code (error correction M, quiet zone of 4 modules) in a white square of side `size`
+// whose lower-left corner is (x, y). False when the text cannot be encoded (too long).
+bool qrCode(HPDF_Page p, float x, float y, float size, const std::string& content) {
+    try {
+        const auto q = qrcodegen::QrCode::encodeText(content.c_str(), qrcodegen::QrCode::Ecc::MEDIUM);
+        const int n = q.getSize();
+        const float m = size / static_cast<float>(n + 8);
+        rect(p, x, y, size, size, Rgb{1, 1, 1});
+        color(p, Rgb{0, 0, 0});
+        for (int row = 0; row < n; ++row)
+            for (int col = 0; col < n; ++col)
+                if (q.getModule(col, row))
+                    HPDF_Page_Rectangle(p, x + (4 + col) * m, y + size - (4 + row + 1) * m, m, m);
+        HPDF_Page_Fill(p);
+        return true;
+    } catch (const std::exception&) {
+        return false;
+    }
 }
 
 // Splits UTF-8 text into lines no wider than maxWidth (word wrap, then
@@ -464,6 +486,39 @@ std::string renderSalesDocument(const SalesDocView& v, const Fonts& fonts) {
     }
     y = std::min(y, payBottom);
 
+    // ---- security elements of the standardised invoice (QR code on the right)
+    if (v.fiscal) {
+        const auto& fb = *v.fiscal;
+        const float qrSide = fb.qrContent.empty() ? 0.0f : 84.0f;
+        const float textW = right - M - 20 - (qrSide > 0 ? qrSide + 12 : 0);
+        std::vector<std::pair<std::string, std::vector<std::string>>> rows;
+        float th = 14;
+        for (const auto& [k, val] : fb.items) {
+            auto ls = wrap(p, f.regular, 8, val, textW - 110);
+            th += 11.0f * ls.size();
+            rows.push_back({k, ls});
+        }
+        const float h = std::max(th, qrSide) + 16;
+        y -= 8;
+        if (y - h < bottomLimit) {
+            p = newPage();
+            y = H - M;
+        }
+        rule(p, M, y, right, 0.6f, kRule);
+        rule(p, M, y - h, right, 0.6f, kRule);
+        text(p, f.semibold, 8.5f, M + 4, y - 13, fb.title, kAccent);
+        float ry = y - 27;
+        for (const auto& [k, ls] : rows) {
+            text(p, f.regular, 8, M + 4, ry, k, kMuted);
+            for (const auto& l : ls) {
+                text(p, f.mono, 8, M + 114, ry, l);
+                ry -= 11;
+            }
+        }
+        if (qrSide > 0) qrCode(p, right - qrSide - 4, y - 8 - qrSide, qrSide, fb.qrContent);
+        y -= h + 4;
+    }
+
     // ---- notices (e.g. "does not replace the DEF standardised invoice")
     y -= 8;
     for (const auto& n : v.notices) {
@@ -624,6 +679,7 @@ std::string renderTicket(const TicketView& v, const Fonts& fonts) {
             case TicketBlock::Item: op.lines = wrap(scratch, f.regular, 8, b.a, inner); op.h = 10.5f * op.lines.size() + 10.5f; break;
             case TicketBlock::Rule: op.h = 7; break;
             case TicketBlock::Space: op.h = 6; break;
+            case TicketBlock::Qr: op.lines = {b.a}; op.h = std::min(inner * 0.62f, 110.0f) + 6; break;
         }
         total += op.h;
         ops.push_back(op);
@@ -680,6 +736,12 @@ std::string renderTicket(const TicketView& v, const Fonts& fonts) {
                 y -= 7;
                 break;
             case TicketBlock::Space: y -= 6; break;
+            case TicketBlock::Qr: {
+                const float side = op.h - 6;
+                qrCode(p, (W - side) / 2, y - 3 - side, side, op.lines.front());
+                y -= op.h;
+                break;
+            }
         }
     }
     return pdf.save();

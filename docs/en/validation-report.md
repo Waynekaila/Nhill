@@ -1,6 +1,23 @@
-# Validation report — Nhill 3.0.1
+# Validation report — Nhill 3.1.0
 
 *Français : [../fr/rapport-validation.md](../fr/rapport-validation.md)*
+
+## Version 3.1.0 — form of the standardised invoice (DRC)
+
+| | |
+|---|---|
+| Date | 10 December 2026 |
+| Version | 3.1.0 (`project(nhill VERSION 3.1.0)`), branch `release/3.1.0` |
+
+Tests run in the workspace (Ubuntu 24.04, PostgreSQL 16), server and tests built with
+AddressSanitizer and UndefinedBehaviorSanitizer: `common` **26/26** (2 added: total in
+words); `server` **123 passed, 1 skipped** out of 124 (including
+`Documents.StandardisedInvoiceFormForDrc`); `setup` **6/6**. Samples generated (A4 invoice
+and 58 mm receipt with fictitious security elements marked EXEMPLE): both QR codes are read
+back by `zbarimg` and give the content entered.
+
+**Not checked**: conformity with the DGI's official specification (e-MCF specification not
+consulted, restricted access); no homologation; no exchange with the DGI.
 
 ## Version 3.0.1 — fixes from the 10 December 2026 audit
 

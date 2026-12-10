@@ -63,4 +63,16 @@ TEST(Samples, GenerateDocumentSamples) {
     } else {
         save("exemple-ticket-erreur.json", rc.raw);
     }
+    // 3.1.0: DGI security elements entered by hand (fictitious values, marked EXEMPLE),
+    // printed with their QR code on the A4 invoice and on a 58 mm receipt.
+    json ref = {{"code_def_dgi", "EXEM-PLEX-XXXX-XXXX-XXXX-XXXX"}, {"def_nid", "EXEMPLE-NID-1"}, {"def_counters", "1/1 FV"},
+                {"def_datetime", "10/12/2026 10:00:00"}, {"isf", "EXEMPLE-ISF"},
+                {"qr_content", "EXEMPLE;NON-FISCAL;DOCUMENTATION-NHILL"}};
+    if (h.request("PUT", "/api/v1/sales-documents/" + draft + "/fiscal-reference", ref, t.token).status == 200)
+        save("exemple-facture-elements-dgi.pdf", h.get("/api/v1/sales-documents/" + draft + "/pdf", t.token).raw);
+    if (rc.status == 201) {
+        std::string id = rc.body["receipt"]["id"];
+        if (h.request("PUT", "/api/v1/sales-documents/" + id + "/fiscal-reference", ref, t.token).status == 200)
+            save("exemple-ticket-elements-dgi-58mm.pdf", h.get("/api/v1/pos/sales/" + id + "/receipt.pdf?width=58", t.token).raw);
+    }
 }

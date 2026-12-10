@@ -412,5 +412,15 @@
   "doc.state.receipt.partially_paid": "Partiellement payé",
   "doc.state.receipt.paid": "Payé",
   "doc.state.receipt.credited": "Annulé par avoir",
-  "doc.state.credit_note.issued": "Émis"
+  "doc.state.credit_note.issued": "Émis",
+  "doc.operator": "Opérateur",
+  "doc.tax_group": "Groupe",
+  "doc.amount_in_words": "Arrêté à la somme de",
+  "doc.fiscal.title": "Éléments de sécurité DGI",
+  "doc.fiscal.code": "Code DEF/DGI",
+  "doc.fiscal.nid": "NID du DEF",
+  "doc.fiscal.counters": "Compteurs",
+  "doc.fiscal.datetime": "Date et heure DEF",
+  "doc.fiscal.isf": "ISF",
+  "doc.fiscal.number": "N° facture normalisée"
 }

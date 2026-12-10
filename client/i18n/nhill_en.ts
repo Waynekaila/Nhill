@@ -1526,6 +1526,42 @@
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>DGI security elements recorded: DEF %1 · code %2. They are printed on the document with the QR code.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standardise this document with your electronic fiscal device (DEF), then copy its security elements here so that they are printed on it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DGI security elements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy the security elements returned by your electronic fiscal device (DEF). Nhill prints them on the document with the QR code; it does not contact the DGI and certifies nothing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DEF/DGI code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DEF counters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DEF date and time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>QR code content (as given by the DEF)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ErrorsPage</name>

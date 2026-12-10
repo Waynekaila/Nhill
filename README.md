@@ -19,6 +19,15 @@ les commerçants et PME, trois applications sur un même serveur sécurisé :
 - **Nhill n'est pas un logiciel de facturation homologué par la DGI** : ses documents sont
   des documents de gestion (voir [docs/fr/parametres-legaux.md](docs/fr/parametres-legaux.md)).
 
+## Version 3.1.0 (10 décembre 2026, branche `release/3.1.0`)
+
+Forme de la facture normalisée (RDC) sur les factures, avoirs, devis et tickets : groupe de
+taxation par ligne et par total, heure d'émission, opérateur, total en toutes lettres, et
+éléments de sécurité DGI (code DEF/DGI, NID, compteurs, ISF, code QR) recopiés depuis le
+dispositif électronique fiscal. **Nhill n'appelle pas la DGI et n'est pas homologué** : sans
+ces éléments, un document reste un document de gestion. Détail :
+[journal des modifications](docs/fr/changelog.md).
+
 ## Version 3.0.1 (10 décembre 2026, branche `release/3.0.1`)
 
 Version corrective issue d'un audit du code : cpp-httplib 0.67.0 intégré (risque R1

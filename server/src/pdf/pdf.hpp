@@ -23,6 +23,14 @@ struct Line {
     std::string ref, description, qty, unit, unitPrice, discount, tax, total;
 };
 
+// Security elements of a standardised invoice (RDC, 3.1.0), as returned by the electronic
+// fiscal device and entered by the user: label/value pairs and the content of the QR code.
+struct FiscalBlock {
+    std::string title;
+    std::vector<KV> items;
+    std::string qrContent;   // empty: no QR code drawn
+};
+
 struct SalesDocView {
     std::string title;           // "FACTURE"
     std::string number;          // empty for drafts
@@ -42,6 +50,7 @@ struct SalesDocView {
     std::vector<KV> afterTotals; // paid / balance
     std::string paymentsTitle;   // "Paiements reçus"
     std::vector<KV> payments;    // method · date -> amount (left of the totals)
+    std::optional<FiscalBlock> fiscal;   // after the totals, before the notices
     std::vector<std::string> notices;
     std::vector<KV> footnotes;   // payment terms, payment info, notes
     std::string footerLeft;      // "Généré par Nhill · Empreinte …"
@@ -71,7 +80,7 @@ std::string renderTable(const TableReport& r, const Fonts& fonts);
 
 // Narrow roll (thermal printer) document: receipts and cash register reports.
 struct TicketBlock {
-    enum Kind { Title, Center, Text, Muted, KV, KVStrong, Item, Rule, Space };
+    enum Kind { Title, Center, Text, Muted, KV, KVStrong, Item, Rule, Space, Qr };   // Qr: a = content
     Kind kind = Text;
     std::string a, b, c;   // Item: a = description, b = "qty × unit price", c = line total
 };

@@ -298,3 +298,134 @@ std::optional<int64_t> convert(int64_t amountMinor, int fromMinorUnits, int toMi
 }
 
 }  // namespace nhill
+
+// ------------------------------------------------------------------ amount in words
+
+namespace nhill {
+namespace {
+
+// French, traditional spelling: "vingt et un", "soixante et onze", "quatre-vingts",
+// "quatre-vingt-un", "deux cents", "deux cent un", "mille", "deux millions".
+std::string frBelowHundred(int n) {
+    static const char* units[] = {"zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
+                                  "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept",
+                                  "dix-huit", "dix-neuf"};
+    static const char* tens[] = {"", "", "vingt", "trente", "quarante", "cinquante", "soixante"};
+    if (n < 20) return units[n];
+    if (n < 70) {
+        int t = n / 10, u = n % 10;
+        if (u == 0) return tens[t];
+        if (u == 1) return std::string(tens[t]) + " et un";
+        return std::string(tens[t]) + "-" + units[u];
+    }
+    if (n < 80) return n == 71 ? "soixante et onze" : "soixante-" + std::string(units[n - 60]);
+    if (n == 80) return "quatre-vingts";
+    return "quatre-vingt-" + std::string(units[n - 80]);
+}
+
+std::string frBelowThousand(int n, bool finalPlural) {
+    int h = n / 100, r = n % 100;
+    std::string out;
+    if (h == 1) out = "cent";
+    else if (h > 1) out = frBelowHundred(h) + (r == 0 && finalPlural ? " cents" : " cent");
+    if (r) {
+        std::string rs = frBelowHundred(r);
+        // "quatre-vingts" loses its s when followed by mille or another number.
+        if (r == 80 && !finalPlural) rs = "quatre-vingt";
+        out += (out.empty() ? "" : " ") + rs;
+    }
+    return out;
+}
+
+std::string frNumber(uint64_t n) {
+    if (n == 0) return "zéro";
+    struct Scale { uint64_t value; const char* one; const char* many; };
+    static const Scale scales[] = {{1000000000000ULL, "billion", "billions"},
+                                   {1000000000ULL, "milliard", "milliards"},
+                                   {1000000ULL, "million", "millions"}};
+    std::string out;
+    auto add = [&](const std::string& s) { out += (out.empty() ? "" : " ") + s; };
+    for (const auto& sc : scales) {
+        uint64_t q = n / sc.value;
+        if (q) {
+            add(frNumber(q) + " " + (q > 1 ? sc.many : sc.one));
+            n %= sc.value;
+        }
+    }
+    int thousands = static_cast<int>(n / 1000), rest = static_cast<int>(n % 1000);
+    if (thousands) add(thousands == 1 ? "mille" : frBelowThousand(thousands, false) + " mille");
+    if (rest) add(frBelowThousand(rest, true));
+    return out;
+}
+
+std::string enBelowThousand(int n) {
+    static const char* units[] = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+                                  "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+                                  "seventeen", "eighteen", "nineteen"};
+    static const char* tens[] = {"", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"};
+    std::string out;
+    int h = n / 100, r = n % 100;
+    if (h) out = std::string(units[h]) + " hundred";
+    if (r) {
+        std::string rs = r < 20 ? units[r] : std::string(tens[r / 10]) + (r % 10 ? std::string("-") + units[r % 10] : "");
+        out += (out.empty() ? "" : " ") + rs;
+    }
+    return out;
+}
+
+std::string enNumber(uint64_t n) {
+    if (n == 0) return "zero";
+    static const std::pair<uint64_t, const char*> scales[] = {
+        {1000000000000ULL, "trillion"}, {1000000000ULL, "billion"}, {1000000ULL, "million"}, {1000ULL, "thousand"}};
+    std::string out;
+    for (const auto& [v, name] : scales) {
+        uint64_t q = n / v;
+        if (q) {
+            out += (out.empty() ? "" : " ") + enNumber(q) + " " + name;
+            n %= v;
+        }
+    }
+    if (n) out += (out.empty() ? "" : " ") + enBelowThousand(static_cast<int>(n));
+    return out;
+}
+
+}  // namespace
+
+std::string amountInWords(int64_t minor, std::string_view currency, std::string_view lang) {
+    const bool fr = lang != "en";
+    int mu = currencyMinorUnits(currency);
+    if (mu < 0) mu = 2;
+    uint64_t abs = minor < 0 ? static_cast<uint64_t>(-(minor + 1)) + 1 : static_cast<uint64_t>(minor);
+    uint64_t div = 1;
+    for (int i = 0; i < mu; ++i) div *= 10;
+    uint64_t major = abs / div, cents = abs % div;
+    std::string one, many, sub1, subN;
+    if (currency == "CDF") {
+        one = fr ? "franc congolais" : "Congolese franc";
+        many = fr ? "francs congolais" : "Congolese francs";
+        sub1 = fr ? "centime" : "centime";
+        subN = fr ? "centimes" : "centimes";
+    } else if (currency == "USD") {
+        one = fr ? "dollar américain" : "US dollar";
+        many = fr ? "dollars américains" : "US dollars";
+        sub1 = "cent";
+        subN = "cents";
+    } else if (currency == "EUR") {
+        one = "euro";
+        many = "euros";
+        sub1 = fr ? "centime" : "cent";
+        subN = fr ? "centimes" : "cents";
+    } else {
+        one = many = std::string(currency);
+        sub1 = subN = fr ? "centièmes" : "hundredths";
+    }
+    auto words = [&](uint64_t v) { return fr ? frNumber(v) : enNumber(v); };
+    std::string out = minor < 0 ? (fr ? "moins " : "minus ") : "";
+    // French: "un million de francs", "deux millions de francs" (round millions and above).
+    bool deFr = fr && major >= 1000000 && major % 1000000 == 0;
+    out += words(major) + (deFr ? " de " : " ") + (major > 1 ? many : one);
+    if (cents) out += std::string(fr ? " et " : " and ") + words(cents) + " " + (cents > 1 ? subN : sub1);
+    return out;
+}
+
+}  // namespace nhill

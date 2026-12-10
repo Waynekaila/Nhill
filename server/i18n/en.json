@@ -412,5 +412,15 @@
   "doc.state.receipt.partially_paid": "Partially paid",
   "doc.state.receipt.paid": "Paid",
   "doc.state.receipt.credited": "Cancelled by credit note",
-  "doc.state.credit_note.issued": "Issued"
+  "doc.state.credit_note.issued": "Issued",
+  "doc.operator": "Operator",
+  "doc.tax_group": "Group",
+  "doc.amount_in_words": "Amount in words",
+  "doc.fiscal.title": "DGI security elements",
+  "doc.fiscal.code": "DEF/DGI code",
+  "doc.fiscal.nid": "DEF NID",
+  "doc.fiscal.counters": "Counters",
+  "doc.fiscal.datetime": "DEF date and time",
+  "doc.fiscal.isf": "ISF",
+  "doc.fiscal.number": "Standardised invoice no."
 }

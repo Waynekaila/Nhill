@@ -259,3 +259,29 @@ TEST(Validation, Utf8TruncateRepairsInvalidBytes) {
         EXPECT_TRUE(utf8Length(utf8Truncate(s + s + "x", 8)).has_value()) << b;
     }
 }
+
+// 3.1.0: total in words printed on invoices and receipts (French spelling rules).
+TEST(Money, AmountInWordsFrench) {
+    EXPECT_EQ(amountInWords(0, "CDF", "fr"), "zéro franc congolais");
+    EXPECT_EQ(amountInWords(100, "CDF", "fr"), "un franc congolais");
+    EXPECT_EQ(amountInWords(2100, "CDF", "fr"), "vingt et un francs congolais");
+    EXPECT_EQ(amountInWords(7100, "CDF", "fr"), "soixante et onze francs congolais");
+    EXPECT_EQ(amountInWords(8000, "CDF", "fr"), "quatre-vingts francs congolais");
+    EXPECT_EQ(amountInWords(8100, "CDF", "fr"), "quatre-vingt-un francs congolais");
+    EXPECT_EQ(amountInWords(9900, "CDF", "fr"), "quatre-vingt-dix-neuf francs congolais");
+    EXPECT_EQ(amountInWords(20000, "CDF", "fr"), "deux cents francs congolais");
+    EXPECT_EQ(amountInWords(20100, "CDF", "fr"), "deux cent un francs congolais");
+    EXPECT_EQ(amountInWords(8000000, "CDF", "fr"), "quatre-vingt mille francs congolais");
+    EXPECT_EQ(amountInWords(20000000, "CDF", "fr"), "deux cent mille francs congolais");
+    EXPECT_EQ(amountInWords(100000000, "CDF", "fr"), "un million de francs congolais");
+    EXPECT_EQ(amountInWords(125000050, "CDF", "fr"),
+              "un million deux cent cinquante mille francs congolais et cinquante centimes");
+    EXPECT_EQ(amountInWords(12345, "USD", "fr"), "cent vingt-trois dollars américains et quarante-cinq cents");
+    EXPECT_EQ(amountInWords(-500, "EUR", "fr"), "moins cinq euros");
+}
+
+TEST(Money, AmountInWordsEnglish) {
+    EXPECT_EQ(amountInWords(12345, "USD", "en"), "one hundred twenty-three US dollars and forty-five cents");
+    EXPECT_EQ(amountInWords(100000000, "CDF", "en"), "one million Congolese francs");
+    EXPECT_EQ(amountInWords(100, "USD", "en"), "one US dollar");
+}

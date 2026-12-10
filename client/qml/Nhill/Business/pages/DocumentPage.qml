@@ -21,6 +21,18 @@ FbPage {
         Api.get("/api/v1/sales-documents/" + docId, function(r) { loading = false; if (r.ok) page.doc = r.data; else Nav.fail(r) })
     }
     Component.onCompleted: reload()
+    function openDefDialog() {
+        // The form shows what is already recorded (correction of a copy mistake).
+        var f = page.doc && page.doc.fiscal_reference ? page.doc.fiscal_reference : {}
+        defCode.text = f.code_def_dgi || f.def_auth_code || ""
+        defNid.text = f.def_nid || ""
+        defCounters.text = f.def_counters || ""
+        defDateTime.text = f.def_datetime || ""
+        defIsf.text = f.isf || ""
+        defQr.text = f.qr_content || ""
+        defNumber.text = f.normalized_invoice_number || ""
+        defDialog.open()
+    }
     function act(path, body, ok) {
         Api.send("POST", "/api/v1/sales-documents/" + docId + path, body || {}, function(r) {
             if (!r.ok) { Nav.fail(r); return }
@@ -63,13 +75,17 @@ FbPage {
         text: qsTr("Draft: no number and no fiscal value yet. Issue it to make it final.")
     }
     Banner {
-        visible: !!page.doc && page.doc.doc_type === "invoice" && page.doc.status !== "draft" && Session.establishment.vat_registered && page.doc.profile === "CD"
+        // 3.1.0: invoices, credit notes and till receipts carry the DEF security elements.
+        visible: !!page.doc && ["invoice", "credit_note", "receipt"].indexOf(page.doc.doc_type) >= 0 && page.doc.status !== "draft"
+                 && Session.establishment.vat_registered && page.doc.profile === "CD"
         tone: page.doc && page.doc.fiscal_reference ? "success" : "warning"
         text: page.doc && page.doc.fiscal_reference
-              ? qsTr("Standardised invoice reference recorded: DEF %1 · code %2").arg(page.doc.fiscal_reference.def_nid).arg(page.doc.fiscal_reference.def_auth_code)
-              : qsTr("Remember to issue the standardised invoice with your DEF, then record its reference here.")
-        actionText: Session.can("sales.issue") ? qsTr("Record DEF reference") : ""
-        onAction: defDialog.open()
+              ? qsTr("DGI security elements recorded: DEF %1 · code %2. They are printed on the document with the QR code.")
+                    .arg(page.doc.fiscal_reference.def_nid)
+                    .arg(page.doc.fiscal_reference.code_def_dgi || page.doc.fiscal_reference.def_auth_code)
+              : qsTr("Standardise this document with your electronic fiscal device (DEF), then copy its security elements here so that they are printed on it.")
+        actionText: Session.can("sales.issue") ? qsTr("DGI security elements") : ""
+        onAction: page.openDefDialog()
     }
 
     GridLayout {
@@ -229,13 +245,19 @@ FbPage {
     FbDialog {
         id: defDialog
         title: qsTr("Standardised invoice (DEF)")
-        subtitle: qsTr("Copy the information printed on the standardised invoice issued by your electronic fiscal device. Nhill keeps it for reconciliation; it does not certify anything.")
+        subtitle: qsTr("Copy the security elements returned by your electronic fiscal device (DEF). Nhill prints them on the document with the QR code; it does not contact the DGI and certifies nothing.")
+        Field { label: qsTr("DEF/DGI code"); FbTextField { id: defCode; monospace: true } }
         Field { label: qsTr("DEF identification number (NID)"); FbTextField { id: defNid; monospace: true } }
-        Field { label: qsTr("Authentication code"); FbTextField { id: defCode; monospace: true } }
+        Field { label: qsTr("DEF counters"); FbTextField { id: defCounters; monospace: true } }
+        Field { label: qsTr("DEF date and time"); FbTextField { id: defDateTime; monospace: true } }
+        Field { label: qsTr("ISF"); FbTextField { id: defIsf; monospace: true } }
+        Field { label: qsTr("QR code content (as given by the DEF)"); FbTextField { id: defQr; monospace: true } }
         Field { label: qsTr("Number of the standardised invoice"); FbTextField { id: defNumber; monospace: true } }
         footer: [
             FbButton { text: qsTr("Save"); onClicked: Api.send("PUT", "/api/v1/sales-documents/" + page.docId + "/fiscal-reference",
-                                                               { def_nid: defNid.text, def_auth_code: defCode.text, normalized_invoice_number: defNumber.text },
+                                                               { code_def_dgi: defCode.text, def_nid: defNid.text, def_counters: defCounters.text,
+                                                                 def_datetime: defDateTime.text, isf: defIsf.text, qr_content: defQr.text,
+                                                                 normalized_invoice_number: defNumber.text },
                                                                function(r) { if (r.ok) { defDialog.close(); page.reload() } else Nav.fail(r) }) },
             FbButton { text: qsTr("Cancel"); variant: "secondary"; onClicked: defDialog.close() }
         ]

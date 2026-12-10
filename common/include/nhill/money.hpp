@@ -45,6 +45,12 @@ std::string toPlainDecimal(int64_t value, int scale);
 
 std::string formatMoney(int64_t minor, std::string_view currency, std::string_view lang);
 
+// Amount in words, for the "total in words" line of invoices (3.1.0), in French or
+// English: 1 250 000,50 CDF -> "un million deux cent cinquante mille francs congolais et
+// cinquante centimes". Known currency names: CDF, USD, EUR (others are named by their
+// code). A negative amount starts with "moins" / "minus".
+std::string amountInWords(int64_t minor, std::string_view currency, std::string_view lang);
+
 struct LineInput {
     int64_t quantityMilli = 0;     // > 0
     int64_t unitPriceMinor = 0;    // >= 0, tax exclusive

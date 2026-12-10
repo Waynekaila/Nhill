@@ -38,6 +38,7 @@ struct Model {
     std::string paymentsTitle;
     std::vector<pdf::KV> payments;      // "Cash · 28/10/2026" -> amount
     std::vector<pdf::KV> afterTotals;   // paid, credited, balance, change
+    std::optional<pdf::FiscalBlock> fiscal;   // DEF security elements entered by the user (RDC, 3.1.0)
     std::vector<std::string> notices;   // profile notices, mentions of the establishment
     std::vector<pdf::KV> footnotes;     // payment terms and details, notes
     std::string footer;                 // establishment footer (A4 bottom, ticket end)

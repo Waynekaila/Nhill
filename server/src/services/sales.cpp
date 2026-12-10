@@ -660,17 +660,27 @@ void registerSalesRoutes(App& app, Env& env) {
         ctx.json(status, body);
     });
 
-    // Reference of the standardised invoice issued by the user's own DEF (RDC).
+    // Security elements of the standardised invoice issued by the user's own DEF (RDC),
+    // copied by the user; printed on the document with a QR code (3.1.0). Nhill makes no
+    // call to the DGI. "def_auth_code" (3.0) is still accepted for "code_def_dgi".
     app.put("/api/v1/sales-documents/:id/fiscal-reference", {Access::User, "sales.issue", true}, [&env](Ctx& ctx) {
         std::string id = in::uuidParam(ctx.param("id"), "document");
         const auto& b = ctx.body();
-        json ref = {{"def_nid", in::reqStr(b, "def_nid", 60)},
-                    {"def_auth_code", in::reqStr(b, "def_auth_code", 120)},
+        auto code = in::optStr(b, "code_def_dgi", 120);
+        if (!code) code = in::optStr(b, "def_auth_code", 120);
+        if (!code) throw invalid("code_def_dgi", "required");
+        json ref = {{"code_def_dgi", *code},
+                    {"def_nid", in::reqStr(b, "def_nid", 60)},
+                    {"def_counters", in::optStr(b, "def_counters", 60).value_or("")},
+                    {"def_datetime", in::optStr(b, "def_datetime", 40).value_or("")},
+                    {"isf", in::optStr(b, "isf", 60).value_or("")},
+                    {"qr_content", in::optStr(b, "qr_content", 500).value_or("")},
                     {"normalized_invoice_number", in::optStr(b, "normalized_invoice_number", 60).value_or("")}};
         json out = db::run(env.pool, ctx.actor.establishmentId, [&](db::Tx& tx) {
             requireVisible(tx, ctx.actor, id);
             auto d = tx.one("SELECT doc_type, status FROM sales_documents WHERE id = $1 FOR UPDATE", id);
-            if (db::str(d[1]) == "draft" || (db::str(d[0]) != "invoice" && db::str(d[0]) != "credit_note"))
+            const std::string type = db::str(d[0]);
+            if (db::str(d[1]) == "draft" || (type != "invoice" && type != "credit_note" && type != "receipt"))
                 throw conflict("not_an_issued_invoice");
             tx.q("UPDATE sales_documents SET fiscal_reference = $2::jsonb WHERE id = $1", id, ref.dump());
             audit(tx, ctx.actor, "sales_document.fiscal_reference_recorded", "sales_document", id, ref);

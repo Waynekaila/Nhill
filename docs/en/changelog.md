@@ -4,6 +4,36 @@
 
 Format inspired by "Keep a Changelog"; semantic versioning.
 
+## [3.1.0] — 10 December 2026 (branch `release/3.1.0`)
+
+Form of the standardised invoice (DRC) on sales documents. API `v1` compatible (fields
+added), no migration; `CD` tax profile at version 3.
+
+### Documents (Nhill Business and Nhill POS)
+
+- **Taxation group** letter of the standardised invoice on each line and on the totals
+  ("Groupe B — 16 % sur …"): B = taxable at 16%, A = exempt (`CD` profile); no letter for
+  other rates, for lack of a source.
+- **Time of issue** and **operator** (person who issued the document) on every issued
+  document, no longer on receipts only.
+- **Total in words** in French and English.
+- **DGI security elements**: DEF/DGI code, NID, counters, DEF date and time, ISF, number and
+  **QR code** (drawn from the content given by the DEF), on the A4 invoice and on the
+  receipt. Entered by hand from the electronic fiscal device: **no call to the DGI**.
+  Possible on invoices, credit notes and now **till receipts**. When present, the
+  "management document" notice is replaced by a pointer to verification (FACNO RDC
+  application or DGI website).
+- Nhill is still **not homologated** by the DGI (SFE) and standardises nothing itself.
+
+### Technical
+
+- Project Nayuki QR Code generator 1.8.0 bundled (`third_party/qrcodegen`, MIT).
+- `nhill::amountInWords` (common); route `PUT /sales-documents/:id/fiscal-reference`:
+  fields `code_def_dgi`, `def_nid`, `def_counters`, `def_datetime`, `isf`, `qr_content`,
+  `normalized_invoice_number` (3.0's `def_auth_code` still accepted).
+- Tests: `Money.AmountInWordsFrench`, `Money.AmountInWordsEnglish`,
+  `Documents.StandardisedInvoiceFormForDrc`.
+
 ## [3.0.1] — 10 December 2026 (branch `release/3.0.1`)
 
 Corrective version, from a code audit (details: `03-security-audit.md` § 8). API `v1` and

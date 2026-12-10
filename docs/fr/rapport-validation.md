@@ -1,6 +1,23 @@
-# Rapport de validation — Nhill 3.0.1
+# Rapport de validation — Nhill 3.1.0
 
 *English: [../en/validation-report.md](../en/validation-report.md)*
+
+## Version 3.1.0 — forme de la facture normalisée (RDC)
+
+| | |
+|---|---|
+| Date | 10 décembre 2026 |
+| Version | 3.1.0 (`project(nhill VERSION 3.1.0)`), branche `release/3.1.0` |
+
+Tests exécutés dans l'espace de travail (Ubuntu 24.04, PostgreSQL 16), serveur et tests
+compilés avec AddressSanitizer et UndefinedBehaviorSanitizer : `common` **26/26** (dont
+2 ajoutés : total en toutes lettres) ; `server` **123 réussis, 1 ignoré** sur 124 (dont
+`Documents.StandardisedInvoiceFormForDrc`) ; `setup` **6/6**. Exemples générés (facture A4
+et ticket 58 mm avec éléments de sécurité fictifs marqués EXEMPLE) : les deux codes QR
+sont relus par `zbarimg` et rendent le contenu saisi.
+
+**Non vérifié** : conformité au cahier des charges officiel de la DGI (spécification e-MCF
+non consultée, accès réservé) ; aucune homologation ; aucun échange avec la DGI.
 
 ## Version 3.0.1 — corrections de l'audit du 10 décembre 2026
 

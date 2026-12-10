@@ -18,6 +18,14 @@ and SMEs: three applications on one secure server.
 - **Nhill is not invoicing software certified by the DRC tax authority (DGI)**: its
   documents are management documents (see [docs/en/legal-parameters.md](docs/en/legal-parameters.md)).
 
+## Version 3.1.0 (10 December 2026, branch `release/3.1.0`)
+
+Form of the standardised invoice (DRC) on invoices, credit notes, quotes and receipts:
+taxation group per line and per total, time of issue, operator, total in words, and DGI
+security elements (DEF/DGI code, NID, counters, ISF, QR code) copied from the electronic
+fiscal device. **Nhill does not call the DGI and is not homologated**: without these
+elements a document remains a management document. Details: [changelog](docs/en/changelog.md).
+
 ## Version 3.0.1 (10 December 2026, branch `release/3.0.1`)
 
 Corrective version from a code audit: cpp-httplib 0.67.0 built in (risk R1 fixed),

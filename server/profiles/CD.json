@@ -1,6 +1,6 @@
 {
   "code": "CD",
-  "version": 2,
+  "version": 3,
   "country": "CD",
   "name_fr": "République démocratique du Congo",
   "name_en": "Democratic Republic of the Congo",
@@ -9,49 +9,164 @@
   "default_timezone": "Africa/Kinshasa",
   "default_language": "fr",
   "legal_ids": [
-    {"kind": "rccm", "label_fr": "RCCM", "label_en": "RCCM (trade and personal property credit register)",
-     "required_for": [], "printed": true},
-    {"kind": "id_nat", "label_fr": "Identification nationale", "label_en": "National identification number",
-     "required_for": [], "printed": true},
-    {"kind": "nif", "label_fr": "NIF (numéro d'impôt)", "label_en": "Tax identification number (NIF)",
-     "required_for": [], "required_if_vat_registered": true, "printed": true}
+    {
+      "kind": "rccm",
+      "label_fr": "RCCM",
+      "label_en": "RCCM (trade and personal property credit register)",
+      "required_for": [],
+      "printed": true
+    },
+    {
+      "kind": "id_nat",
+      "label_fr": "Identification nationale",
+      "label_en": "National identification number",
+      "required_for": [],
+      "printed": true
+    },
+    {
+      "kind": "nif",
+      "label_fr": "NIF (numéro d'impôt)",
+      "label_en": "Tax identification number (NIF)",
+      "required_for": [],
+      "required_if_vat_registered": true,
+      "printed": true
+    }
   ],
   "tax_rates": [
-    {"code": "TVA16", "label_fr": "TVA 16 %", "label_en": "VAT 16%", "rate_bp": 1600, "kind": "standard",
-     "default_when": "vat_registered"},
-    {"code": "TVA0", "label_fr": "TVA 0 % (exportation)", "label_en": "VAT 0% (export)", "rate_bp": 0, "kind": "zero"},
-    {"code": "EXO", "label_fr": "Exonéré de TVA", "label_en": "VAT exempt", "rate_bp": 0, "kind": "exempt"},
-    {"code": "NA", "label_fr": "Non assujetti à la TVA", "label_en": "Not VAT-registered", "rate_bp": 0,
-     "kind": "exempt", "default_when": "not_vat_registered"}
+    {
+      "code": "TVA16",
+      "label_fr": "TVA 16 %",
+      "label_en": "VAT 16%",
+      "rate_bp": 1600,
+      "kind": "standard",
+      "default_when": "vat_registered",
+      "dgi_group": "B"
+    },
+    {
+      "code": "TVA0",
+      "label_fr": "TVA 0 % (exportation)",
+      "label_en": "VAT 0% (export)",
+      "rate_bp": 0,
+      "kind": "zero"
+    },
+    {
+      "code": "EXO",
+      "label_fr": "Exonéré de TVA",
+      "label_en": "VAT exempt",
+      "rate_bp": 0,
+      "kind": "exempt",
+      "dgi_group": "A"
+    },
+    {
+      "code": "NA",
+      "label_fr": "Non assujetti à la TVA",
+      "label_en": "Not VAT-registered",
+      "rate_bp": 0,
+      "kind": "exempt",
+      "default_when": "not_vat_registered"
+    }
   ],
   "tax_rounding": "per_line",
   "numbering": {
     "pattern": "{prefix}-{year}-{seq6}",
     "reset": "yearly",
     "prefixes": {
-      "fr": {"invoice": "FA", "credit_note": "AV", "quote": "DV", "order": "BC", "receipt": "TK"},
-      "en": {"invoice": "INV", "credit_note": "CN", "quote": "QT", "order": "SO", "receipt": "RCP"}
+      "fr": {
+        "invoice": "FA",
+        "credit_note": "AV",
+        "quote": "DV",
+        "order": "BC",
+        "receipt": "TK"
+      },
+      "en": {
+        "invoice": "INV",
+        "credit_note": "CN",
+        "quote": "QT",
+        "order": "SO",
+        "receipt": "RCP"
+      }
     }
   },
-  "seller_fields": ["legal_name", "address", "city", "phone", "email", "rccm", "id_nat", "nif"],
-  "buyer_fields": ["name", "address", "city", "nif"],
+  "seller_fields": [
+    "legal_name",
+    "address",
+    "city",
+    "phone",
+    "email",
+    "rccm",
+    "id_nat",
+    "nif"
+  ],
+  "buyer_fields": [
+    "name",
+    "address",
+    "city",
+    "nif"
+  ],
   "document_notices": {
     "vat_registered": {
       "fr": "Document de gestion — ne remplace pas la facture normalisée délivrée par le dispositif électronique fiscal (DEF).",
       "en": "Management document — does not replace the standardised invoice issued by the electronic fiscal device (DEF)."
+    },
+    "fiscal_elements_recorded": {
+      "fr": "Éléments de sécurité reproduits du dispositif électronique fiscal (DEF) qui a normalisé ce document. Vérification : application FACNO RDC ou site de la DGI.",
+      "en": "Security elements copied from the electronic fiscal device (DEF) that standardised this document. Check: FACNO RDC application or DGI website."
     }
   },
   "fiscal_device": {
     "required_when": "vat_registered",
     "implemented": false,
-    "reference_fields": ["def_nid", "def_auth_code", "normalized_invoice_number"],
-    "reference_label": {"fr": "Référence facture normalisée (DEF)", "en": "Standardised invoice reference (DEF)"},
-    "note": "Nhill is not a homologated SFE and is not connected to a DEF. Users record the DEF reference manually for reconciliation."
+    "reference_fields": [
+      "code_def_dgi",
+      "def_nid",
+      "def_counters",
+      "def_datetime",
+      "isf",
+      "qr_content",
+      "normalized_invoice_number"
+    ],
+    "reference_label": {
+      "fr": "Référence facture normalisée (DEF)",
+      "en": "Standardised invoice reference (DEF)"
+    },
+    "note": "Nhill is not a homologated SFE and is not connected to a DEF (no network call). The user copies the security elements returned by the DEF (code DEF/DGI, NID, counters, date and time, ISF, QR content); Nhill prints them with a QR code.",
+    "documents": [
+      "invoice",
+      "credit_note",
+      "receipt"
+    ],
+    "block_title": {
+      "fr": "Éléments de sécurité DGI (facture normalisée)",
+      "en": "DGI security elements (standardised invoice)"
+    }
   },
   "retention_years": 10,
   "sources": [
-    {"title": "DGI — Réforme de la facture normalisée", "url": "https://dgi.gouv.cd/reforme-de-la-facture-normalisee/"},
-    {"title": "Ordonnance-loi n° 10/001 du 20 août 2010 (TVA), art. 35 et 58", "url": "https://www.leganet.be/Legislation/Dfiscal/TVA/OL.10.001.20.2010.htm"},
-    {"title": "Acte uniforme OHADA relatif au droit comptable (2017)", "url": "https://www.vie-publique.sn/documents/11026/acte-uniforme-droit-comptable-information-financiere-ohada-2017"}
-  ]
+    {
+      "title": "DGI — Réforme de la facture normalisée",
+      "url": "https://dgi.gouv.cd/reforme-de-la-facture-normalisee/"
+    },
+    {
+      "title": "Ordonnance-loi n° 10/001 du 20 août 2010 (TVA), art. 35 et 58",
+      "url": "https://www.leganet.be/Legislation/Dfiscal/TVA/OL.10.001.20.2010.htm"
+    },
+    {
+      "title": "Acte uniforme OHADA relatif au droit comptable (2017)",
+      "url": "https://www.vie-publique.sn/documents/11026/acte-uniforme-droit-comptable-information-financiere-ohada-2017"
+    },
+    {
+      "title": "DGI — Communiqué officiel N° 01/050/DGI/DG/FACNO-TVA/2025 (2 octobre 2025), via lookuptax.com",
+      "url": "https://www.lookuptax.com/docs/einvoicing/facture-normalisee-einvoicing-dr-congo"
+    },
+    {
+      "title": "Éléments de sécurité : code QR, code DEF/DGI, NID (mediacongo, 16 octobre 2026)",
+      "url": "https://www.mediacongo.net/article-actualite-168424_controle_fiscal_les_consommateurs_appeles_a_exiger_et_a_verifier_leurs_factures_normalisees.html"
+    },
+    {
+      "title": "Groupes de taxation A (exonéré) et B (16 %) : exemple publié (voyageritnepal.com)",
+      "url": "https://voyageritnepal.com/fr/dgi-integration"
+    }
+  ],
+  "dgi_groups_note": "Lettres de groupe de taxation de la facture normalisée : B = opération taxable à 16 %, A = exonéré. Les autres taux n'ont pas de lettre dans ce profil : aucune lettre n'est imprimée pour eux.",
+  "amount_in_words": true
 }

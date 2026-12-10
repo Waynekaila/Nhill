@@ -92,10 +92,15 @@ sur un écran étroit, les titres des indicateurs passent sur deux lignes.
   Sur Android, **Partager** envoie le PDF vers la messagerie ou l'e-mail.
 - **Coupure pendant une émission ou un paiement** : **Réessayer** ; l'opération n'est
   jamais enregistrée deux fois.
-- **RDC, assujetti à la TVA** : les documents Nhill sont des documents de gestion, pas des
-  factures normalisées. Émettez la facture normalisée avec votre dispositif électronique
-  fiscal (DEF), puis **Enregistrer la référence DEF** (NID, code d'authentification,
-  numéro) sur la facture Nhill pour le rapprochement. Nhill ne certifie rien.
+- **RDC, assujetti à la TVA** (3.1.0) : les factures, avoirs et tickets suivent la forme de
+  la facture normalisée : lettre du groupe de taxation par ligne (B = 16 %, A = exonéré),
+  totaux par groupe, date **et heure** d'émission, opérateur, total en toutes lettres.
+  Normalisez le document avec votre dispositif électronique fiscal (DEF), puis
+  **Éléments de sécurité DGI** : recopiez le code DEF/DGI, le NID, les compteurs, la date
+  et l'heure du DEF, l'ISF et le contenu du code QR. Nhill les imprime sur le document avec
+  le code QR et remplace la mention « document de gestion » par un renvoi à la
+  vérification (application FACNO RDC). Nhill ne contacte pas la DGI, n'est pas homologué
+  et ne certifie rien : sans ces éléments, le document reste un document de gestion.
 - La limite mensuelle de documents de la formule, s'il y en a une, ne bloque jamais un
   avoir.
 

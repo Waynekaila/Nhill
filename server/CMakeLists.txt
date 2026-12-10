@@ -53,8 +53,11 @@ add_library(nhill_server_core STATIC
     src/services/reports.cpp
     src/services/export.cpp
     src/services/admin.cpp
+    # QR code of the standardised invoice (3.1.0): copy in third_party/qrcodegen (MIT).
+    ${PROJECT_SOURCE_DIR}/third_party/qrcodegen/qrcodegen.cpp
 )
 target_include_directories(nhill_server_core PUBLIC src ${HPDF_INCLUDE_DIR})
+target_include_directories(nhill_server_core SYSTEM PRIVATE ${PROJECT_SOURCE_DIR}/third_party/qrcodegen)
 target_link_libraries(nhill_server_core PUBLIC
     nhill_common
     PkgConfig::LIBPQXX

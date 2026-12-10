@@ -2,7 +2,7 @@
 
 *Français : [../fr/reference-api.md](../fr/reference-api.md)*
 
-**Generated** from the server's code by `scripts/docs/gen_api_reference.py` (do not edit by hand: change the code or `scripts/docs/api_descriptions.py`, then run the script again; continuous integration checks that this file is up to date). Version 3.0.1: 198 endpoints in normal operation and 5 in setup mode.
+**Generated** from the server's code by `scripts/docs/gen_api_reference.py` (do not edit by hand: change the code or `scripts/docs/api_descriptions.py`, then run the script again; continuous integration checks that this file is up to date). Version 3.1.0: 198 endpoints in normal operation and 5 in setup mode.
 
 ## Conventions
 
@@ -167,7 +167,7 @@
 | POST | `/api/v1/sales-documents/:id/status` | User | `sales.write` | — | yes | — | — | Controlled transition (quote accepted or declined, order cancelled) |
 | POST | `/api/v1/sales-documents/:id/convert` | User | `sales.write` | — | yes | yes | — | Quote or order → order or invoice (draft) |
 | POST | `/api/v1/sales-documents/:id/credit-note` | User | `sales.issue` | — | yes | yes | — | Credit-note draft for an issued invoice (restock option) |
-| PUT | `/api/v1/sales-documents/:id/fiscal-reference` | User | `sales.issue` | — | yes | — | — | Record the reference of the standardised invoice issued by the approved device (reconciliation, no certification) |
+| PUT | `/api/v1/sales-documents/:id/fiscal-reference` | User | `sales.issue` | — | yes | — | — | Record the security elements of the standardised invoice issued by the device (DEF): DEF/DGI code, NID, counters, date and time, ISF, QR code content; invoice, credit note or receipt; printed on the document, no call to the DGI, no certification |
 
 ## Purchases
 

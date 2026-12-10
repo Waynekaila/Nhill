@@ -4,6 +4,36 @@
 
 Format inspiré de « Keep a Changelog » ; numérotation sémantique.
 
+## [3.1.0] — 10 décembre 2026 (branche `release/3.1.0`)
+
+Forme de la facture normalisée (RDC) sur les documents de vente. API `v1` compatible (champs
+ajoutés), aucune migration ; profil fiscal `CD` en version 3.
+
+### Documents (Nhill Business et Nhill POS)
+
+- Lettre du **groupe de taxation** de la facture normalisée sur chaque ligne et sur les
+  totaux (« Groupe B — 16 % sur … ») : B = taxable à 16 %, A = exonéré (profil `CD`) ; aucune
+  lettre pour les autres taux, faute de source.
+- **Heure d'émission** et **opérateur** (personne qui a émis le document) sur tous les
+  documents émis, plus seulement sur les tickets.
+- **Total en toutes lettres** (« Arrêté à la somme de : … ») en français et en anglais.
+- **Éléments de sécurité DGI** : code DEF/DGI, NID, compteurs, date et heure du DEF, ISF,
+  numéro et **code QR** (dessiné à partir du contenu fourni par le DEF), sur la facture
+  A4 et sur le ticket. Saisis à la main depuis le dispositif électronique fiscal : **aucun
+  appel à la DGI**. Possibles sur les factures, avoirs et désormais les **tickets de
+  caisse**. Quand ils sont présents, la mention « document de gestion » est remplacée par
+  un renvoi à la vérification (application FACNO RDC ou site de la DGI).
+- Nhill n'est toujours **pas homologué** par la DGI (SFE) et ne normalise rien lui-même.
+
+### Technique
+
+- Générateur de code QR de Project Nayuki 1.8.0 intégré (`third_party/qrcodegen`, MIT).
+- `nhill::amountInWords` (common) ; route `PUT /sales-documents/:id/fiscal-reference` :
+  champs `code_def_dgi`, `def_nid`, `def_counters`, `def_datetime`, `isf`, `qr_content`,
+  `normalized_invoice_number` (`def_auth_code` de la 3.0 encore accepté).
+- Tests : `Money.AmountInWordsFrench`, `Money.AmountInWordsEnglish`,
+  `Documents.StandardisedInvoiceFormForDrc`.
+
 ## [3.0.1] — 10 décembre 2026 (branche `release/3.0.1`)
 
 Version corrective, issue d'un audit du code (détail : `03-audit-securite.md` § 8). API

@@ -304,10 +304,12 @@ D = {
         "Brouillon d'avoir sur une facture émise (option de remise en stock)",
         "Credit-note draft for an issued invoice (restock option)"),
     "PUT /api/v1/sales-documents/:id/fiscal-reference": (
-        "Enregistrer la référence de la facture normalisée émise par le dispositif agréé (rapprochement, aucune "
-        "certification)",
-        "Record the reference of the standardised invoice issued by the approved device (reconciliation, no "
-        "certification)"),
+        "Enregistrer les éléments de sécurité de la facture normalisée émise par le dispositif (DEF) : code DEF/DGI, "
+        "NID, compteurs, date et heure, ISF, contenu du code QR ; facture, avoir ou ticket ; imprimés sur le document, "
+        "aucun appel à la DGI, aucune certification",
+        "Record the security elements of the standardised invoice issued by the device (DEF): DEF/DGI code, NID, "
+        "counters, date and time, ISF, QR code content; invoice, credit note or receipt; printed on the document, no "
+        "call to the DGI, no certification"),
     # ------------------------------------------------------------------ purchases
     "GET /api/v1/purchases": ("Achats", "Purchases"),
     "GET /api/v1/purchases/:id": ("Achat", "Purchase"),

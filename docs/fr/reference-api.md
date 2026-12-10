@@ -2,7 +2,7 @@
 
 *English: [../en/api-reference.md](../en/api-reference.md)*
 
-Document **généré** depuis le code du serveur par `scripts/docs/gen_api_reference.py` (ne pas modifier à la main : modifier le code ou `scripts/docs/api_descriptions.py`, puis relancer le script ; l'intégration continue vérifie que ce fichier est à jour). Version 3.0.1 : 198 points d'accès en fonctionnement normal et 5 en mode installation.
+Document **généré** depuis le code du serveur par `scripts/docs/gen_api_reference.py` (ne pas modifier à la main : modifier le code ou `scripts/docs/api_descriptions.py`, puis relancer le script ; l'intégration continue vérifie que ce fichier est à jour). Version 3.1.0 : 198 points d'accès en fonctionnement normal et 5 en mode installation.
 
 ## Conventions
 
@@ -167,7 +167,7 @@ Document **généré** depuis le code du serveur par `scripts/docs/gen_api_refer
 | POST | `/api/v1/sales-documents/:id/status` | Utilisateur | `sales.write` | — | oui | — | — | Transition contrôlée (devis accepté ou refusé, commande annulée) |
 | POST | `/api/v1/sales-documents/:id/convert` | Utilisateur | `sales.write` | — | oui | oui | — | Devis ou commande → commande ou facture (brouillon) |
 | POST | `/api/v1/sales-documents/:id/credit-note` | Utilisateur | `sales.issue` | — | oui | oui | — | Brouillon d'avoir sur une facture émise (option de remise en stock) |
-| PUT | `/api/v1/sales-documents/:id/fiscal-reference` | Utilisateur | `sales.issue` | — | oui | — | — | Enregistrer la référence de la facture normalisée émise par le dispositif agréé (rapprochement, aucune certification) |
+| PUT | `/api/v1/sales-documents/:id/fiscal-reference` | Utilisateur | `sales.issue` | — | oui | — | — | Enregistrer les éléments de sécurité de la facture normalisée émise par le dispositif (DEF) : code DEF/DGI, NID, compteurs, date et heure, ISF, contenu du code QR ; facture, avoir ou ticket ; imprimés sur le document, aucun appel à la DGI, aucune certification |
 
 ## Achats
 

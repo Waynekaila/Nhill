@@ -90,10 +90,15 @@ screen, indicator titles wrap onto two lines.
   the PDF to messaging or e-mail.
 - **Connection lost while issuing or paying**: **Retry**; the operation is never recorded
   twice.
-- **DRC, VAT-registered**: Nhill documents are management documents, not standardised
-  invoices. Issue the standardised invoice with your electronic fiscal device (DEF), then
-  **Record DEF reference** (NID, authentication code, number) on the Nhill invoice for
-  reconciliation. Nhill certifies nothing.
+- **DRC, VAT-registered** (3.1.0): invoices, credit notes and receipts follow the form of
+  the standardised invoice: taxation group letter per line (B = 16%, A = exempt), totals
+  per group, date **and time** of issue, operator, total in words. Standardise the
+  document with your electronic fiscal device (DEF), then **DGI security elements**: copy
+  the DEF/DGI code, the NID, the counters, the DEF date and time, the ISF and the QR code
+  content. Nhill prints them on the document with the QR code and replaces the
+  "management document" notice with a pointer to verification (FACNO RDC application).
+  Nhill does not contact the DGI, is not homologated and certifies nothing: without these
+  elements the document remains a management document.
 - The plan's monthly document limit, if any, never blocks a credit note.
 
 ## 4. Customers, products, stock, purchases, expenses

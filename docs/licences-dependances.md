@@ -18,6 +18,7 @@ confirmer par un juriste avant une distribution commerciale, en particulier pour
 | libpng | 1.6.43 | 1.6.48 | libpng License | décodage PNG avant PDF |
 | libcurl | 8.5.0 | 8.14.1 | curl License | envoi des e-mails (SMTP avec TLS) |
 | nlohmann/json | 3.11.3 | 3.11.3 | MIT | JSON |
+| QR Code generator (Project Nayuki) | 1.8.0, copie intégrée (`third_party/qrcodegen`, depuis 3.1.0) | 1.8.0, copie intégrée | MIT | code QR des éléments de sécurité de la facture normalisée |
 | GoogleTest | 1.14.0 | 1.16.0 | BSD-3-Clause | tests (non distribué) |
 
 ## Applications
