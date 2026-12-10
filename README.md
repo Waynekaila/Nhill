@@ -19,6 +19,15 @@ les commerçants et PME, trois applications sur un même serveur sécurisé :
 - **Nhill n'est pas un logiciel de facturation homologué par la DGI** : ses documents sont
   des documents de gestion (voir [docs/fr/parametres-legaux.md](docs/fr/parametres-legaux.md)).
 
+## Version 3.0.1 (10 décembre 2026, branche `release/3.0.1`)
+
+Version corrective issue d'un audit du code : cpp-httplib 0.67.0 intégré (risque R1
+corrigé), journal d'activité et textes accentués, arrêt et démarrage du serveur, e-mails,
+session conservée sans réseau dans les applications. Détail et tests :
+[journal des modifications](docs/fr/changelog.md), [audit § 8](docs/fr/03-audit-securite.md),
+[rapport de validation](docs/fr/rapport-validation.md). Le tableau ci-dessous décrit l'état
+établi pour la 3.0.0, que la 3.0.1 ne change pas sauf mention.
+
 ## État de la version 3.0.0 (29 octobre 2026, branche `release/3.0.0`)
 
 | Élément | État réel | Preuve |
@@ -33,7 +42,7 @@ les commerçants et PME, trois applications sur un même serveur sécurisé :
 | Références de l'API (203 points d'accès) et de la base (71 tables) | générées depuis le code et une base migrée ; vérifiées à jour par la CI | `docs/fr/reference-api.md`, `docs/fr/reference-base-de-donnees.md` |
 | Site vitrine + backend des formulaires | 24 pages contrôlées ; tests du backend sur SQLite et PostgreSQL ; **pas encore en ligne** : `nhill.online` affiche la page de parking d'Hostinger, aucune messagerie configurée (MX, SPF, DMARC) | `ci-results/site-backend-postgresql`, `ci-results/domain-check` |
 | Signature de code (Authenticode, clé Android de publication) | **non faite** — certificats à acquérir | — |
-| Audit externe, test d'intrusion | **non faits** ; risques ouverts R1 (cpp-httplib d'Ubuntu 24.04) et R2 (Qt 6.5.3) en attente de décision | [audit de sécurité](docs/fr/03-audit-securite.md) |
+| Audit externe, test d'intrusion | **non faits** ; R1 (cpp-httplib) corrigé en 3.0.1 ; R2 (Qt 6.5.3) en attente de décision | [audit de sécurité](docs/fr/03-audit-securite.md) |
 
 Détails, limites et actions humaines : [rapport de validation](docs/fr/rapport-validation.md).
 

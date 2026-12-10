@@ -14,6 +14,12 @@
 
 namespace nh {
 
+// 3.0.1: listening sockets with SO_REUSEADDR only. cpp-httplib sets SO_REUSEPORT by
+// default, which let a second nhill-server (or an old one left running) share the port
+// and receive part of the requests silently; it must fail to start instead.
+void useExclusiveListenSocket(httplib::Server& server);
+
+
 using json = nlohmann::json;
 
 enum class Access { Public, User, Admin, Webhook };

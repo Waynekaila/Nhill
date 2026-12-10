@@ -75,8 +75,8 @@ NH_DEV_STATE=/tmp/nhdev scripts/dev/dev-stack.sh stop
   `build/server/nhill-server --config /tmp/nhdev/server.env admin-bootstrap admin@example.dev "Admin"`,
   then "First access" in `build/client/nhill-console`.
 - Demo data is all marked "(démo)"; the script refuses a non-local server.
-- **C++17 is mandatory**: the distribution's libpqxx and cpp-httplib are built as C++17;
-  building Nhill as C++20 breaks the ABI.
+- **C++17 is mandatory**: the distribution's libpqxx is built as C++17; building Nhill as
+  C++20 breaks the ABI. cpp-httplib is the copy in `third_party/cpp-httplib` (3.0.1).
 
 ## 4. Tests
 

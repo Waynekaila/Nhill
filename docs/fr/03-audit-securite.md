@@ -1,7 +1,10 @@
-# Audit de sécurité — Nhill 3.0.0
+# Audit de sécurité — Nhill 3.0.0, mis à jour en 3.0.1
 
 *English: [../en/03-security-audit.md](../en/03-security-audit.md)*
 
+> **Mise à jour 3.0.1 (10 décembre 2026) :** R1 corrigé (cpp-httplib 0.67.0 intégré au
+> serveur) et dix écarts corrigés après une nouvelle revue du code ; voir le § 8.
+>
 > **Date :** 28 octobre 2026 · **Nature :** revue de code et de configuration (« boîte
 > blanche »), tests automatisés exécutés, essais des outils d'exploitation sur une machine
 > Ubuntu 24.04 neuve en intégration continue, vérification des dépendances contre des
@@ -20,12 +23,13 @@ plateforme exige une double authentification, les sauvegardes sont chiffrées.
 La version 3.0.0 ajoute des surfaces nouvelles (formules et droits, facturation de la
 console, prestataires de paiement, caisse, export complet, suppression d'établissement,
 outils de serveur privé virtuel, site vitrine et ses formulaires). Elles ont été revues ;
-quatre écarts ont été corrigés pendant l'audit (§ 3) et deux risques restent ouverts avec
-une décision à prendre (§ 4, R1 et R2).
+quatre écarts ont été corrigés pendant l'audit (§ 3). Deux risques restaient ouverts avec
+une décision à prendre (R1 et R2) : R1 est corrigé en 3.0.1 (§ 8), R2 attend toujours une
+décision (§ 4).
 
 | # | Risque | Gravité | Statut 3.0.0 |
 |---|---|---|---|
-| R1 | **cpp-httplib 0.14.3** (paquet Ubuntu 24.04) : CVE-2025-46728 et CVE-2025-53629, mémoire non bornée avec des corps de requête « chunked » ; correctifs publiés seulement par Ubuntu Pro (ESM). Le paquet serveur Debian 13 est construit contre `0.18.7-1+deb13u1`, indiqué corrigé pour ces deux CVE par le Debian Security Tracker (consulté le 29/10/2026) | Haute | **Ouvert, atténué** (paquet Ubuntu 24.04, celui du VPS) : le serveur écoute sur 127.0.0.1 ; Caddy refuse les corps de plus de 6 Mo avant le serveur. Correction proposée : construire contre cpp-httplib ≥ 0.23 (en-tête unique). **Décision requise** (§ 4) |
+| R1 | **cpp-httplib** : la version 0.14.3 du paquet Ubuntu 24.04 est touchée par CVE-2025-46728 et CVE-2025-53629 (mémoire non bornée avec des corps « chunked »), correctifs publiés seulement par Ubuntu Pro ; la version 0.18.7 de Debian 13 est elle aussi indiquée vulnérable par le Debian Security Tracker à des avis de 2026 (par exemple CVE-2026-34441, corrigée en 0.40.0) | Haute | **Corrigé en 3.0.1** : le serveur est construit avec une copie vérifiée de cpp-httplib **0.67.0** (`third_party/cpp-httplib`, version, commit et empreintes dans son README), sur Ubuntu 24.04 comme sur Debian 13. Mesures conservées : écoute sur 127.0.0.1, corps limités à 6 Mo par Caddy. Suivi : mettre à jour la copie à chaque avis publié pour cpp-httplib |
 | R2 | **Qt 6.5.3** embarqué dans les installateurs Windows et l'APK Android (avis publiés après 6.5.3, notamment HTTP/2 : CVE-2023-51714, CVE-2024-39936) | Haute | **Atténué en 3.0.0** : HTTP/2 désactivé dans le client (HTTP/1.1 seulement). Correction complète : version de Qt maintenue ; impact sur la version minimale d'Android à évaluer. **Décision requise** |
 | R3 | Longueur minimale des mots de passe : 8 caractères (exigence du propriétaire) | Moyenne | Risque accepté, compensé (§ 5) |
 | R4 | Sauvegarde quotidienne seulement : jusqu'à 24 heures de données perdues en cas de perte du serveur | Moyenne | Ouvert — archivage continu des journaux de transactions (WAL) recommandé |
@@ -83,7 +87,6 @@ une décision à prendre (§ 4, R1 et R2).
 
 | Risque | Option recommandée | Effet |
 |---|---|---|
-| R1 cpp-httplib | Livrer avec le serveur une copie vérifiée de cpp-httplib ≥ 0.23 (en-tête unique, licence MIT), version et empreinte consignées ; ou utiliser les paquets corrigés d'Ubuntu Pro ; ou installer le serveur de production sur Debian 13 (paquet corrigé par Debian), ce qui demande d'adapter et de recetter `deploy/vps` pour Debian 13 | supprime la vulnérabilité au lieu de l'atténuer ; à refaire à chaque avis |
 | R2 Qt | Construire Windows et Android avec une version de Qt maintenue | supprime les avis publiés après 6.5.3 ; la version minimale d'Android peut monter (à vérifier avant de changer le site) |
 
 ## 5. Politique de mots de passe (rappel de la décision 2.0)
@@ -98,7 +101,7 @@ de passe utilisé seul, NIST SP 800-63B-4 recommande 15 caractères : risque acc
 
 | 2.0 | Risque | État en 3.0.0 |
 |---|---|---|
-| S1 | cpp-httplib 0.14 | toujours ouvert → R1 |
+| S1 | cpp-httplib 0.14 | R1, corrigé en 3.0.1 (copie intégrée 0.67.0) |
 | S2 | Qt 6.4.2 embarqué dans les paquets Debian 13 | corrigé en 2.0 (paquets natifs) ; Qt 6.5.3 de Windows et Android → R2 |
 | S3 | Aucune récupération de compte | corrigé en 2.1 (code par e-mail, mot de passe temporaire) |
 | S4 | 8 caractères | risque accepté → R3 |
@@ -110,6 +113,9 @@ de passe utilisé seul, NIST SP 800-63B-4 recommande 15 caractères : risque acc
 
 ## 7. Sources
 
+* Debian Security Tracker — CVE-2026-34441 (cpp-httplib 0.18.7 de Debian 13 indiqué vulnérable, corrigé en 0.40.0) : https://security-tracker.debian.org/tracker/CVE-2026-34441
+* Avis de sécurité de cpp-httplib (GitHub) : https://github.com/yhirose/cpp-httplib/security/advisories
+
 * NVD — CVE-2025-46728 : https://nvd.nist.gov/vuln/detail/CVE-2025-46728
 * NVD — CVE-2025-53629 : https://nvd.nist.gov/vuln/detail/CVE-2025-53629
 * OSV — UBUNTU-CVE-2025-53629 (paquets cpp-httplib d'Ubuntu 24.04) : https://osv.dev/vulnerability/UBUNTU-CVE-2025-53629
@@ -118,3 +124,24 @@ de passe utilisé seul, NIST SP 800-63B-4 recommande 15 caractères : risque acc
 * Debian Security Tracker — CVE-2024-39936 (Qt, HTTP/2) : https://security-tracker.debian.org/tracker/CVE-2024-39936
 * NVD — CVE-2023-51714 (Qt, HTTP/2 HPACK) : https://nvd.nist.gov/vuln/detail/CVE-2023-51714
 * NIST SP 800-63B-4 : https://pages.nist.gov/800-63-4/sp800-63b.html
+
+## 8. Revue 3.0.1 (10 décembre 2026)
+
+Nouvelle lecture du code du serveur et des applications, analyse statique (cppcheck 2.13),
+compilation avec AddressSanitizer et UndefinedBehaviorSanitizer et exécution des tests.
+Chaque correction est couverte par un test ou vérifiée par la CI ; **ce n'est toujours pas
+un test d'intrusion** (R7).
+
+| # | Écart trouvé | Effet | Correction 3.0.1 |
+|---|---|---|---|
+| A1 | cpp-httplib vulnérable (R1) | voir § 1 | copie intégrée 0.67.0 |
+| A2 | Textes raccourcis octet par octet : un caractère accentué coupé en deux | journal d'activité en erreur 500 pour tous ses lecteurs dès qu'un détail accentué dépassait 60 octets ; connexion refusée par la base avec certains en-têtes `User-Agent` ; rapports d'erreur des applications perdus ; erreur SMTP non enregistrée, message relancé sans fin | `nhill::validation::utf8Truncate` (découpe à la frontière d'un caractère, octets invalides remplacés) ; tests `Validation.Utf8*`, `Activity.LongAccentedDetails…` |
+| A3 | Serveur incapable d'ouvrir son port | sortie avec le code 0 : systemd ne voyait pas la panne | code d'erreur non nul ; arrêt SIGINT/SIGTERM traité par un fil dédié au lieu d'un gestionnaire de signal qui verrouillait des mutex |
+| A10 | Port d'écoute ouvert avec `SO_REUSEPORT` (réglage par défaut de cpp-httplib) | un second `nhill-server` lancé par erreur (ou un ancien resté actif) partageait le port et recevait une partie des requêtes, sans erreur | `SO_REUSEADDR` seulement : le second serveur refuse de démarrer (vérifié : code de sortie 1) |
+| A4 | Envoi SMTP dans une transaction limitée à 60 s d'inactivité, durée maximale de l'envoi par défaut | double envoi possible d'un message | délai de la transaction relevé pendant l'envoi |
+| A5 | Une seule nouvelle tentative sur une connexion morte du pool après redémarrage de PostgreSQL | erreurs 500 juste après le redémarrage | jusqu'à 3 nouvelles tentatives |
+| A6 | Marquer une notification comme lue sans vérifier son destinataire | un membre pouvait marquer lue la notification d'un autre membre du même établissement | même règle de visibilité que la liste |
+| A7 | Nom du fichier téléchargé recopié tel quel dans `Content-Disposition` | aucun effet constaté (noms contrôlés) ; défense en profondeur | caractères `"` `\` `/` `;` et de contrôle remplacés |
+| A8 | Largeur d'un PNG lue avec un décalage signé ; justificatifs limités à 2 Mo sous le nom de champ « logo » | comportement indéfini (UBSan) ; photos de justificatifs refusées | lecture non signée ; justificatifs jusqu'à 5 Mo et 8192 pixels |
+| A9 | Applications : renouvellement de session impossible faute de réseau ou sur erreur 5xx | utilisateur déconnecté (caisse interrompue) alors que sa session restait valide ; jeton mémorisé effacé au lancement sur une erreur 502 | session conservée, erreur réseau rendue à l'écran ; test `refreshFailureOnServerSideKeepsTheSession` |
+

@@ -57,8 +57,8 @@ the installed versions is written to `build/logs/deps-manifest-*.txt`.
 Without access to the `apt` repositories (filtered network):
 `scripts/bootstrap-deps-from-source.sh` builds the dependencies from precise tags of their
 official repositories into a private prefix. Fallback only: prefer the distribution
-packages, which receive security fixes (cpp-httplib 0.14 in particular, see the security
-audit).
+packages, which receive security fixes. cpp-httplib is no longer an external dependency
+since 3.0.1: its verified copy is in `third_party/cpp-httplib` (see its README to update it).
 
 ### 3.2 Build and tests
 

@@ -303,7 +303,10 @@ TEST(Isolation, OtherEstablishmentsDataIsUnreachable) {
                                                     {"lines", json::array({{{"description", "x"}, {"quantity", "1"}, {"unit_price", "1.00"}}})}},
                         b.token, newKey());
     EXPECT_EQ(cross.status, 422);
-    for (auto& item : h.get("/api/v1/customers?active=all", b.token).body["items"]) EXPECT_NE(item["id"], ca);
+    // The response is kept in a variable: iterating over a member of the temporary read
+    // freed memory (found by AddressSanitizer in 3.0.1).
+    auto customersOfB = h.get("/api/v1/customers?active=all", b.token);
+    for (const auto& item : customersOfB.body["items"]) EXPECT_NE(item["id"], ca);
     // Even raw SQL under B's tenant context sees nothing of A.
     EXPECT_EQ(h.asApp(b.id, "SELECT count(*) FROM parties WHERE id = '" + ca + "'")[0][0].as<int>(), 0);
     EXPECT_THROW(h.asApp(b.id, "INSERT INTO parties (establishment_id, is_customer, name) VALUES ('" + a.id + "', true, 'x')"),

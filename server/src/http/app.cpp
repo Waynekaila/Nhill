@@ -212,7 +212,15 @@ bool App::allowed(const Actor& a, const std::string& permission) {
 
 // --------------------------------------------------------------------- App
 
+void useExclusiveListenSocket(httplib::Server& server) {
+    server.set_socket_options([](socket_t sock) {
+        int yes = 1;
+        ::setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof yes);   // restart while old sockets linger
+    });
+}
+
 App::App(Config& cfg, db::Pool& pool) : cfg_(cfg), pool_(pool) {
+    useExclusiveListenSocket(server_);
     server_.set_payload_max_length(8 * 1024 * 1024);
     server_.set_read_timeout(15, 0);
     server_.set_write_timeout(30, 0);

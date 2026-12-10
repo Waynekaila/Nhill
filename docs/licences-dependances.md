@@ -11,7 +11,7 @@ confirmer par un juriste avant une distribution commerciale, en particulier pour
 |---|---|---|---|---|
 | PostgreSQL (serveur de la base) | 16 | 17 | PostgreSQL License | base de données (15 ou plus récent requis) |
 | libpqxx | 7.8.1 | 7.10.0 | BSD-3-Clause | client PostgreSQL C++ |
-| cpp-httplib | 0.14.3 (voir audit de sécurité, R1) | 0.18.7-1+deb13u1 | MIT | serveur HTTP |
+| cpp-httplib | 0.67.0, copie intégrée (`third_party/cpp-httplib`, depuis 3.0.1) | 0.67.0, copie intégrée | MIT | serveur HTTP, appels HTTPS aux prestataires de paiement |
 | libsodium | 1.0.18 | 1.0.18 | ISC | Argon2id, chiffrement, HMAC, aléa |
 | OpenSSL (libcrypto) | 3.0.13 | 3.5.7 | Apache-2.0 | HMAC-SHA1 pour TOTP (RFC 6238) |
 | libharu | 2.3.0 | 2.3.0 | zlib/libpng | génération des PDF |

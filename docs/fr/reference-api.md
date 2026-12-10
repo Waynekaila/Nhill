@@ -2,7 +2,7 @@
 
 *English: [../en/api-reference.md](../en/api-reference.md)*
 
-Document **généré** depuis le code du serveur par `scripts/docs/gen_api_reference.py` (ne pas modifier à la main : modifier le code ou `scripts/docs/api_descriptions.py`, puis relancer le script ; l'intégration continue vérifie que ce fichier est à jour). Version 3.0.0 : 198 points d'accès en fonctionnement normal et 5 en mode installation.
+Document **généré** depuis le code du serveur par `scripts/docs/gen_api_reference.py` (ne pas modifier à la main : modifier le code ou `scripts/docs/api_descriptions.py`, puis relancer le script ; l'intégration continue vérifie que ce fichier est à jour). Version 3.0.1 : 198 points d'accès en fonctionnement normal et 5 en mode installation.
 
 ## Conventions
 

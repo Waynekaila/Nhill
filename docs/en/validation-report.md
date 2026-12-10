@@ -1,6 +1,34 @@
-# Validation report — Nhill 3.0.0
+# Validation report — Nhill 3.0.1
 
 *Français : [../fr/rapport-validation.md](../fr/rapport-validation.md)*
+
+## Version 3.0.1 — fixes from the 10 December 2026 audit
+
+| | |
+|---|---|
+| Date | 10 December 2026 |
+| Version | 3.0.1 (`project(nhill VERSION 3.0.1)`), branch `release/3.0.1` |
+| Content | fixes listed in `changelog.md` and `03-security-audit.md` § 8; no migration |
+
+### Tests run in the workspace (Ubuntu 24.04, PostgreSQL 16)
+
+Server and tests built with **AddressSanitizer and UndefinedBehaviorSanitizer**
+(`-fsanitize=address,undefined`, stop at the first error):
+
+| Suite | Result |
+|---|---|
+| `common` | **24/24** (2 added: UTF-8 truncation) |
+| `server` | **122 passed, 1 skipped** (`Samples.GenerateDocumentSamples`) out of 123 (1 added: accented activity log); no sanitizer error |
+| `setup` | **6/6** |
+| Static analysis | cppcheck 2.13 (`warning,performance,portability`): one real defect reported (global pointer to the application, replaced by the stop thread); the other reports are about performance |
+| Manual runs of the binary | second server on a taken port: **exit status 1** and a `cannot listen` message; stop by SIGTERM: **status 0** |
+
+The sanitizers also found a read of freed memory **in a test** (loop over a temporary
+response, `Isolation.OtherEstablishmentsDataIsUnreachable`), fixed.
+
+The `client` and `keychain` suites, the `.deb` packages, the Windows installers and the APK
+are built and tested by the CI of the `release/3.0.1` branch; the run numbers are given in
+the GitHub release of the version.
 
 ## Version 3.0.0 — plans, documents, data, deployment
 

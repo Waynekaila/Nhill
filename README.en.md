@@ -18,6 +18,15 @@ and SMEs: three applications on one secure server.
 - **Nhill is not invoicing software certified by the DRC tax authority (DGI)**: its
   documents are management documents (see [docs/en/legal-parameters.md](docs/en/legal-parameters.md)).
 
+## Version 3.0.1 (10 December 2026, branch `release/3.0.1`)
+
+Corrective version from a code audit: cpp-httplib 0.67.0 built in (risk R1 fixed),
+activity log and accented texts, server start and stop, e-mails, session kept without
+network in the applications. Details and tests: [changelog](docs/en/changelog.md),
+[audit § 8](docs/en/03-security-audit.md), [validation report](docs/en/validation-report.md).
+The table below describes the state established for 3.0.0, which 3.0.1 does not change
+unless stated.
+
 ## State of version 3.0.0 (29 October 2026, branch `release/3.0.0`)
 
 | Item | Actual state | Evidence |
@@ -32,7 +41,7 @@ and SMEs: three applications on one secure server.
 | API (203 endpoints) and database (71 tables) references | generated from the code and a migrated database; checked up to date by CI | `docs/en/api-reference.md`, `docs/en/database-reference.md` |
 | Marketing website + forms backend | 24 pages checked; backend tests on SQLite and PostgreSQL; **not online yet**: `nhill.online` shows Hostinger's parking page, no mail configured (MX, SPF, DMARC) | `ci-results/site-backend-postgresql`, `ci-results/domain-check` |
 | Code signing (Authenticode, Android release key) | **not done** — certificates to acquire | — |
-| External audit, penetration test | **not done**; open risks R1 (Ubuntu 24.04 cpp-httplib) and R2 (Qt 6.5.3) awaiting a decision | [security audit](docs/en/03-security-audit.md) |
+| External audit, penetration test | **not done**; R1 (cpp-httplib) fixed in 3.0.1; R2 (Qt 6.5.3) awaiting a decision | [security audit](docs/en/03-security-audit.md) |
 
 Details, limits and human actions: [validation report](docs/en/validation-report.md).
 

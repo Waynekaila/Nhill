@@ -1,67 +1,73 @@
-# Nhill 3.0.0 — notes de version / release notes
+# Nhill 3.0.1 — notes de version / release notes
 
-API `v1` (points d'accès ajoutés, contrôles de formule sur les existants) · schéma de base :
-migrations 0001-0015 (quatre migrations ajoutées : 0012 à 0015) · applications 2.x invitées
-à se mettre à jour
+Version corrective de la 3.0.0 · API `v1` inchangée · schéma de base inchangé
+(migrations 0001-0015, aucune nouvelle) · les applications 3.0.0 restent acceptées par le
+serveur
 
 ## Français
 
-**Nouveautés** :
-- **Formules configurables** : l'exploitant règle dans Nhill Console les fonctions
-  (factures, devis, caisse, achats, dépenses, plusieurs dépôts, plusieurs devises, import du
-  catalogue, rapports avancés) et les limites (utilisateurs, caisses, dépôts, produits,
-  documents par mois, stockage) de chaque formule, ses conditions (essai, grâce, rappels,
-  renouvellement avec accord exprès, formule de repli) et des règles d'attribution. Une
-  fonction hors formule est **invisible** dans les applications et **refusée** par le
-  serveur.
-- **Documents** : un seul modèle (A4 ou ticket 58/80 mm) pour Nhill Business et Nhill POS ;
-  facture au nom d'un client depuis la caisse ; mentions rédigées par l'établissement.
-- **Données** : export complet par le propriétaire (archive ZIP) ; suppression définitive
-  d'un établissement 90 jours après la fin de son accès, depuis la console ; nettoyages de
-  conservation automatiques.
-- **Mise en service** : kit `deploy/vps` pour un VPS Hostinger en France (TLS, pare-feu,
-  sauvegardes chiffrées, restauration d'essai, surveillance, mise à jour avec retour
-  arrière) ; aucune adresse de serveur intégrée aux applications.
-- **Documentation par composant** (FR/EN + PDF) et références de l'API et de la base
-  générées depuis le code.
+**Pourquoi cette version** : un audit du code du serveur et des applications (lecture,
+analyse statique, compilation avec AddressSanitizer et UndefinedBehaviorSanitizer, tests) a
+trouvé des défauts réels ; ils sont corrigés et couverts par des tests. Détail :
+`docs/fr/03-audit-securite.md` § 8 et `docs/fr/changelog.md`.
 
-Détail : `docs/fr/changelog.md`.
+**Sécurité** :
+- **cpp-httplib 0.67.0** intégré au serveur (`third_party/cpp-httplib`) à la place du paquet
+  de la distribution : corrige le risque R1 (failles connues de cpp-httplib 0.14.3 d'Ubuntu
+  24.04 et 0.18.7 de Debian 13). Le paquet `libcpp-httplib-dev` n'est plus nécessaire.
+- Une notification n'est marquée lue que par qui peut la voir ; noms des fichiers
+  téléchargés assainis.
 
-**Avant la mise à jour** : sauvegarder la base et `NH_SECRET_KEY` ; suivre
-`docs/fr/guide-installation.md` § 5. Un serveur 2.x refuse une base migrée en 3.0 : le
-retour arrière passe par la restauration de la copie prise avant la mise à jour.
+**Corrections** :
+- Journal d'activité en erreur 500 dès qu'un détail accentué dépassait 60 octets (et défaut
+  semblable sur l'en-tête `User-Agent`, les rapports d'erreur, la description PayPal,
+  l'erreur SMTP).
+- Le serveur sortait avec le code 0 quand son port était déjà pris : systemd ne voyait pas
+  la panne ; un second serveur lancé par erreur partageait le port avec le premier.
+- Un e-mail lent pouvait partir deux fois ; erreurs 500 juste après un redémarrage de
+  PostgreSQL.
+- Photos de justificatifs de dépense acceptées jusqu'à 5 Mo.
+- Applications : une coupure du réseau ou une erreur du serveur pendant le renouvellement de
+  la session ne déconnecte plus l'utilisateur (caisse comprise).
 
-**Limites connues** : APK signé avec une clé de débogage ; installateurs Windows non
-signés ; risques R1 (cpp-httplib du paquet Ubuntu 24.04) et R2 (Qt 6.5.3 sous Windows et
-Android) atténués, décision attendue (`docs/fr/03-audit-securite.md`) ; aucun déploiement
-réel sur le VPS de production ; site `nhill.online` pas encore publié ; aucun audit externe.
+**Mise à jour depuis 3.0.0** : sauvegarder la base et `NH_SECRET_KEY`, installer le paquet
+serveur 3.0.1 puis les applications ; aucune migration n'est appliquée.
+
+**Limites connues** (inchangées) : APK signé avec une clé de **débogage** (installable, non
+publiable sur un magasin) ; installateurs Windows **non signés** ; risque R2 (Qt 6.5.3 sous
+Windows et Android) atténué, décision attendue ; aucun déploiement réel sur le VPS de
+production ; site `nhill.online` pas encore publié ; aucun audit externe ni test
+d'intrusion. Nhill n'est pas un logiciel de facturation homologué par la DGI.
 
 ## English
 
-**What is new**:
-- **Configurable plans**: in Nhill Console the operator sets each plan's features
-  (invoices, quotes, till, purchases, expenses, several warehouses, several currencies,
-  catalogue import, advanced reports) and limits (users, tills, warehouses, products,
-  documents per month, storage), its terms (trial, grace, reminders, renewal with express
-  consent, fallback plan) and assignment rules. A feature outside the plan is **invisible**
-  in the applications and **refused** by the server.
-- **Documents**: a single template (A4 or 58/80 mm receipt) for Nhill Business and Nhill
-  POS; invoice in a customer's name from the till; notices written by the business.
-- **Data**: full export by the owner (ZIP archive); permanent erasure of a business 90 days
-  after its access ends, from the console; automatic retention clean-ups.
-- **Deployment**: `deploy/vps` kit for a Hostinger VPS in France (TLS, firewall, encrypted
-  backups, test restore, monitoring, update with rollback); no server address built into the
-  applications.
-- **Documentation per component** (FR/EN + PDF) and API and database references generated
-  from the code.
+**Why this version**: an audit of the server and application code (reading, static
+analysis, build with AddressSanitizer and UndefinedBehaviorSanitizer, tests) found real
+defects; they are fixed and covered by tests. Details: `docs/en/03-security-audit.md` § 8
+and `docs/en/changelog.md`.
 
-Details: `docs/en/changelog.md`.
+**Security**:
+- **cpp-httplib 0.67.0** built into the server (`third_party/cpp-httplib`) instead of the
+  distribution package: fixes risk R1 (known flaws of Ubuntu 24.04's cpp-httplib 0.14.3 and
+  Debian 13's 0.18.7). The `libcpp-httplib-dev` package is no longer needed.
+- A notification is marked as read only by someone who can see it; downloaded file names
+  sanitised.
 
-**Before upgrading**: back up the database and `NH_SECRET_KEY`; follow
-`docs/en/installation-guide.md` § 5. A 2.x server refuses a database migrated to 3.0:
-rollback means restoring the copy taken before the update.
+**Fixes**:
+- Activity log answering 500 as soon as an accented detail exceeded 60 bytes (and a similar
+  defect on the `User-Agent` header, error reports, the PayPal description, the SMTP error).
+- The server exited with status 0 when its port was already taken: systemd did not see the
+  failure; a second server started by mistake shared the port with the first one.
+- A slow e-mail could be sent twice; 500 errors right after a PostgreSQL restart.
+- Expense receipt photos accepted up to 5 MB.
+- Applications: a network cut or a server error while the session is refreshed no longer
+  signs the user out (till included).
 
-**Known limits**: APK signed with a debug key; Windows installers not signed; risks R1
-(cpp-httplib of the Ubuntu 24.04 package) and R2 (Qt 6.5.3 on Windows and Android)
-mitigated, decision pending (`docs/en/03-security-audit.md`); no real deployment on the
-production VPS; `nhill.online` website not published yet; no external audit.
+**Upgrading from 3.0.0**: back up the database and `NH_SECRET_KEY`, install the 3.0.1
+server package then the applications; no migration is applied.
+
+**Known limits** (unchanged): APK signed with a **debug** key (installable, not publishable
+on a store); Windows installers **not signed**; risk R2 (Qt 6.5.3 on Windows and Android)
+mitigated, decision pending; no real deployment on the production VPS; `nhill.online`
+website not published yet; no external audit or penetration test. Nhill is not invoicing
+software certified by the DGI.

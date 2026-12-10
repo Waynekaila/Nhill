@@ -1,34 +1,34 @@
 {
  "files": {
   "README.en.pdf": {
-   "bytes": 92979,
+   "bytes": 95935,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:03+00:00",
+   "generated": "2026-12-10T09:05:11+00:00",
    "lang": "en",
-   "pdf_sha256": "756112bb7c46b38d8ad92adefc60c4c64e99ae4501dc08b3d3cd2d9c6ea7a3b2",
+   "pdf_sha256": "dbc8e7bae1bae8d6caf0e1d8b26982903bb9abe9354676b3762a7c76b691eeae",
    "source": "README.en.md",
-   "source_sha256": "6f514b887d73c3d8d58aadaef0ce9d144ae49682e52709b646f441b957445a1f",
+   "source_sha256": "0625506ea66547cf169ece78f856fc3ffaafabd9b9505f1a0ec082579ed94e9f",
    "title": "Nhill 3.0"
   },
   "README.pdf": {
-   "bytes": 93768,
+   "bytes": 97356,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:02+00:00",
+   "generated": "2026-12-10T09:05:10+00:00",
    "lang": "fr",
-   "pdf_sha256": "18834045ccf8b78b442fca574d670d082b61a0d415642efaf39204bfd3631ba5",
+   "pdf_sha256": "4bac401bc80d7904bc70b12825628aa59561578e0e151bd0a68c6437fc79b7e7",
    "source": "README.md",
-   "source_sha256": "6c2f178b4235e637d23768932b1d44c69d426ccb5f83c91c2159d500769cb2b2",
+   "source_sha256": "70533abb435fc7b9374f7d41dacd8813ac320440a48cd2e6a0e07bfdd07a4a61",
    "title": "Nhill 3.0"
   },
   "docs/pdf/RELEASE-NOTES.pdf": {
-   "bytes": 44974,
+   "bytes": 47893,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:04+00:00",
+   "generated": "2026-12-10T09:05:17+00:00",
    "lang": "fr",
-   "pdf_sha256": "3ac7c2f7066a764442a7d359a39252e881006d35209fddc0831cf83a03f26753",
+   "pdf_sha256": "7514f9708c7bffabcd647c90f68c539721b8da993864eef18fef449b312f5c76",
    "source": "RELEASE-NOTES.md",
-   "source_sha256": "3fe8dfdda218ea938dc8fba0d8b917f2efc78f49dd7d5c535e1ef24dac4ec80b",
-   "title": "Nhill 3.0.0 — notes de version / release notes"
+   "source_sha256": "ef2b5583fea1e49f9ed3e4c928b072bb17d82a013ff0bed76053b12617b29d72",
+   "title": "Nhill 3.0.1 — notes de version / release notes"
   },
   "docs/pdf/en/01-technical-audit.pdf": {
    "bytes": 111930,
@@ -51,43 +51,43 @@
    "title": "UI/UX audit — Nhill Business, Nhill POS, Nhill Console"
   },
   "docs/pdf/en/03-security-audit.pdf": {
-   "bytes": 85287,
+   "bytes": 97319,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:40+00:00",
+   "generated": "2026-12-10T09:05:30+00:00",
    "lang": "en",
-   "pdf_sha256": "24adef00af668fb2c91057c776aa50758b6c423f57b21f43b685db9fc42229f6",
+   "pdf_sha256": "18e2d3d2ad84ae918a53b56607948a5c1ca35e304041f6a0151108574c2f5abf",
    "source": "docs/en/03-security-audit.md",
-   "source_sha256": "1fa638ee6a7d9a2c4d8fa10b61b0ab7245990b4680cf758d90e334f54ba7dca3",
-   "title": "Security audit — Nhill 3.0.0"
+   "source_sha256": "a153e29e4cae1b439064ac5d1cf8444949b76bef0401ca8f8b0059bf175211a7",
+   "title": "Security audit — Nhill 3.0.0, updated in 3.0.1"
   },
   "docs/pdf/en/api-reference.pdf": {
-   "bytes": 276291,
+   "bytes": 276305,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:32+00:00",
+   "generated": "2026-12-10T09:05:28+00:00",
    "lang": "en",
-   "pdf_sha256": "2c5d25c2cce5f0741ded527926d35681c7eddc9a55bef626f6ecd809b5149d1f",
+   "pdf_sha256": "050a77ed8b724316e057435820c92d9077430010a01c9fba978c98c070e374af",
    "source": "docs/en/api-reference.md",
-   "source_sha256": "051406ae0bac9758d7f2182343e00c4192347fbaa77d5efeebf260d7a5ef62dc",
+   "source_sha256": "d4684ab05d1d22b844af5b506dd59a388f1527b407197d7282c3b580e6900013",
    "title": "Nhill — API v1 reference"
   },
   "docs/pdf/en/build-guide.pdf": {
-   "bytes": 104341,
+   "bytes": 104956,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:59+00:00",
+   "generated": "2026-12-10T09:05:32+00:00",
    "lang": "en",
-   "pdf_sha256": "ed25ee4ea0c25881f88c9995a3049b1282c148fdb4063182cd4c2b9d5877ff9f",
+   "pdf_sha256": "4b603d41f58a9e9b16040c2c73081875f23cce836673506a0212a18aa943277f",
    "source": "docs/en/build-guide.md",
-   "source_sha256": "a7f2706f409d46978bc9a4fb02f2d7e78bbfc5c82e57232bced384de7434036f",
+   "source_sha256": "32f8668097ca12c346fd00789186259afdc8d6e6ff213e5ef09a1f87eb70905e",
    "title": "Nhill 3.0 — Build and release guide"
   },
   "docs/pdf/en/changelog.pdf": {
-   "bytes": 112039,
+   "bytes": 125271,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:43+00:00",
+   "generated": "2026-12-10T09:05:33+00:00",
    "lang": "en",
-   "pdf_sha256": "75ced1d22d91dd23253db70df99b4792491c43cdba4495b0affe22b9eec547dd",
+   "pdf_sha256": "63c1f4cede6a3e552846cacf8555857e103791e9c14ce1adc2c8aaec39cdc323",
    "source": "docs/en/changelog.md",
-   "source_sha256": "90631897ccfef4dc3b222be73ba522b2a0704a68ffa451adbeed9b5a4e126c4d",
+   "source_sha256": "bf1954968440c51612c625090015e1bfed0cee9ff94bbe68d61dd1fb5eee3ae3",
    "title": "Changelog"
   },
   "docs/pdf/en/configuration-guide.pdf": {
@@ -101,13 +101,13 @@
    "title": "Nhill 3.0 — Configuration guide"
   },
   "docs/pdf/en/database-reference.pdf": {
-   "bytes": 991022,
+   "bytes": 991079,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:34+00:00",
+   "generated": "2026-12-10T09:05:29+00:00",
    "lang": "en",
-   "pdf_sha256": "4d90d66e4502985894d0b47a0c45d84faee9c76dd246f1bd31da79c2846045f8",
+   "pdf_sha256": "d522ccdd47c82a273532f4df4c86430e87345e2e9518c1fb65e41c3c250478f9",
    "source": "docs/en/database-reference.md",
-   "source_sha256": "54c98192f28c4ffbb4e0eb82ef31d39abc5a7aa101297c1b857d0ea972292b4b",
+   "source_sha256": "2083a7090aedde07b687029bd14d311071460afbf82d36a4bbc8126ec03e4389",
    "title": "Nhill — Database reference"
   },
   "docs/pdf/en/database.pdf": {
@@ -121,13 +121,13 @@
    "title": "Nhill 3.0 — Database component"
   },
   "docs/pdf/en/developer-guide.pdf": {
-   "bytes": 126258,
+   "bytes": 126662,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:45+00:00",
+   "generated": "2026-12-10T09:05:34+00:00",
    "lang": "en",
-   "pdf_sha256": "670eeeb8e33325c5b8d2f34ad166c2a9f361871d91531bbc7ecce93f2481fb34",
+   "pdf_sha256": "5610b266da09bf27e00685b0658adb9d18ac686fefa901937069f4f809312c88",
    "source": "docs/en/developer-guide.md",
-   "source_sha256": "4cf8c3eb1b9d5757acf856f5cb4feabd83e302cf0a2f467f7460f8e74ab7fde4",
+   "source_sha256": "8e5be88198a3d4c06c842fc4bbb88b7ab60d9ebe1a86861639da2a13a28d0f54",
    "title": "Nhill 3.0 — Developer guide"
   },
   "docs/pdf/en/index.pdf": {
@@ -221,14 +221,14 @@
    "title": "Nhill 3.0 — User guide"
   },
   "docs/pdf/en/validation-report.pdf": {
-   "bytes": 156116,
+   "bytes": 167842,
    "engine": "playwright",
-   "generated": "2026-10-29T06:15:54+00:00",
+   "generated": "2026-12-10T09:05:35+00:00",
    "lang": "en",
-   "pdf_sha256": "9d15e2de6c6b563d4c42bf7f65252130b8d9586ef62eb2df844bc55eb2d24a3c",
+   "pdf_sha256": "33465a274c0cac693699eb5bc505c6489c437602836d5d29ed241474d4a753d0",
    "source": "docs/en/validation-report.md",
-   "source_sha256": "92de853ebc7cd554f76fb2fb3032981149f1ab0bce2b8c49015ec420349258cf",
-   "title": "Validation report — Nhill 3.0.0"
+   "source_sha256": "3decb04f9b7308b719945639785bc7bf3f1302859b39d9bc474dbffcd352e29b",
+   "title": "Validation report — Nhill 3.0.1"
   },
   "docs/pdf/en/vps-deployment-hostinger.pdf": {
    "bytes": 137619,
@@ -281,14 +281,14 @@
    "title": "Audit UI/UX — Nhill Business, Nhill POS, Nhill Console"
   },
   "docs/pdf/fr/03-audit-securite.pdf": {
-   "bytes": 87142,
+   "bytes": 102550,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:19+00:00",
+   "generated": "2026-12-10T09:05:22+00:00",
    "lang": "fr",
-   "pdf_sha256": "951d0b92627c3b9e578b23be018118417bc0bc99082aadda51de2a3d9e22f78d",
+   "pdf_sha256": "eee7fd685ddd811dec90e2f56fdab730c594a2d50e8d1f7ac63e423b6b8a37b3",
    "source": "docs/fr/03-audit-securite.md",
-   "source_sha256": "0e77f8fbb2498be881623fde38637483ae4161af62adcaac938ea84869ff487b",
-   "title": "Audit de sécurité — Nhill 3.0.0"
+   "source_sha256": "d43f325d26c9c8e39a1d2ae8315874caf74d4b3dc5193efacb077756bae13e28",
+   "title": "Audit de sécurité — Nhill 3.0.0, mis à jour en 3.0.1"
   },
   "docs/pdf/fr/base-de-donnees.pdf": {
    "bytes": 66455,
@@ -301,13 +301,13 @@
    "title": "Nhill 3.0 — Composant base de données"
   },
   "docs/pdf/fr/changelog.pdf": {
-   "bytes": 114710,
+   "bytes": 128108,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:20+00:00",
+   "generated": "2026-12-10T09:05:23+00:00",
    "lang": "fr",
-   "pdf_sha256": "d139a3560c482cc2b96e987de53b824eda54f64dbafecb6bbfd6ef4efe859694",
+   "pdf_sha256": "2d1a4aaf04ad5cdb7e263b1191b739d3b2810432330428720be9554cf85d9707",
    "source": "docs/fr/changelog.md",
-   "source_sha256": "16e08c73818a58344983493bd7adf5106945232293b5e8471382f01ab988dbbc",
+   "source_sha256": "269112293e13317c13d134104dd1ee56ca1f63ebb3be7b755f62f868204a8414",
    "title": "Journal des modifications"
   },
   "docs/pdf/fr/deploiement-vps-hostinger.pdf": {
@@ -321,13 +321,13 @@
    "title": "Déploiement de Nhill Server sur un VPS Hostinger (France)"
   },
   "docs/pdf/fr/guide-compilation.pdf": {
-   "bytes": 107827,
+   "bytes": 108435,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:58+00:00",
+   "generated": "2026-12-10T09:05:24+00:00",
    "lang": "fr",
-   "pdf_sha256": "71ea30d6374499f8a11387ecee3208b88ad33d4631b956c4a3233a7697cfcb7d",
+   "pdf_sha256": "e7007352d3fecbd44ed9a605398668cbf94aa3277eb45067afe6959062b9c42a",
    "source": "docs/fr/guide-compilation.md",
-   "source_sha256": "e4ad4d6754a89532ad7959f34a6d397ab9d44ea42d57cee75e4bdcaa6278acdf",
+   "source_sha256": "f53c99fc705f5e34e98a3a32f52bbca2c94cc56f65d685e482431430fca00aff",
    "title": "Nhill 3.0 — Guide de compilation et de livraison"
   },
   "docs/pdf/fr/guide-configuration.pdf": {
@@ -341,13 +341,13 @@
    "title": "Nhill 3.0 — Guide de configuration"
   },
   "docs/pdf/fr/guide-developpement.pdf": {
-   "bytes": 128982,
+   "bytes": 129390,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:24+00:00",
+   "generated": "2026-12-10T09:05:25+00:00",
    "lang": "fr",
-   "pdf_sha256": "c8baa16eefcdbccc2b634d5923a2b2f6c35816a20626537ef09986d474222877",
+   "pdf_sha256": "2a77d7dc384fcccd9e81e646fcb7ea54683aa5e324a43d9d86e9b2ac42b043bc",
    "source": "docs/fr/guide-developpement.md",
-   "source_sha256": "5767a5d2c24a95ec4eda34c3caab393b8a59ab9ccb0249380f6aed8b29a1e156",
+   "source_sha256": "9687f9104df3f9ae1ad7f5567632639144232645260474c4215f1a011b283da8",
    "title": "Nhill 3.0 — Guide du développeur"
   },
   "docs/pdf/fr/guide-installation.pdf": {
@@ -381,13 +381,13 @@
    "title": "Documentation de Nhill 3.0"
   },
   "docs/pdf/fr/licences-dependances.pdf": {
-   "bytes": 39464,
+   "bytes": 40027,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:16+00:00",
+   "generated": "2026-12-10T09:05:21+00:00",
    "lang": "fr",
-   "pdf_sha256": "02e6e2a4a1e062af31acd2484a2ed5af29af821a4b1175b98ab7e5353015c381",
+   "pdf_sha256": "d0a9c2bff67dce55ba110f47ccfeb54866467dd161fb7292919c359caccdfe36",
    "source": "docs/licences-dependances.md",
-   "source_sha256": "9a46b705adb367c86c06cd5c66d1ecf9c6951ec9a0e040bfa2956709ef7970d5",
+   "source_sha256": "f0d432b9c642b3283b95ad1266125dbba268dab8b6b4db33541f38352a8a3ad7",
    "title": "Dépendances et licences (Nhill 3.0)"
   },
   "docs/pdf/fr/matrice-conformite-site.pdf": {
@@ -441,33 +441,33 @@
    "title": "Paramètres légaux de Nhill 3.0"
   },
   "docs/pdf/fr/rapport-validation.pdf": {
-   "bytes": 160791,
+   "bytes": 171193,
    "engine": "playwright",
-   "generated": "2026-10-29T06:15:52+00:00",
+   "generated": "2026-12-10T09:05:27+00:00",
    "lang": "fr",
-   "pdf_sha256": "a156d8336538a05610d2b139bd7dd3b7208830325125a0f168730b26bc768e78",
+   "pdf_sha256": "c30bab7178d1ea35758ad98a1e21a96c7d2ffa5c710ed172c23ea93a4beff4a4",
    "source": "docs/fr/rapport-validation.md",
-   "source_sha256": "347615751381a7835485af4c08fc1f1a245cd193b6fa07abfc15b33b40be4110",
-   "title": "Rapport de validation — Nhill 3.0.0"
+   "source_sha256": "e2f5e2d139c60f2b8015c265ed88a5badc3c92e34472a3a9c39b6dd0bc15963c",
+   "title": "Rapport de validation — Nhill 3.0.1"
   },
   "docs/pdf/fr/reference-api.pdf": {
-   "bytes": 279871,
+   "bytes": 279880,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:09+00:00",
+   "generated": "2026-12-10T09:05:18+00:00",
    "lang": "fr",
-   "pdf_sha256": "c7fe6e4ad39bcea6c4e8b30028460415e33b38bf9f560a3189256a3274cd718c",
+   "pdf_sha256": "f9c9cceef03cc34fdc9f47b0fd3bbce1a2205d1ae7fa4993d762d3b4ddf3cb34",
    "source": "docs/fr/reference-api.md",
-   "source_sha256": "6b665e263d88726bbe399fa3ab78ad319a871b4255b89332985491e39bf82558",
+   "source_sha256": "07fc123dd2487c8bd832dac03cabb5ecd9910953b4d22eba0c8c768fee913a18",
    "title": "Nhill — Référence de l'API v1"
   },
   "docs/pdf/fr/reference-base-de-donnees.pdf": {
-   "bytes": 994818,
+   "bytes": 994883,
    "engine": "playwright",
-   "generated": "2026-10-29T05:58:11+00:00",
+   "generated": "2026-12-10T09:05:20+00:00",
    "lang": "fr",
-   "pdf_sha256": "1c874d819be618ff287753ac5ba4506e0cfeddc658e41135a1b362732f010381",
+   "pdf_sha256": "a8d7e3c5e443ec643d44823c3100ebe92b8dcd0ea1f5b1e5ef90b7319fe24f21",
    "source": "docs/fr/reference-base-de-donnees.md",
-   "source_sha256": "e997f222817a9ccecd6382b70c1b1c4d9c29cdd52ab706ea94971ccf670b00b8",
+   "source_sha256": "df0af4bd94d14f9a441b8be368178b99ad58b55a6553b36a397b76b6f85c46b7",
    "title": "Nhill — Référence de la base de données"
   },
   "docs/pdf/fr/securite.pdf": {

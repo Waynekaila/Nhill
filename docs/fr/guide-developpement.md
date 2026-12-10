@@ -77,8 +77,8 @@ NH_DEV_STATE=/tmp/nhdev scripts/dev/dev-stack.sh stop
   puis « Premier accès » dans `build/client/nhill-console`.
 - Les données de démonstration sont toutes marquées « (démo) » ; le script refuse un
   serveur non local.
-- **C++17 obligatoire** : libpqxx et cpp-httplib de la distribution sont compilés en
-  C++17 ; compiler Nhill en C++20 rompt l'ABI.
+- **C++17 obligatoire** : libpqxx de la distribution est compilée en C++17 ; compiler
+  Nhill en C++20 rompt l'ABI. cpp-httplib est la copie de `third_party/cpp-httplib` (3.0.1).
 
 ## 4. Tests
 

@@ -2,7 +2,7 @@
 
 *Français : [../fr/reference-base-de-donnees.md](../fr/reference-base-de-donnees.md)*
 
-**Generated** by `scripts/docs/gen_db_reference.py` from a PostgreSQL database migrated with the repository's migrations (do not edit by hand; continuous integration checks that it is up to date). Version 3.0.0: 71 tables and 29 functions in the `nhill` schema, 15 migrations.
+**Generated** by `scripts/docs/gen_db_reference.py` from a PostgreSQL database migrated with the repository's migrations (do not edit by hand; continuous integration checks that it is up to date). Version 3.0.1: 71 tables and 29 functions in the `nhill` schema, 15 migrations.
 
 ## Principles
 

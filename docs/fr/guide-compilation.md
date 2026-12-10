@@ -58,7 +58,8 @@ Un inventaire des versions installées est écrit dans `build/logs/deps-manifest
 Sans accès aux dépôts `apt` (réseau filtré) : `scripts/bootstrap-deps-from-source.sh`
 compile les dépendances depuis des étiquettes précises de leurs dépôts officiels dans un
 préfixe privé. Méthode de secours : préférez les paquets de la distribution, qui reçoivent
-les correctifs de sécurité (cpp-httplib 0.14 en particulier, voir l'audit de sécurité).
+les correctifs de sécurité. cpp-httplib n'est plus une dépendance externe depuis 3.0.1 : sa
+copie vérifiée est dans `third_party/cpp-httplib` (voir son README pour la mettre à jour).
 
 ### 3.2 Compilation et tests
 

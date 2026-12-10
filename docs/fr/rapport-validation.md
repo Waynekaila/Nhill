@@ -1,6 +1,34 @@
-# Rapport de validation — Nhill 3.0.0
+# Rapport de validation — Nhill 3.0.1
 
 *English: [../en/validation-report.md](../en/validation-report.md)*
+
+## Version 3.0.1 — corrections de l'audit du 10 décembre 2026
+
+| | |
+|---|---|
+| Date | 10 décembre 2026 |
+| Version | 3.0.1 (`project(nhill VERSION 3.0.1)`), branche `release/3.0.1` |
+| Contenu | corrections listées dans `changelog.md` et `03-audit-securite.md` § 8 ; aucune migration |
+
+### Tests exécutés dans l'espace de travail (Ubuntu 24.04, PostgreSQL 16)
+
+Serveur et tests compilés avec **AddressSanitizer et UndefinedBehaviorSanitizer**
+(`-fsanitize=address,undefined`, arrêt à la première erreur) :
+
+| Suite | Résultat |
+|---|---|
+| `common` | **24/24** (dont 2 ajoutés : troncature UTF-8) |
+| `server` | **122 réussis, 1 ignoré** (`Samples.GenerateDocumentSamples`) sur 123 (dont 1 ajouté : journal accentué) ; aucune erreur des détecteurs |
+| `setup` | **6/6** |
+| Analyse statique | cppcheck 2.13 (`warning,performance,portability`) : un vrai défaut signalé (pointeur global vers l'application, remplacé par le fil d'arrêt) ; les autres signalements sont de performance |
+| Essais manuels du binaire | second serveur sur un port occupé : **code de sortie 1** et message `cannot listen` ; arrêt par SIGTERM : **code 0** |
+
+Les détecteurs ont aussi trouvé une lecture de mémoire libérée **dans un test** (boucle
+sur une réponse temporaire, `Isolation.OtherEstablishmentsDataIsUnreachable`), corrigée.
+
+Les suites `client` et `keychain`, les paquets `.deb`, les installateurs Windows et l'APK
+sont construits et testés par la CI de la branche `release/3.0.1` ; les numéros
+d'exécution sont donnés dans la publication GitHub de la version.
 
 ## Version 3.0.0 — formules, documents, données, mise en service
 

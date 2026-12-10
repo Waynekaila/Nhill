@@ -2,7 +2,7 @@
 
 *English: [../en/database-reference.md](../en/database-reference.md)*
 
-Document **généré** par `scripts/docs/gen_db_reference.py` à partir d'une base PostgreSQL migrée avec les migrations du dépôt (ne pas modifier à la main ; l'intégration continue vérifie qu'il est à jour). Version 3.0.0 : 71 tables et 29 fonctions dans le schéma `nhill`, 15 migrations.
+Document **généré** par `scripts/docs/gen_db_reference.py` à partir d'une base PostgreSQL migrée avec les migrations du dépôt (ne pas modifier à la main ; l'intégration continue vérifie qu'il est à jour). Version 3.0.1 : 71 tables et 29 fonctions dans le schéma `nhill`, 15 migrations.
 
 ## Principes
 

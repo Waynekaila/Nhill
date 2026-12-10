@@ -4,6 +4,49 @@
 
 Format inspiré de « Keep a Changelog » ; numérotation sémantique.
 
+## [3.0.1] — 10 décembre 2026 (branche `release/3.0.1`)
+
+Version corrective, issue d'un audit du code (détail : `03-audit-securite.md` § 8). API
+`v1` et schéma de base inchangés (aucune migration) ; les applications 3.0.0 restent
+acceptées par le serveur.
+
+### Sécurité
+
+- **cpp-httplib 0.67.0** intégré au serveur (`third_party/cpp-httplib`, en-tête inchangé,
+  version et empreintes dans son README) à la place du paquet de la distribution :
+  corrige le risque R1 (CVE-2025-46728, CVE-2025-53629 du paquet Ubuntu 24.04, et avis de
+  2026 visant aussi la version 0.18.7 de Debian 13). Le paquet `libcpp-httplib-dev` n'est
+  plus nécessaire.
+- Une notification n'est marquée lue que par un utilisateur qui peut la voir.
+- Nom des fichiers téléchargés assaini dans `Content-Disposition`.
+
+### Corrections
+
+- Journal d'activité : réponse 500 pour tous ses lecteurs dès qu'un détail accentué
+  dépassait 60 octets (caractère coupé en deux). Même défaut corrigé pour l'en-tête
+  `User-Agent` enregistré à la connexion, les rapports d'erreur des applications, le motif
+  d'échec d'un paiement, la description envoyée à PayPal et l'erreur SMTP (le message était
+  alors relancé sans fin).
+- Serveur incapable d'ouvrir son port : il se terminait avec le code 0 et systemd ne
+  voyait pas la panne. Arrêt par SIGINT/SIGTERM traité par un fil dédié.
+- Un second serveur lancé sur le même port le partageait avec le premier (`SO_REUSEPORT`)
+  et recevait une partie des requêtes : il refuse désormais de démarrer.
+- E-mails : un envoi SMTP lent pouvait dépasser le délai d'inactivité de la transaction et
+  partir deux fois.
+- Après un redémarrage de PostgreSQL, jusqu'à trois nouvelles tentatives sur une connexion
+  morte du pool (une seule auparavant : erreurs 500).
+- Justificatifs de dépense : photos acceptées jusqu'à 5 Mo et 8192 pixels (refusées au-delà
+  de 2 Mo, avec le champ « logo »).
+- Applications : une coupure du réseau ou une erreur 5xx pendant le renouvellement de la
+  session ne déconnecte plus l'utilisateur ; au lancement, le jeton mémorisé n'est plus
+  effacé sur une erreur 5xx.
+
+### Tests ajoutés
+
+- `Validation.Utf8TruncateKeepsCharactersWhole`, `Validation.Utf8TruncateRepairsInvalidBytes`
+  (common), `Activity.LongAccentedDetailsAreShortenedWithoutBreakingTheJournal` (serveur),
+  `refreshFailureOnServerSideKeepsTheSession` (client).
+
 ## [3.0.0] — non publiée (branche `release/3.0.0`)
 
 Version majeure : les fonctions suivent la formule de chaque établissement, factures

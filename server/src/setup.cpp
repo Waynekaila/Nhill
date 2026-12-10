@@ -6,6 +6,8 @@
 #include <httplib.h>
 #include <pqxx/pqxx>
 
+#include "http/app.hpp"
+
 #include <atomic>
 #include <chrono>
 #include <cstdio>
@@ -504,8 +506,11 @@ bool runSetupServer(const std::string& configPath, const Config& cfg, const std:
         }
     });
     srv.set_payload_max_length(64 * 1024);
+    useExclusiveListenSocket(srv);
     log::info("setup mode listening on " + cfg.listenAddress + ":" + std::to_string(cfg.listenPort));
-    srv.listen(cfg.listenAddress, cfg.listenPort);
+    // 3.0.1: a port that cannot be opened is an error (exit status 1), not a normal end.
+    if (!srv.listen(cfg.listenAddress, cfg.listenPort) && !installed)
+        throw std::runtime_error("cannot listen on " + cfg.listenAddress + ":" + std::to_string(cfg.listenPort));
     return installed;
 }
 

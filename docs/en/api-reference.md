@@ -2,7 +2,7 @@
 
 *Français : [../fr/reference-api.md](../fr/reference-api.md)*
 
-**Generated** from the server's code by `scripts/docs/gen_api_reference.py` (do not edit by hand: change the code or `scripts/docs/api_descriptions.py`, then run the script again; continuous integration checks that this file is up to date). Version 3.0.0: 198 endpoints in normal operation and 5 in setup mode.
+**Generated** from the server's code by `scripts/docs/gen_api_reference.py` (do not edit by hand: change the code or `scripts/docs/api_descriptions.py`, then run the script again; continuous integration checks that this file is up to date). Version 3.0.1: 198 endpoints in normal operation and 5 in setup mode.
 
 ## Conventions
 

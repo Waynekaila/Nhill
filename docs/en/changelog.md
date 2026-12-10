@@ -4,6 +4,47 @@
 
 Format inspired by "Keep a Changelog"; semantic versioning.
 
+## [3.0.1] — 10 December 2026 (branch `release/3.0.1`)
+
+Corrective version, from a code audit (details: `03-security-audit.md` § 8). API `v1` and
+database schema unchanged (no migration); 3.0.0 applications are still accepted by the
+server.
+
+### Security
+
+- **cpp-httplib 0.67.0** built into the server (`third_party/cpp-httplib`, unchanged
+  header, version and digests in its README) instead of the distribution package: fixes
+  risk R1 (CVE-2025-46728, CVE-2025-53629 of the Ubuntu 24.04 package, and 2026 advisories
+  that also affect Debian 13's 0.18.7). The `libcpp-httplib-dev` package is no longer
+  needed.
+- A notification is marked as read only by a user who can see it.
+- Downloaded file names sanitised in `Content-Disposition`.
+
+### Fixes
+
+- Activity log: 500 answer to every reader as soon as an accented detail exceeded 60 bytes
+  (character cut in two). Same defect fixed for the `User-Agent` header recorded at sign-in,
+  application error reports, the failure reason of a payment, the description sent to
+  PayPal and the SMTP error (the message was then retried forever).
+- Server unable to open its port: it exited with status 0 and systemd did not see the
+  failure. SIGINT/SIGTERM handled by a dedicated thread.
+- A second server started on the same port shared it with the first one (`SO_REUSEPORT`)
+  and received part of the requests: it now refuses to start.
+- E-mails: a slow SMTP exchange could exceed the transaction's idle limit and be sent
+  twice.
+- After a PostgreSQL restart, up to three retries on a dead pool connection (one before:
+  500 errors).
+- Expense receipts: photos accepted up to 5 MB and 8192 pixels (refused above 2 MB, with
+  the field "logo").
+- Applications: a network cut or a 5xx error while the session is refreshed no longer signs
+  the user out; at launch, the remembered token is no longer erased on a 5xx error.
+
+### Tests added
+
+- `Validation.Utf8TruncateKeepsCharactersWhole`, `Validation.Utf8TruncateRepairsInvalidBytes`
+  (common), `Activity.LongAccentedDetailsAreShortenedWithoutBreakingTheJournal` (server),
+  `refreshFailureOnServerSideKeepsTheSession` (client).
+
 ## [3.0.0] — unreleased (branch `release/3.0.0`)
 
 Major version: functions follow each business's plan, invoices shared by Nhill Business
