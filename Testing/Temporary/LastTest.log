@@ -1,0 +1,707 @@
+Start testing: Dec 10 13:40 UTC
+----------------------------------------------------------
+1/5 Testing: common
+1/5 Test: common
+Command: "/home/runner/work/Nhill/Nhill/build/tests/test_common"
+Directory: /home/runner/work/Nhill/Nhill/build/tests
+"common" start time: Dec 10 13:40 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 26 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from Int128
+[ RUN      ] Int128.FixedArithmetic
+[       OK ] Int128.FixedArithmetic (0 ms)
+[ RUN      ] Int128.MatchesNativeInt128
+[       OK ] Int128.MatchesNativeInt128 (10 ms)
+[----------] 2 tests from Int128 (10 ms total)
+
+[----------] 7 tests from Money
+[ RUN      ] Money.ParsesWithBothSeparators
+[       OK ] Money.ParsesWithBothSeparators (0 ms)
+[ RUN      ] Money.RejectsMalformedOrTooPrecise
+[       OK ] Money.RejectsMalformedOrTooPrecise (0 ms)
+[ RUN      ] Money.NoFloatingPointDrift
+[       OK ] Money.NoFloatingPointDrift (16 ms)
+[ RUN      ] Money.Formatting
+[       OK ] Money.Formatting (0 ms)
+[ RUN      ] Money.MulDivRounding
+[       OK ] Money.MulDivRounding (0 ms)
+[ RUN      ] Money.AmountInWordsFrench
+[       OK ] Money.AmountInWordsFrench (0 ms)
+[ RUN      ] Money.AmountInWordsEnglish
+[       OK ] Money.AmountInWordsEnglish (0 ms)
+[----------] 7 tests from Money (16 ms total)
+
+[----------] 5 tests from Tax
+[ RUN      ] Tax.LineComputationDrcVat
+[       OK ] Tax.LineComputationDrcVat (0 ms)
+[ RUN      ] Tax.FractionalQuantities
+[       OK ] Tax.FractionalQuantities (0 ms)
+[ RUN      ] Tax.RoundingModesDiffer
+[       OK ] Tax.RoundingModesDiffer (0 ms)
+[ RUN      ] Tax.MixedRatesBuckets
+[       OK ] Tax.MixedRatesBuckets (0 ms)
+[ RUN      ] Tax.RejectsInvalidLines
+[       OK ] Tax.RejectsInvalidLines (0 ms)
+[----------] 5 tests from Tax (0 ms total)
+
+[----------] 1 test from Fx
+[ RUN      ] Fx.ExactConversion
+[       OK ] Fx.ExactConversion (0 ms)
+[----------] 1 test from Fx (0 ms total)
+
+[----------] 3 tests from Code
+[ RUN      ] Code.GenerateIsCanonicalAndUnique
+[       OK ] Code.GenerateIsCanonicalAndUnique (6 ms)
+[ RUN      ] Code.NormalizationIsTolerant
+[       OK ] Code.NormalizationIsTolerant (0 ms)
+[ RUN      ] Code.DeterministicSourceGivesSameCode
+[       OK ] Code.DeterministicSourceGivesSameCode (0 ms)
+[----------] 3 tests from Code (6 ms total)
+
+[----------] 8 tests from Validation
+[ RUN      ] Validation.Email
+[       OK ] Validation.Email (0 ms)
+[ RUN      ] Validation.PhoneAndLegalIds
+[       OK ] Validation.PhoneAndLegalIds (0 ms)
+[ RUN      ] Validation.Passwords
+[       OK ] Validation.Passwords (0 ms)
+[ RUN      ] Validation.PasswordMinimumIsEightCharacters
+[       OK ] Validation.PasswordMinimumIsEightCharacters (0 ms)
+[ RUN      ] Validation.PasswordBlocklistCoversEightCharacterFavourites
+[       OK ] Validation.PasswordBlocklistCoversEightCharacterFavourites (0 ms)
+[ RUN      ] Validation.Text
+[       OK ] Validation.Text (0 ms)
+[ RUN      ] Validation.Utf8TruncateKeepsCharactersWhole
+[       OK ] Validation.Utf8TruncateKeepsCharactersWhole (0 ms)
+[ RUN      ] Validation.Utf8TruncateRepairsInvalidBytes
+[       OK ] Validation.Utf8TruncateRepairsInvalidBytes (0 ms)
+[----------] 8 tests from Validation (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 26 tests from 6 test suites ran. (33 ms total)
+[  PASSED  ] 26 tests.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"common" end time: Dec 10 13:40 UTC
+"common" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: server
+2/5 Test: server
+Command: "/home/runner/work/Nhill/Nhill/build/tests/server/test_server"
+Directory: /home/runner/work/Nhill/Nhill/build/tests/server
+"server" start time: Dec 10 13:40 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 124 tests from 34 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from Erasure
+[ RUN      ] Erasure.NotPossibleWhileTheEstablishmentHasFullAccess
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0001_platform"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0002_business"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0003_security"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0004_reference_data"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0005_helpers"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0006_activity_and_platform_stats"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0007_local_time"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0008_console_billing"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0009_pos"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0010_fk_indexes"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0011_password_recovery"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0012_plan_entitlements"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0013_documents"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0014_establishment_erasure"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"migration applied: 0015_search_patterns"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"compliance profile registered: CD v3"}
+{"ts":"2026-12-10T13:40:08Z","level":"info","msg":"compliance profile registered: INTL v2"}
+[       OK ] Erasure.NotPossibleWhileTheEstablishmentHasFullAccess (1814 ms)
+[ RUN      ] Erasure.WaitsNinetyDaysAfterTheEndOfAccessUnlessTheCustomerAsks
+[       OK ] Erasure.WaitsNinetyDaysAfterTheEndOfAccessUnlessTheCustomerAsks (42 ms)
+[ RUN      ] Erasure.DeletesEverythingKeepsTheBillingArchiveAndLogsTheErasure
+[       OK ] Erasure.DeletesEverythingKeepsTheBillingArchiveAndLogsTheErasure (130 ms)
+[ RUN      ] Erasure.KeepsTheAccountOfAPersonWhoBelongsToAnotherEstablishment
+[       OK ] Erasure.KeepsTheAccountOfAPersonWhoBelongsToAnotherEstablishment (53 ms)
+[ RUN      ] Erasure.TheApplicationRoleCannotUseTheErasureFlag
+[       OK ] Erasure.TheApplicationRoleCannotUseTheErasureFlag (70 ms)
+[----------] 5 tests from Erasure (2112 ms total)
+
+[----------] 1 test from Retention
+[ RUN      ] Retention.OldSentEmailsAndEndedSessionsAreDeletedByTheDailyJob
+{"ts":"2026-12-10T13:40:09Z","level":"info","msg":"email (log transport, not sent) template=welcome to=ol***@nhill.test"}
+[       OK ] Retention.OldSentEmailsAndEndedSessionsAreDeletedByTheDailyJob (33 ms)
+[----------] 1 test from Retention (33 ms total)
+
+[----------] 1 test from Search
+[ RUN      ] Search.PercentAndUnderscoreAreTakenLiterally
+[       OK ] Search.PercentAndUnderscoreAreTakenLiterally (31 ms)
+[----------] 1 test from Search (31 ms total)
+
+[----------] 7 tests from Documents
+[ RUN      ] Documents.PdfInvoiceContainsLegalDataAndNotice
+[       OK ] Documents.PdfInvoiceContainsLegalDataAndNotice (116 ms)
+[ RUN      ] Documents.LogoValidationAndInvalidStoredLogoFallback
+Syntax Warning: Invalid 'begincidrange' operator in ToUnicode CMap
+Syntax Warning: Invalid 'begincidrange' operator in ToUnicode CMap
+[       OK ] Documents.LogoValidationAndInvalidStoredLogoFallback (94 ms)
+[ RUN      ] Documents.NoticeOnlyForVatRegisteredAndDefReferenceIsRecorded
+[       OK ] Documents.NoticeOnlyForVatRegisteredAndDefReferenceIsRecorded (137 ms)
+[ RUN      ] Documents.TillInvoiceIsTheSameDocumentAsABusinessInvoice
+[       OK ] Documents.TillInvoiceIsTheSameDocumentAsABusinessInvoice (366 ms)
+[ RUN      ] Documents.TillInvoiceNeedsTheInvoiceFeature
+[       OK ] Documents.TillInvoiceNeedsTheInvoiceFeature (47 ms)
+[ RUN      ] Documents.EveryCurrencyHasTheSameMinorUnitsEverywhere
+[       OK ] Documents.EveryCurrencyHasTheSameMinorUnitsEverywhere (1 ms)
+[ RUN      ] Documents.StandardisedInvoiceFormForDrc
+[       OK ] Documents.StandardisedInvoiceFormForDrc (119 ms)
+[----------] 7 tests from Documents (884 ms total)
+
+[----------] 10 tests from Plans
+[ RUN      ] Plans.ConsoleSetsTheCapabilitiesOfAPlanWithoutCode
+[       OK ] Plans.ConsoleSetsTheCapabilitiesOfAPlanWithoutCode (38 ms)
+[ RUN      ] Plans.EveryFeatureOutsideThePlanIsAbsentAndRefusedForEveryRole
+[       OK ] Plans.EveryFeatureOutsideThePlanIsAbsentAndRefusedForEveryRole (1701 ms)
+[ RUN      ] Plans.SuppliersExistOnlyWithPurchasesOrExpenses
+[       OK ] Plans.SuppliersExistOnlyWithPurchasesOrExpenses (52 ms)
+[ RUN      ] Plans.DataOfARemovedFeatureIsNotReachableIndirectlyAndComesBack
+[       OK ] Plans.DataOfARemovedFeatureIsNotReachableIndirectlyAndComesBack (233 ms)
+[ RUN      ] Plans.LimitsAreEnforcedByTheServer
+[       OK ] Plans.LimitsAreEnforcedByTheServer (151 ms)
+[ RUN      ] Plans.ConcurrentRequestsCannotExceedALimit
+[       OK ] Plans.ConcurrentRequestsCannotExceedALimit (54 ms)
+[ RUN      ] Plans.ExpiryAndSuspensionLimitWritesNotReads
+[       OK ] Plans.ExpiryAndSuspensionLimitWritesNotReads (76 ms)
+[ RUN      ] Plans.EndOfGraceMovesToTheFallbackPlanWithItsRights
+[       OK ] Plans.EndOfGraceMovesToTheFallbackPlanWithItsRights (55 ms)
+[ RUN      ] Plans.AssignmentRuleGivesItsPlanToANewEstablishment
+[       OK ] Plans.AssignmentRuleGivesItsPlanToANewEstablishment (55 ms)
+[ RUN      ] Plans.OwnerExportsAllDataWhateverThePlanAndTheSubscription
+[       OK ] Plans.OwnerExportsAllDataWhateverThePlanAndTheSubscription (246 ms)
+[----------] 10 tests from Plans (2666 ms total)
+
+[----------] 5 tests from PasswordAdminReset
+[ RUN      ] PasswordAdminReset.TemporaryPasswordForcesANewPasswordAtNextSignIn
+[       OK ] PasswordAdminReset.TemporaryPasswordForcesANewPasswordAtNextSignIn (103 ms)
+[ RUN      ] PasswordAdminReset.OnlyForMembersOfTheAdministratorsOwnEstablishment
+[       OK ] PasswordAdminReset.OnlyForMembersOfTheAdministratorsOwnEstablishment (122 ms)
+[ RUN      ] PasswordAdminReset.AccountUsedInAnotherEstablishmentIsNotResetByOneOfThem
+[       OK ] PasswordAdminReset.AccountUsedInAnotherEstablishmentIsNotResetByOneOfThem (64 ms)
+[ RUN      ] PasswordAdminReset.ExpiredTemporaryPasswordIsRefused
+[       OK ] PasswordAdminReset.ExpiredTemporaryPasswordIsRefused (47 ms)
+[ RUN      ] PasswordAdminReset.TemporaryPasswordCannotBeUsedToJoinAnotherEstablishment
+[       OK ] PasswordAdminReset.TemporaryPasswordCannotBeUsedToJoinAnotherEstablishment (62 ms)
+[----------] 5 tests from PasswordAdminReset (400 ms total)
+
+[----------] 5 tests from PasswordEmailRecovery
+[ RUN      ] PasswordEmailRecovery.SameAnswerWhateverTheAccount
+[       OK ] PasswordEmailRecovery.SameAnswerWhateverTheAccount (52 ms)
+[ RUN      ] PasswordEmailRecovery.CodeResetsThePasswordOnceAndClosesSessions
+[       OK ] PasswordEmailRecovery.CodeResetsThePasswordOnceAndClosesSessions (59 ms)
+[ RUN      ] PasswordEmailRecovery.AttemptsExpiryAndNewRequestInvalidateTheCode
+[       OK ] PasswordEmailRecovery.AttemptsExpiryAndNewRequestInvalidateTheCode (97 ms)
+[ RUN      ] PasswordEmailRecovery.RepeatedRequestsAreThrottledIdenticallyForUnknownAddresses
+[       OK ] PasswordEmailRecovery.RepeatedRequestsAreThrottledIdenticallyForUnknownAddresses (94 ms)
+[ RUN      ] PasswordEmailRecovery.AccountSharedByTwoEstablishmentsReceivesACode
+[       OK ] PasswordEmailRecovery.AccountSharedByTwoEstablishmentsReceivesACode (59 ms)
+[----------] 5 tests from PasswordEmailRecovery (363 ms total)
+
+[----------] 6 tests from PasswordEmailDelivery
+[ RUN      ] PasswordEmailDelivery.CodeIsDeliveredBySmtpThenErasedFromTheOutbox
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=plan_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_by_admin to=sa***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_by_admin to=sa***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_by_admin to=ad***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_by_admin to=vi***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_by_admin to=sa***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_contact_admin to=sa***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_reset_code to=sa***@example.cd"}
+[       OK ] PasswordEmailDelivery.CodeIsDeliveredBySmtpThenErasedFromTheOutbox (46 ms)
+[ RUN      ] PasswordEmailDelivery.FailedDeliveryIsRetriedThenAbandonedWithoutKeepingTheCode
+{"ts":"2026-12-10T13:40:13Z","level":"info","msg":"email (log transport, not sent) template=password_changed to=ow***@example.cd"}
+{"ts":"2026-12-10T13:40:13Z","level":"error","msg":"email password_reset_code not delivered: SMTP delivery failed (Couldn't connect to server, SMTP 0): Failed to connect to 127.0.0.1 port 41715 after 0 ms: Couldn't connect to server"}
+{"ts":"2026-12-10T13:40:13Z","level":"error","msg":"email password_reset_code not delivered: SMTP delivery failed (Couldn't connect to server, SMTP 0): Failed to connect to 127.0.0.1 port 41715 after 0 ms: Couldn't connect to server"}
+{"ts":"2026-12-10T13:40:13Z","level":"error","msg":"email password_reset_code not delivered: SMTP delivery failed (Couldn't connect to server, SMTP 0): Failed to connect to 127.0.0.1 port 41715 after 0 ms: Couldn't connect to server"}
+{"ts":"2026-12-10T13:40:13Z","level":"error","msg":"email password_reset_code not delivered: SMTP delivery failed (Couldn't connect to server, SMTP 0): Failed to connect to 127.0.0.1 port 41715 after 0 ms: Couldn't connect to server"}
+{"ts":"2026-12-10T13:40:13Z","level":"error","msg":"email password_reset_code not delivered: SMTP delivery failed (Couldn't connect to server, SMTP 0): Failed to connect to 127.0.0.1 port 41715 after 0 ms: Couldn't connect to server"}
+[       OK ] PasswordEmailDelivery.FailedDeliveryIsRetriedThenAbandonedWithoutKeepingTheCode (34 ms)
+[ RUN      ] PasswordEmailDelivery.ExpiredCodeIsNotSent
+[       OK ] PasswordEmailDelivery.ExpiredCodeIsNotSent (26 ms)
+[ RUN      ] PasswordEmailDelivery.HeadersCannotBeInjected
+[       OK ] PasswordEmailDelivery.HeadersCannotBeInjected (0 ms)
+[ RUN      ] PasswordEmailDelivery.TemplatesAreTranslatedAndFilled
+[       OK ] PasswordEmailDelivery.TemplatesAreTranslatedAndFilled (0 ms)
+[ RUN      ] PasswordEmailDelivery.SignatureGivesTheSupportAddressOnlyWhenConfigured
+[       OK ] PasswordEmailDelivery.SignatureGivesTheSupportAddressOnlyWhenConfigured (0 ms)
+[----------] 6 tests from PasswordEmailDelivery (107 ms total)
+
+[----------] 2 tests from PasswordEmailConfig
+[ RUN      ] PasswordEmailConfig.SmtpRequiresTlsExceptOnLoopbackAndNoCredentialsInTheUrl
+[       OK ] PasswordEmailConfig.SmtpRequiresTlsExceptOnLoopbackAndNoCredentialsInTheUrl (0 ms)
+[ RUN      ] PasswordEmailConfig.SupportAddressIsOneValidAddress
+[       OK ] PasswordEmailConfig.SupportAddressIsOneValidAddress (0 ms)
+[----------] 2 tests from PasswordEmailConfig (0 ms total)
+
+[----------] 8 tests from Pos
+[ RUN      ] Pos.RegistersAreLimitedByThePlan
+[       OK ] Pos.RegistersAreLimitedByThePlan (48 ms)
+[ RUN      ] Pos.SaleWithSeveralPaymentsChangeStockAndReceipt
+[       OK ] Pos.SaleWithSeveralPaymentsChangeStockAndReceipt (142 ms)
+[ RUN      ] Pos.CashierIsLimitedToTheAssignedRegisterAndOwnSession
+[       OK ] Pos.CashierIsLimitedToTheAssignedRegisterAndOwnSession (101 ms)
+[ RUN      ] Pos.DiscountAboveTheLimitNeedsASupervisorApprovalUsedOnce
+[       OK ] Pos.DiscountAboveTheLimitNeedsASupervisorApprovalUsedOnce (128 ms)
+[ RUN      ] Pos.ReturnsAndVoidsUseCreditNotesRefundsAndRestock
+[       OK ] Pos.ReturnsAndVoidsUseCreditNotesRefundsAndRestock (212 ms)
+[ RUN      ] Pos.CashMovementsClosingVarianceAndZReport
+[       OK ] Pos.CashMovementsClosingVarianceAndZReport (142 ms)
+[ RUN      ] Pos.EstablishmentPromoCodes
+[       OK ] Pos.EstablishmentPromoCodes (95 ms)
+[ RUN      ] Pos.AccountantReadsSessionsButCannotSell
+[       OK ] Pos.AccountantReadsSessionsButCannotSell (114 ms)
+[----------] 8 tests from Pos (987 ms total)
+
+[----------] 2 tests from Isolation
+[ RUN      ] Isolation.OtherEstablishmentsDataIsUnreachable
+[       OK ] Isolation.OtherEstablishmentsDataIsUnreachable (89 ms)
+[ RUN      ] Isolation.PosSupportAndBillingIdentifiersOfAnotherEstablishmentAreUseless
+[       OK ] Isolation.PosSupportAndBillingIdentifiersOfAnotherEstablishmentAreUseless (182 ms)
+[----------] 2 tests from Isolation (272 ms total)
+
+[----------] 7 tests from Billing
+[ RUN      ] Billing.PlansExposePricesPerDurationAndCurrency
+[       OK ] Billing.PlansExposePricesPerDurationAndCurrency (14 ms)
+[ RUN      ] Billing.UpgradeIsImmediateWithProRataCredit
+[       OK ] Billing.UpgradeIsImmediateWithProRataCredit (58 ms)
+[ RUN      ] Billing.DowngradeIsPaidNowAndEffectiveAtPeriodEnd
+[       OK ] Billing.DowngradeIsPaidNowAndEffectiveAtPeriodEnd (63 ms)
+[ RUN      ] Billing.PromoCodesAreValidatedReservedAndConsumed
+[       OK ] Billing.PromoCodesAreValidatedReservedAndConsumed (89 ms)
+[ RUN      ] Billing.FullyDiscountedOrderIsAppliedWithoutPayment
+[       OK ] Billing.FullyDiscountedOrderIsAppliedWithoutPayment (37 ms)
+[ RUN      ] Billing.UnpaidOrdersExpireAndReleaseTheirPromo
+[       OK ] Billing.UnpaidOrdersExpireAndReleaseTheirPromo (59 ms)
+[ RUN      ] Billing.FailedPaymentsAreCountedAndNotified
+[       OK ] Billing.FailedPaymentsAreCountedAndNotified (34 ms)
+[----------] 7 tests from Billing (356 ms total)
+
+[----------] 3 tests from Providers
+[ RUN      ] Providers.SecretsAreWriteOnlyAndEncrypted
+[       OK ] Providers.SecretsAreWriteOnlyAndEncrypted (19 ms)
+[ RUN      ] Providers.StripeCheckoutAndVerifiedWebhook
+{"ts":"2026-12-10T13:40:15Z","level":"warn","msg":"webhook verification failed for provider stripee7166b"}
+[       OK ] Providers.StripeCheckoutAndVerifiedWebhook (37 ms)
+[ RUN      ] Providers.PaypalOrderCaptureAfterVerifiedApproval
+{"ts":"2026-12-10T13:40:15Z","level":"warn","msg":"webhook verification failed for provider paypal3f3671"}
+[       OK ] Providers.PaypalOrderCaptureAfterVerifiedApproval (36 ms)
+[----------] 3 tests from Providers (93 ms total)
+
+[----------] 1 test from Console
+[ RUN      ] Console.SubscriptionActionsAreAuditedAndRoleRestricted
+[       OK ] Console.SubscriptionActionsAreAuditedAndRoleRestricted (36 ms)
+[----------] 1 test from Console (36 ms total)
+
+[----------] 3 tests from Support
+[ RUN      ] Support.TicketsAreScopedAndInternalNotesHidden
+[       OK ] Support.TicketsAreScopedAndInternalNotesHidden (63 ms)
+[ RUN      ] Support.ErrorReportsAreGroupedByFingerprint
+[       OK ] Support.ErrorReportsAreGroupedByFingerprint (30 ms)
+[ RUN      ] Support.ErrorReportsMaskPersonalData
+[       OK ] Support.ErrorReportsMaskPersonalData (21 ms)
+[----------] 3 tests from Support (115 ms total)
+
+[----------] 4 tests from Activity
+[ RUN      ] Activity.OwnerSeesWhoDidWhatAndSellerOnlySeesOwnActions
+[       OK ] Activity.OwnerSeesWhoDidWhatAndSellerOnlySeesOwnActions (90 ms)
+[ RUN      ] Activity.ExportsAndPerEmployeeReport
+[       OK ] Activity.ExportsAndPerEmployeeReport (118 ms)
+[ RUN      ] Activity.SellerDashboardShowsOwnFiguresOnly
+[       OK ] Activity.SellerDashboardShowsOwnFiguresOnly (105 ms)
+[ RUN      ] Activity.LongAccentedDetailsAreShortenedWithoutBreakingTheJournal
+[       OK ] Activity.LongAccentedDetailsAreShortenedWithoutBreakingTheJournal (25 ms)
+[----------] 4 tests from Activity (339 ms total)
+
+[----------] 2 tests from PlatformStats
+[ RUN      ] PlatformStats.AggregatesPerEstablishmentWithoutRecordsAndAudited
+[       OK ] PlatformStats.AggregatesPerEstablishmentWithoutRecordsAndAudited (135 ms)
+[ RUN      ] PlatformStats.AggregateFunctionsKeepTenantIsolation
+[       OK ] PlatformStats.AggregateFunctionsKeepTenantIsolation (93 ms)
+[----------] 2 tests from PlatformStats (228 ms total)
+
+[----------] 1 test from LocalTime
+[ RUN      ] LocalTime.DocumentsAreDatedInTheEstablishmentTimeZone
+[       OK ] LocalTime.DocumentsAreDatedInTheEstablishmentTimeZone (62 ms)
+[----------] 1 test from LocalTime (62 ms total)
+
+[----------] 1 test from Samples
+[ RUN      ] Samples.GenerateDocumentSamples
+./tests/server/test_samples.cpp:13: Skipped
+set NH_SAMPLES_DIR to generate samples
+
+[  SKIPPED ] Samples.GenerateDocumentSamples (0 ms)
+[----------] 1 test from Samples (0 ms total)
+
+[----------] 2 tests from Stock
+[ RUN      ] Stock.MovementsOnlyAndNegativeStockRefused
+[       OK ] Stock.MovementsOnlyAndNegativeStockRefused (99 ms)
+[ RUN      ] Stock.ServicesDoNotTrackStockAndAdjustmentNeedsReason
+[       OK ] Stock.ServicesDoNotTrackStockAndAdjustmentNeedsReason (29 ms)
+[----------] 2 tests from Stock (129 ms total)
+
+[----------] 7 tests from Invoice
+[ RUN      ] Invoice.TotalsTaxesAndImmutability
+[       OK ] Invoice.TotalsTaxesAndImmutability (77 ms)
+[ RUN      ] Invoice.AmountsMustBeDecimalStrings
+[       OK ] Invoice.AmountsMustBeDecimalStrings (32 ms)
+[ RUN      ] Invoice.ConcurrentIssuingGivesUniqueConsecutiveNumbers
+[       OK ] Invoice.ConcurrentIssuingGivesUniqueConsecutiveNumbers (642 ms)
+[ RUN      ] Invoice.NetworkLossDuringSaleIsSafeToRetry
+[       OK ] Invoice.NetworkLossDuringSaleIsSafeToRetry (62 ms)
+[ RUN      ] Invoice.CreditNoteRestocksAndClosesInvoice
+[       OK ] Invoice.CreditNoteRestocksAndClosesInvoice (95 ms)
+[ RUN      ] Invoice.QuoteToInvoiceConversion
+[       OK ] Invoice.QuoteToInvoiceConversion (63 ms)
+[ RUN      ] Invoice.ForeignCurrencyRequiresAndFreezesExchangeRate
+[       OK ] Invoice.ForeignCurrencyRequiresAndFreezesExchangeRate (57 ms)
+[----------] 7 tests from Invoice (1031 ms total)
+
+[----------] 1 test from Payments
+[ RUN      ] Payments.ConcurrentPaymentsCannotOverpay
+[       OK ] Payments.ConcurrentPaymentsCannotOverpay (73 ms)
+[----------] 1 test from Payments (73 ms total)
+
+[----------] 1 test from Roles
+[ RUN      ] Roles.ServerEnforcesPermissions
+[       OK ] Roles.ServerEnforcesPermissions (63 ms)
+[----------] 1 test from Roles (63 ms total)
+
+[----------] 1 test from Reports
+[ RUN      ] Reports.CsvAndPdfExportsAndDashboard
+[       OK ] Reports.CsvAndPdfExportsAndDashboard (119 ms)
+[----------] 1 test from Reports (119 ms total)
+
+[----------] 1 test from Purchases
+[ RUN      ] Purchases.ReceiveStocksAndPay
+[       OK ] Purchases.ReceiveStocksAndPay (44 ms)
+[----------] 1 test from Purchases (44 ms total)
+
+[----------] 1 test from Catalog
+[ RUN      ] Catalog.CsvImportIsAllOrNothing
+[       OK ] Catalog.CsvImportIsAllOrNothing (27 ms)
+[----------] 1 test from Catalog (27 ms total)
+
+[----------] 6 tests from Subscription
+[ RUN      ] Subscription.TrialReminderGraceAndSuspension
+[       OK ] Subscription.TrialReminderGraceAndSuspension (71 ms)
+[ RUN      ] Subscription.AnnualPlanStaysAnnualDespiteMonthlyCodeRotation
+[       OK ] Subscription.AnnualPlanStaysAnnualDespiteMonthlyCodeRotation (84 ms)
+[ RUN      ] Subscription.AnnualExpiryAndPaymentDuringGraceKeepsContractDates
+[       OK ] Subscription.AnnualExpiryAndPaymentDuringGraceKeepsContractDates (44 ms)
+[ RUN      ] Subscription.PayingDuringTrialKeepsRemainingTrialDays
+[       OK ] Subscription.PayingDuringTrialKeepsRemainingTrialDays (32 ms)
+[ RUN      ] Subscription.PlanAudienceAndSeatLimits
+[       OK ] Subscription.PlanAudienceAndSeatLimits (53 ms)
+[ RUN      ] Subscription.PlanDetailsAreReservedToOwnersAndAdministrators
+[       OK ] Subscription.PlanDetailsAreReservedToOwnersAndAdministrators (238 ms)
+[----------] 6 tests from Subscription (525 ms total)
+
+[----------] 3 tests from Webhook
+[ RUN      ] Webhook.DuplicateDeliveryIsAppliedOnce
+[       OK ] Webhook.DuplicateDeliveryIsAppliedOnce (31 ms)
+[ RUN      ] Webhook.SignatureTimestampAndAmountAreVerified
+{"ts":"2026-12-10T13:40:18Z","level":"warn","msg":"webhook verification failed for provider generic"}
+{"ts":"2026-12-10T13:40:18Z","level":"warn","msg":"webhook verification failed for provider generic"}
+{"ts":"2026-12-10T13:40:18Z","level":"warn","msg":"webhook verification failed for provider generic"}
+[       OK ] Webhook.SignatureTimestampAndAmountAreVerified (37 ms)
+[ RUN      ] Webhook.FailedPaymentIsRecordedWithoutRights
+[       OK ] Webhook.FailedPaymentIsRecordedWithoutRights (33 ms)
+[----------] 3 tests from Webhook (102 ms total)
+
+[----------] 5 tests from Migrations
+[ RUN      ] Migrations.ApplicationRoleCanCheckPendingMigrationsAfterFirstRun
+[       OK ] Migrations.ApplicationRoleCanCheckPendingMigrationsAfterFirstRun (1 ms)
+[ RUN      ] Migrations.AppliedOnceAndIdempotent
+[       OK ] Migrations.AppliedOnceAndIdempotent (8 ms)
+[ RUN      ] Migrations.ModifiedMigrationIsRefused
+[       OK ] Migrations.ModifiedMigrationIsRefused (3 ms)
+[ RUN      ] Migrations.ApplicationRoleHasNoDdlAndNoBypass
+[       OK ] Migrations.ApplicationRoleHasNoDdlAndNoBypass (7 ms)
+[ RUN      ] Migrations.EverythingLivesInTheNhillSchemaClosedToOtherRoles
+[       OK ] Migrations.EverythingLivesInTheNhillSchemaClosedToOtherRoles (18 ms)
+[----------] 5 tests from Migrations (39 ms total)
+
+[----------] 5 tests from Establishment
+[ RUN      ] Establishment.CreateCompanyWithTrialAndCode
+[       OK ] Establishment.CreateCompanyWithTrialAndCode (29 ms)
+[ RUN      ] Establishment.IndividualEntrepreneurNeedsNoLegalIdAndHasOneSeat
+[       OK ] Establishment.IndividualEntrepreneurNeedsNoLegalIdAndHasOneSeat (28 ms)
+[ RUN      ] Establishment.ValidationRejectsBadInput
+[       OK ] Establishment.ValidationRejectsBadInput (10 ms)
+[ RUN      ] Establishment.DuplicateLegalIdIsRefusedWithoutRevealingName
+[       OK ] Establishment.DuplicateLegalIdIsRefusedWithoutRevealingName (35 ms)
+[ RUN      ] Establishment.ConcurrentCreationWithSameIdentifier
+[       OK ] Establishment.ConcurrentCreationWithSameIdentifier (40 ms)
+[----------] 5 tests from Establishment (144 ms total)
+
+[----------] 1 test from Trial
+[ RUN      ] Trial.CannotBeResetByRecreatingTheAccount
+[       OK ] Trial.CannotBeResetByRecreatingTheAccount (43 ms)
+[----------] 1 test from Trial (43 ms total)
+
+[----------] 4 tests from Auth
+[ RUN      ] Auth.LoginRefreshRotationAndReuseDetection
+[       OK ] Auth.LoginRefreshRotationAndReuseDetection (36 ms)
+[ RUN      ] Auth.BruteForceIsThrottled
+[       OK ] Auth.BruteForceIsThrottled (45 ms)
+[ RUN      ] Auth.LogoutAndPasswordChangeRevokeSessions
+[       OK ] Auth.LogoutAndPasswordChangeRevokeSessions (36 ms)
+[ RUN      ] Auth.PasswordMinimumIsEightCharactersOnEveryPath
+[       OK ] Auth.PasswordMinimumIsEightCharactersOnEveryPath (60 ms)
+[----------] 4 tests from Auth (178 ms total)
+
+[----------] 5 tests from Admin
+[ RUN      ] Admin.ConsoleFirstAccessAcceptsEightCharactersWithTotp
+[       OK ] Admin.ConsoleFirstAccessAcceptsEightCharactersWithTotp (7 ms)
+[ RUN      ] Admin.TotpVectorsRfc6238
+[       OK ] Admin.TotpVectorsRfc6238 (0 ms)
+[ RUN      ] Admin.ConsoleRequiresPasswordAndTotpAndCannotReadBusinessData
+[       OK ] Admin.ConsoleRequiresPasswordAndTotpAndCannotReadBusinessData (37 ms)
+[ RUN      ] Admin.WrongTotpIsRefusedAndRolesAreEnforced
+[       OK ] Admin.WrongTotpIsRefusedAndRolesAreEnforced (28 ms)
+[ RUN      ] Admin.SuspensionRevokesSessionsAndIsAudited
+[       OK ] Admin.SuspensionRevokesSessionsAndIsAudited (35 ms)
+[----------] 5 tests from Admin (108 ms total)
+
+[----------] 7 tests from Codes
+[ RUN      ] Codes.ValidationIsGenericForEveryFailure
+[       OK ] Codes.ValidationIsGenericForEveryFailure (84 ms)
+[ RUN      ] Codes.CodeAloneGivesNoAccess
+[       OK ] Codes.CodeAloneGivesNoAccess (27 ms)
+[ RUN      ] Codes.ValidationAttemptsAreLimited
+[       OK ] Codes.ValidationAttemptsAreLimited (11 ms)
+[ RUN      ] Codes.JoinWithInvitationGivesTheInvitedRole
+[       OK ] Codes.JoinWithInvitationGivesTheInvitedRole (35 ms)
+[ RUN      ] Codes.CollisionIsRetriedWithANewCode
+{"ts":"2026-12-10T13:40:19Z","level":"warn","msg":"establishment code collision, regenerating"}
+[       OK ] Codes.CollisionIsRetriedWithANewCode (36 ms)
+[ RUN      ] Codes.ScheduledRotationIsAtomicAndConcurrencySafe
+[       OK ] Codes.ScheduledRotationIsAtomicAndConcurrencySafe (177 ms)
+[ RUN      ] Codes.OnlyAuthorisedRolesSeeTheCode
+[       OK ] Codes.OnlyAuthorisedRolesSeeTheCode (33 ms)
+[----------] 7 tests from Codes (406 ms total)
+
+[----------] Global test environment tear-down
+[==========] 124 tests from 34 test suites ran. (12129 ms total)
+[  PASSED  ] 123 tests.
+[  SKIPPED ] 1 test, listed below:
+[  SKIPPED ] Samples.GenerateDocumentSamples
+<end of output>
+Test time =  12.26 sec
+----------------------------------------------------------
+Test Passed.
+"server" end time: Dec 10 13:40 UTC
+"server" time elapsed: 00:00:12
+----------------------------------------------------------
+
+3/5 Testing: setup
+3/5 Test: setup
+Command: "/home/runner/work/Nhill/Nhill/build/tests/server/test_setup"
+Directory: /home/runner/work/Nhill/Nhill/build/tests/server
+"setup" start time: Dec 10 13:40 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from Setup
+[ RUN      ] Setup.TargetValidation
+[       OK ] Setup.TargetValidation (0 ms)
+[ RUN      ] Setup.ConfigFileIsWrittenAtomicallyWithPrivateMode
+[       OK ] Setup.ConfigFileIsWrittenAtomicallyWithPrivateMode (0 ms)
+[ RUN      ] Setup.InstallOnSelfHostedPostgresAsSuperuser
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0001_platform"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0002_business"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0003_security"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0004_reference_data"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0005_helpers"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0006_activity_and_platform_stats"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0007_local_time"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0008_console_billing"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0009_pos"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0010_fk_indexes"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0011_password_recovery"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0012_plan_entitlements"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0013_documents"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0014_establishment_erasure"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"migration applied: 0015_search_patterns"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"setup: installation completed on postgres (127.0.0.1)"}
+{"ts":"2026-12-10T13:40:20Z","level":"info","msg":"setup: installation completed on postgres (127.0.0.1)"}
+[       OK ] Setup.InstallOnSelfHostedPostgresAsSuperuser (900 ms)
+[ RUN      ] Setup.InstallAsNonSuperuserOnHostedLikeDatabase
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0001_platform"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0002_business"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0003_security"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0004_reference_data"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0005_helpers"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0006_activity_and_platform_stats"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0007_local_time"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0008_console_billing"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0009_pos"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0010_fk_indexes"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0011_password_recovery"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0012_plan_entitlements"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0013_documents"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0014_establishment_erasure"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"migration applied: 0015_search_patterns"}
+{"ts":"2026-12-10T13:40:21Z","level":"info","msg":"setup: installation completed on postgres (127.0.0.1)"}
+[       OK ] Setup.InstallAsNonSuperuserOnHostedLikeDatabase (759 ms)
+[ RUN      ] Setup.RefusesAnAdministratorWithoutRoleCreation
+[       OK ] Setup.RefusesAnAdministratorWithoutRoleCreation (586 ms)
+[ RUN      ] Setup.SetupModeEndpoints
+
+  Nhill server is in SETUP MODE (no database configured).
+  Open Nhill Console, choose the server address and enter this setup token
+  (valid 60 minutes, new token at each restart):
+
+      test-setup-token-0123456789
+
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"setup mode listening on 127.0.0.1:38793"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0001_platform"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0002_business"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0003_security"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0004_reference_data"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0005_helpers"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0006_activity_and_platform_stats"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0007_local_time"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0008_console_billing"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0009_pos"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0010_fk_indexes"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0011_password_recovery"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0012_plan_entitlements"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0013_documents"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0014_establishment_erasure"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"migration applied: 0015_search_patterns"}
+{"ts":"2026-12-10T13:40:22Z","level":"info","msg":"setup: installation completed on postgres (127.0.0.1)"}
+[       OK ] Setup.SetupModeEndpoints (1576 ms)
+[----------] 6 tests from Setup (3822 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (3822 ms total)
+[  PASSED  ] 6 tests.
+<end of output>
+Test time =   3.83 sec
+----------------------------------------------------------
+Test Passed.
+"setup" end time: Dec 10 13:40 UTC
+"setup" time elapsed: 00:00:03
+----------------------------------------------------------
+
+4/5 Testing: client
+4/5 Test: client
+Command: "/home/runner/work/Nhill/Nhill/build/tests/client/test_client"
+Directory: /home/runner/work/Nhill/Nhill/build/tests/client
+"client" start time: Dec 10 13:40 UTC
+Output:
+----------------------------------------------------------
+********* Start testing of ClientTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : ClientTest::initTestCase()
+PASS   : ClientTest::moneyFormatting()
+PASS   : ClientTest::moneyParsing()
+PASS   : ClientTest::exactSums()
+PASS   : ClientTest::lineTotals()
+PASS   : ClientTest::percents()
+PASS   : ClientTest::validation()
+PASS   : ClientTest::refusesPlainHttpToRemoteHosts()
+PASS   : ClientTest::serverAddressIsNormalised()
+PASS   : ClientTest::probeRefusesPlainHttp()
+PASS   : ClientTest::probeChecksTheServerIdentity()
+PASS   : ClientTest::rightsVersionChangesAreAnnounced()
+PASS   : ClientTest::sendsJsObjectBodiesFromQml()
+PASS   : ClientTest::writesAreNeverRetriedAutomatically()
+PASS   : ClientTest::readsAreRetried()
+PASS   : ClientTest::singleFlightRefreshKeepsKeys()
+PASS   : ClientTest::refreshFailureOnServerSideKeepsTheSession()
+PASS   : ClientTest::cleanupTestCase()
+Totals: 18 passed, 0 failed, 0 skipped, 0 blacklisted, 7537ms
+********* Finished testing of ClientTest *********
+<end of output>
+Test time =   7.67 sec
+----------------------------------------------------------
+Test Passed.
+"client" end time: Dec 10 13:40 UTC
+"client" time elapsed: 00:00:07
+----------------------------------------------------------
+
+5/5 Testing: keychain
+5/5 Test: keychain
+Command: "/home/runner/work/Nhill/Nhill/build/tests/keychain/test_keychain"
+Directory: /home/runner/work/Nhill/Nhill/build/tests/keychain
+"keychain" start time: Dec 10 13:40 UTC
+Output:
+----------------------------------------------------------
+********* Start testing of KeychainTest *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : KeychainTest::initTestCase()
+QWARN  : KeychainTest::sessionSurvivesARestartWhenRemembered() secure store: the session cannot be remembered on this device (Unknown error)
+NHILL_KEYCHAIN_PHASE write UNAVAILABLE Unknown error
+NHILL_KEYCHAIN_PHASE write UNAVAILABLE Unknown error
+
+SKIP   : KeychainTest::sessionSurvivesARestartWhenRemembered() UNAVAILABLE Unknown error
+   Loc: [./tests/keychain/test_keychain.cpp(262)]
+SKIP   : KeychainTest::logoutErasesTheStoredSession() no stored session to sign out from (secure store unavailable)
+   Loc: [./tests/keychain/test_keychain.cpp(269)]
+QWARN  : KeychainTest::nothingIsStoredWithoutRememberMe() secure store: the session cannot be remembered on this device (Unknown error)
+NHILL_KEYCHAIN_PHASE forget UNAVAILABLE Unknown error
+NHILL_KEYCHAIN_PHASE forget UNAVAILABLE Unknown error
+
+SKIP   : KeychainTest::nothingIsStoredWithoutRememberMe() UNAVAILABLE Unknown error
+   Loc: [./tests/keychain/test_keychain.cpp(273)]
+PASS   : KeychainTest::cleanupTestCase()
+Totals: 2 passed, 0 failed, 3 skipped, 0 blacklisted, 112ms
+********* Finished testing of KeychainTest *********
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"keychain" end time: Dec 10 13:40 UTC
+"keychain" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 10 13:40 UTC

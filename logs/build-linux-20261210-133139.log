@@ -1,0 +1,582 @@
+[13:31:39] ==> Journal : /home/runner/work/Nhill/Nhill/build/logs/build-linux-20261210-133139.log
+[13:31:39] ==> Contrôle de l'environnement
+[13:31:39]   ok espace disque : 87 Go libres dans .
+[13:31:39]   ok Nhill 3.1.0 — ubuntu 24.04, g++ 13, 4 tâche(s)
+[13:31:39] ==> Configuration (CMake, Release)
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'libpqxx'
+--   Found libpqxx, version 7.8.1
+-- Checking for module 'libsodium'
+--   Found libsodium, version 1.0.18
+-- Checking for module 'libpng'
+--   Found libpng, version 1.6.43
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found suitable version "3.0.13", minimum required is "3.0")
+-- Found nlohmann_json: /usr/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found suitable version "3.11.3", minimum required is "3.10")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")
+-- Checking for module 'libcurl'
+--   Found libcurl, version 8.5.0
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Could NOT find XKB (missing: XKB_LIBRARY XKB_INCLUDE_DIR) (Required is at least version "0.5.0")
+-- Found WrapVulkanHeaders: /usr/include
+-- Nhill client: QtKeychain found, refresh tokens stored in the OS keychain
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.14.0")
+-- Could NOT find XKB (missing: XKB_LIBRARY XKB_INCLUDE_DIR) (Required is at least version "0.5.0")
+-- Could NOT find XKB (missing: XKB_LIBRARY XKB_INCLUDE_DIR) (Required is at least version "0.5.0")
+-- Configuring done (2.6s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/runner/work/Nhill/Nhill/build
+[13:31:42] ==> Compilation
+[0/2] Re-checking globbed directories...
+[1/508] Generating Theme.qml
+[2/508] Generating Labels.qml
+[3/508] Generating Icon.qml
+[4/508] Generating LogoMark.qml
+[5/508] Generating FbIconButton.qml
+[6/508] Generating FbTextField.qml
+[7/508] Generating FbTextArea.qml
+[8/508] Generating FbButton.qml
+[9/508] Generating FbComboBox.qml
+[10/508] Generating Field.qml
+[11/508] Generating FbSwitch.qml
+[12/508] Generating FbCard.qml
+[13/508] Generating FbDialog.qml
+[14/508] Generating Notifier.qml
+[15/508] Generating FbChip.qml
+[16/508] Generating FbConfirm.qml
+[17/508] Generating EmptyState.qml
+[18/508] Generating SectionTitle.qml
+[19/508] Generating KpiTile.qml
+[20/508] Generating Banner.qml
+[21/508] Generating SearchField.qml
+[22/508] Generating MoneyField.qml
+[23/508] Generating DateField.qml
+[24/508] Generating DataTable.qml
+[25/508] Generating FbPage.qml
+[26/508] Generating ConnectionBadge.qml
+[27/508] Generating TabStrip.qml
+[28/508] Generating SupportCenter.qml
+[29/508] Generating PasswordRecoveryDialog.qml
+[30/508] Generating PasswordChangeRequiredDialog.qml
+[31/508] Generating RememberMeSwitch.qml
+[32/508] Generating ServerAddressForm.qml
+[33/508] Generating Main.qml
+[34/508] Generating Nav.qml
+[35/508] Generating Shell.qml
+[36/508] Generating NotificationsButton.qml
+[37/508] Generating GlobalSearch.qml
+[38/508] Generating Tour.qml
+[39/508] Generating dialogs/PartyDialog.qml
+[40/508] Generating dialogs/PaymentDialog.qml
+[41/508] Generating dialogs/ProductDialog.qml
+[42/508] Generating onboarding/CreatePage.qml
+[43/508] Generating onboarding/JoinPage.qml
+[44/508] Generating onboarding/OnboardingFrame.qml
+[45/508] Generating onboarding/LoginPage.qml
+[46/508] Generating onboarding/WelcomePage.qml
+[47/508] Generating pages/DashboardPage.qml
+[48/508] Generating pages/DocumentEditorPage.qml
+[49/508] Generating pages/ActivityPage.qml
+[50/508] Generating pages/ExpensesPage.qml
+[51/508] Generating pages/DocumentPage.qml
+[52/508] Generating pages/PartiesPage.qml
+[53/508] Generating pages/PartyPage.qml
+[54/508] Generating pages/PaymentsPage.qml
+[55/508] Generating pages/ProductsPage.qml
+[56/508] Generating pages/PurchaseEditorPage.qml
+[57/508] Generating pages/PurchasesPage.qml
+[58/508] Generating pages/ReportsPage.qml
+[59/508] Generating pages/SalesPage.qml
+[60/508] Generating pages/SettingsCode.qml
+[61/508] Generating pages/SettingsAccount.qml
+[62/508] Generating pages/SettingsEstablishment.qml
+[63/508] Generating pages/SettingsFinance.qml
+[64/508] Generating pages/SettingsPos.qml
+[65/508] Generating pages/SettingsPage.qml
+[66/508] Generating pages/StockPage.qml
+[67/508] Generating pages/SupportPage.qml
+[68/508] Generating pages/SettingsSubscription.qml
+[69/508] Generating pages/SettingsTeam.qml
+[70/508] Generating ConsoleMain.qml
+[71/508] Generating ConsoleNav.qml
+[72/508] Generating ConsoleLogin.qml
+[73/508] Generating ConsoleShell.qml
+[74/508] Generating ConsoleSetup.qml
+[75/508] Generating pages/AnnouncementsPage.qml
+[76/508] Generating pages/AuditPage.qml
+[77/508] Generating pages/ErrorsPage.qml
+[78/508] Generating pages/EstablishmentPage.qml
+[79/508] Generating pages/EstablishmentsPage.qml
+[80/508] Generating pages/NotificationsPage.qml
+[81/508] Generating pages/OrdersPage.qml
+[82/508] Generating pages/PlanRulesPage.qml
+[83/508] Generating pages/PlansPage.qml
+[84/508] Generating pages/PlatformReportsPage.qml
+[85/508] Generating pages/PlatformSettingsPage.qml
+[86/508] Generating pages/PromoCodesPage.qml
+[87/508] Generating pages/ProvidersPage.qml
+[88/508] Generating pages/RequestsPage.qml
+[89/508] Generating pages/StatsPage.qml
+[90/508] Generating pages/TicketPage.qml
+[91/508] Generating pages/TicketsPage.qml
+[92/508] Generating PosMain.qml
+[93/508] Generating pages/WebhooksPage.qml
+[94/508] Generating pages/PosApprovalDialog.qml
+[95/508] Generating PosNav.qml
+[96/508] Generating pages/PosHome.qml
+[97/508] Generating pages/PosLogin.qml
+[98/508] Generating pages/PosPayDialog.qml
+[99/508] Generating pages/PosSale.qml
+[100/508] Generating pages/PosSession.qml
+[101/508] Automatic MOC and UIC for target nhill_business
+[102/508] Automatic MOC and UIC for target nhill_console
+[103/508] Automatic MOC and UIC for target nhill_ui
+[104/508] Automatic MOC and UIC for target nhill_pos
+[105/508] Running AUTOMOC file extraction for target nhill_business
+[106/508] Running AUTOMOC file extraction for target nhill_console
+[107/508] Running AUTOMOC file extraction for target nhill_pos
+[108/508] Running AUTOMOC file extraction for target nhill_ui
+[109/508] Running moc --collect-json for target nhill_console
+[110/508] Running moc --collect-json for target nhill_business
+[111/508] Running moc --collect-json for target nhill_pos
+[112/508] Running moc --collect-json for target nhill_ui
+[113/508] Automatic QML type registration for target nhill_ui
+[114/508] Automatic QML type registration for target nhill_business
+[115/508] Automatic QML type registration for target nhill_console
+[116/508] Automatic QML type registration for target nhill_pos
+[117/508] Generating nhill_fr.qm
+Updating '/home/runner/work/Nhill/Nhill/build/client/nhill_fr.qm'...
+    Generated 2161 translation(s) (2161 finished and 0 unfinished)
+[118/508] Generating nhill_en.qm
+Updating '/home/runner/work/Nhill/Nhill/build/client/nhill_en.qm'...
+    Generated 8 translation(s) (8 finished and 0 unfinished)
+    Ignored 1955 untranslated source text(s)
+[119/508] Automatic MOC and UIC for target nhill_ui_resources_1
+[120/508] Generating .rcc/qmlcache/nhill_ui_qmlcache_loader.cpp
+[121/508] Automatic MOC and UIC for target nhill_ui_resources_2
+[122/508] Generating .rcc/qmlcache/nhill_ui_Theme_qml.cpp
+[123/508] Generating .rcc/qmlcache/nhill_ui_Labels_qml.cpp
+[124/508] Generating .rcc/qmlcache/nhill_ui_Icon_qml.cpp
+[125/508] Generating .rcc/qmlcache/nhill_ui_LogoMark_qml.cpp
+[126/508] Building CXX object common/CMakeFiles/nhill_common.dir/src/establishment_code.cpp.o
+[127/508] Generating .rcc/qmlcache/nhill_ui_FbIconButton_qml.cpp
+[128/508] Generating .rcc/qmlcache/nhill_ui_FbButton_qml.cpp
+[129/508] Generating .rcc/qmlcache/nhill_ui_FbTextArea_qml.cpp
+[130/508] Generating .rcc/qmlcache/nhill_ui_FbTextField_qml.cpp
+[131/508] Building CXX object common/CMakeFiles/nhill_common.dir/src/validation.cpp.o
+[132/508] Generating .rcc/qmlcache/nhill_ui_FbSwitch_qml.cpp
+[133/508] Generating .rcc/qmlcache/nhill_ui_FbComboBox_qml.cpp
+[134/508] Generating .rcc/qmlcache/nhill_ui_Field_qml.cpp
+[135/508] Generating .rcc/qmlcache/nhill_ui_FbCard_qml.cpp
+[136/508] Generating .rcc/qmlcache/nhill_ui_FbChip_qml.cpp
+[137/508] Generating .rcc/qmlcache/nhill_ui_FbDialog_qml.cpp
+[138/508] Generating .rcc/qmlcache/nhill_ui_Notifier_qml.cpp
+[139/508] Generating .rcc/qmlcache/nhill_ui_FbConfirm_qml.cpp
+[140/508] Generating .rcc/qmlcache/nhill_ui_EmptyState_qml.cpp
+[141/508] Generating .rcc/qmlcache/nhill_ui_SectionTitle_qml.cpp
+[142/508] Generating .rcc/qmlcache/nhill_ui_Banner_qml.cpp
+[143/508] Generating .rcc/qmlcache/nhill_ui_KpiTile_qml.cpp
+[144/508] Generating .rcc/qmlcache/nhill_ui_SearchField_qml.cpp
+[145/508] Generating .rcc/qmlcache/nhill_ui_MoneyField_qml.cpp
+[146/508] Generating .rcc/qmlcache/nhill_ui_DateField_qml.cpp
+[147/508] Generating .rcc/qmlcache/nhill_ui_FbPage_qml.cpp
+[148/508] Generating .rcc/qmlcache/nhill_ui_DataTable_qml.cpp
+[149/508] Generating .rcc/qmlcache/nhill_ui_ConnectionBadge_qml.cpp
+[150/508] Generating .rcc/qmlcache/nhill_ui_TabStrip_qml.cpp
+[151/508] Generating .rcc/qmlcache/nhill_ui_PasswordChangeRequiredDialog_qml.cpp
+[152/508] Generating .rcc/qmlcache/nhill_ui_PasswordRecoveryDialog_qml.cpp
+[153/508] Generating .rcc/qmlcache/nhill_ui_SupportCenter_qml.cpp
+[154/508] Automatic MOC and UIC for target nhill_business_resources_1
+[155/508] Generating .rcc/qmlcache/nhill_business_qmlcache_loader.cpp
+[156/508] Automatic MOC and UIC for target nhill_business_resources_2
+[157/508] Generating .rcc/qmlcache/nhill_ui_RememberMeSwitch_qml.cpp
+[158/508] Generating .rcc/qmlcache/nhill_ui_ServerAddressForm_qml.cpp
+[159/508] Generating .rcc/qmlcache/nhill_business_Nav_qml.cpp
+[160/508] Generating .rcc/qmlcache/nhill_business_NotificationsButton_qml.cpp
+[161/508] Generating .rcc/qmlcache/nhill_business_Shell_qml.cpp
+[162/508] Generating .rcc/qmlcache/nhill_business_GlobalSearch_qml.cpp
+[163/508] Generating .rcc/qmlcache/nhill_business_Tour_qml.cpp
+[164/508] Generating .rcc/qmlcache/nhill_business_Main_qml.cpp
+[165/508] Generating .rcc/qmlcache/nhill_business_dialogs/PartyDialog_qml.cpp
+[166/508] Generating .rcc/qmlcache/nhill_business_dialogs/PaymentDialog_qml.cpp
+[167/508] Generating .rcc/qmlcache/nhill_business_dialogs/ProductDialog_qml.cpp
+[168/508] Generating .rcc/qmlcache/nhill_business_onboarding/JoinPage_qml.cpp
+[169/508] Generating .rcc/qmlcache/nhill_business_onboarding/LoginPage_qml.cpp
+[170/508] Generating .rcc/qmlcache/nhill_business_onboarding/CreatePage_qml.cpp
+[171/508] Generating .rcc/qmlcache/nhill_business_onboarding/OnboardingFrame_qml.cpp
+[172/508] Building CXX object common/CMakeFiles/nhill_common.dir/src/money.cpp.o
+[173/508] Generating .rcc/qmlcache/nhill_business_onboarding/WelcomePage_qml.cpp
+[174/508] Generating .rcc/qmlcache/nhill_business_pages/ActivityPage_qml.cpp
+[175/508] Generating .rcc/qmlcache/nhill_business_pages/DashboardPage_qml.cpp
+[176/508] Generating .rcc/qmlcache/nhill_business_pages/ExpensesPage_qml.cpp
+[177/508] Generating .rcc/qmlcache/nhill_business_pages/DocumentEditorPage_qml.cpp
+[178/508] Generating .rcc/qmlcache/nhill_business_pages/DocumentPage_qml.cpp
+[179/508] Generating .rcc/qmlcache/nhill_business_pages/PartiesPage_qml.cpp
+[180/508] Generating .rcc/qmlcache/nhill_business_pages/PaymentsPage_qml.cpp
+[181/508] Generating .rcc/qmlcache/nhill_business_pages/PartyPage_qml.cpp
+[182/508] Generating .rcc/qmlcache/nhill_business_pages/ProductsPage_qml.cpp
+[183/508] Generating .rcc/qmlcache/nhill_business_pages/PurchaseEditorPage_qml.cpp
+[184/508] Generating .rcc/qmlcache/nhill_business_pages/PurchasesPage_qml.cpp
+[185/508] Generating .rcc/qmlcache/nhill_business_pages/ReportsPage_qml.cpp
+[186/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsCode_qml.cpp
+[187/508] Generating .rcc/qmlcache/nhill_business_pages/SalesPage_qml.cpp
+[188/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsAccount_qml.cpp
+[189/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsPage_qml.cpp
+[190/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsFinance_qml.cpp
+[191/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsEstablishment_qml.cpp
+[192/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsPos_qml.cpp
+[193/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsTeam_qml.cpp
+[194/508] Generating .rcc/qmlcache/nhill_business_pages/SettingsSubscription_qml.cpp
+[195/508] Automatic MOC and UIC for target nhill_console_resources_1
+[196/508] Generating .rcc/qmlcache/nhill_console_qmlcache_loader.cpp
+[197/508] Generating .rcc/qmlcache/nhill_business_pages/SupportPage_qml.cpp
+[198/508] Automatic MOC and UIC for target nhill_console_resources_2
+[199/508] Generating .rcc/qmlcache/nhill_business_pages/StockPage_qml.cpp
+[200/508] Generating .rcc/qmlcache/nhill_console_ConsoleNav_qml.cpp
+[201/508] Generating .rcc/qmlcache/nhill_console_ConsoleShell_qml.cpp
+[202/508] Generating .rcc/qmlcache/nhill_console_ConsoleMain_qml.cpp
+[203/508] Generating .rcc/qmlcache/nhill_console_ConsoleLogin_qml.cpp
+[204/508] Generating .rcc/qmlcache/nhill_console_pages/AuditPage_qml.cpp
+[205/508] Generating .rcc/qmlcache/nhill_console_pages/AnnouncementsPage_qml.cpp
+[206/508] Generating .rcc/qmlcache/nhill_console_pages/ErrorsPage_qml.cpp
+[207/508] Generating .rcc/qmlcache/nhill_console_ConsoleSetup_qml.cpp
+[208/508] Generating .rcc/qmlcache/nhill_console_pages/NotificationsPage_qml.cpp
+[209/508] Generating .rcc/qmlcache/nhill_console_pages/EstablishmentsPage_qml.cpp
+[210/508] Generating .rcc/qmlcache/nhill_console_pages/EstablishmentPage_qml.cpp
+[211/508] Generating .rcc/qmlcache/nhill_console_pages/OrdersPage_qml.cpp
+[212/508] Generating .rcc/qmlcache/nhill_console_pages/PlanRulesPage_qml.cpp
+[213/508] Generating .rcc/qmlcache/nhill_console_pages/PlatformReportsPage_qml.cpp
+[214/508] Generating .rcc/qmlcache/nhill_console_pages/PlatformSettingsPage_qml.cpp
+[215/508] Generating .rcc/qmlcache/nhill_console_pages/PlansPage_qml.cpp
+[216/508] Generating .rcc/qmlcache/nhill_console_pages/PromoCodesPage_qml.cpp
+[217/508] Generating .rcc/qmlcache/nhill_console_pages/ProvidersPage_qml.cpp
+[218/508] Generating .rcc/qmlcache/nhill_console_pages/RequestsPage_qml.cpp
+[219/508] Generating .rcc/qmlcache/nhill_console_pages/StatsPage_qml.cpp
+[220/508] Generating .rcc/qmlcache/nhill_console_pages/TicketPage_qml.cpp
+[221/508] Generating .rcc/qmlcache/nhill_console_pages/TicketsPage_qml.cpp
+[222/508] Generating .rcc/qmlcache/nhill_console_pages/WebhooksPage_qml.cpp
+[223/508] Generating .rcc/qmlcache/nhill_pos_qmlcache_loader.cpp
+[224/508] Automatic MOC and UIC for target nhill_pos_resources_1
+[225/508] Automatic MOC and UIC for target nhill_pos_resources_2
+[226/508] Generating .rcc/qmlcache/nhill_pos_PosNav_qml.cpp
+[227/508] Generating .rcc/qmlcache/nhill_pos_pages/PosApprovalDialog_qml.cpp
+[228/508] Generating .rcc/qmlcache/nhill_pos_pages/PosHome_qml.cpp
+[229/508] Generating .rcc/qmlcache/nhill_pos_pages/PosLogin_qml.cpp
+[230/508] Generating .rcc/qmlcache/nhill_pos_PosMain_qml.cpp
+[231/508] Generating .rcc/qmlcache/nhill_pos_pages/PosPayDialog_qml.cpp
+[232/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/nhill_ui_autogen/mocs_compilation.cpp.o
+[233/508] Generating .rcc/qmlcache/nhill_pos_pages/PosSale_qml.cpp
+[234/508] Generating .rcc/qmlcache/nhill_pos_pages/PosSession_qml.cpp
+[235/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/nhill_ui_qmltyperegistrations.cpp.o
+[236/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Labels_qml.cpp.o
+[237/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Theme_qml.cpp.o
+[238/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Icon_qml.cpp.o
+[239/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_LogoMark_qml.cpp.o
+[240/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbButton_qml.cpp.o
+[241/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbIconButton_qml.cpp.o
+[242/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbTextField_qml.cpp.o
+[243/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbTextArea_qml.cpp.o
+[244/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbSwitch_qml.cpp.o
+[245/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbComboBox_qml.cpp.o
+[246/508] Linking CXX static library common/libnhill_common.a
+[247/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbCard_qml.cpp.o
+[248/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Field_qml.cpp.o
+[249/508] Automatic MOC and UIC for target nhill_client_core
+[250/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbChip_qml.cpp.o
+[251/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbConfirm_qml.cpp.o
+[252/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Notifier_qml.cpp.o
+[253/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbDialog_qml.cpp.o
+[254/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_EmptyState_qml.cpp.o
+[255/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Banner_qml.cpp.o
+[256/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_SectionTitle_qml.cpp.o
+[257/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_SearchField_qml.cpp.o
+[258/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_KpiTile_qml.cpp.o
+[259/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_MoneyField_qml.cpp.o
+[260/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_DateField_qml.cpp.o
+[261/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbPage_qml.cpp.o
+[262/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_ConnectionBadge_qml.cpp.o
+[263/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_TabStrip_qml.cpp.o
+[264/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_DataTable_qml.cpp.o
+[265/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_SupportCenter_qml.cpp.o
+[266/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_PasswordChangeRequiredDialog_qml.cpp.o
+[267/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_PasswordRecoveryDialog_qml.cpp.o
+[268/508] Running rcc for resource qmake_Nhill_Ui
+[269/508] Automatic MOC and UIC for target nhill_ui_qmlcache
+[270/508] Running rcc for resource nhill_ui_raw_qml_0
+[271/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/nhill_business_autogen/mocs_compilation.cpp.o
+[272/508] Automatic MOC and UIC for target nhill_uiplugin
+[273/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_RememberMeSwitch_qml.cpp.o
+[274/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/nhill_business_qmltyperegistrations.cpp.o
+[275/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_ServerAddressForm_qml.cpp.o
+[276/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Nav_qml.cpp.o
+[277/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Main_qml.cpp.o
+[278/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_NotificationsButton_qml.cpp.o
+[279/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Tour_qml.cpp.o
+[280/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_GlobalSearch_qml.cpp.o
+[281/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Shell_qml.cpp.o
+[282/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_dialogs/PartyDialog_qml.cpp.o
+[283/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_dialogs/PaymentDialog_qml.cpp.o
+[284/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_dialogs/ProductDialog_qml.cpp.o
+[285/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/CreatePage_qml.cpp.o
+[286/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/JoinPage_qml.cpp.o
+[287/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/LoginPage_qml.cpp.o
+[288/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/OnboardingFrame_qml.cpp.o
+[289/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/WelcomePage_qml.cpp.o
+[290/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ActivityPage_qml.cpp.o
+[291/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/DashboardPage_qml.cpp.o
+[292/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/DocumentEditorPage_qml.cpp.o
+[293/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/DocumentPage_qml.cpp.o
+[294/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ExpensesPage_qml.cpp.o
+[295/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PartiesPage_qml.cpp.o
+[296/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PartyPage_qml.cpp.o
+[297/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PaymentsPage_qml.cpp.o
+[298/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ProductsPage_qml.cpp.o
+[299/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PurchaseEditorPage_qml.cpp.o
+[300/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PurchasesPage_qml.cpp.o
+[301/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ReportsPage_qml.cpp.o
+[302/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SalesPage_qml.cpp.o
+[303/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsAccount_qml.cpp.o
+[304/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsCode_qml.cpp.o
+[305/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsFinance_qml.cpp.o
+[306/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsEstablishment_qml.cpp.o
+[307/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsPage_qml.cpp.o
+[308/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsPos_qml.cpp.o
+[309/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/StockPage_qml.cpp.o
+[310/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsTeam_qml.cpp.o
+[311/508] Running rcc for resource qmake_Nhill_Business
+[312/508] Automatic MOC and UIC for target nhill_business_qmlcache
+[313/508] Running rcc for resource nhill_business_raw_qml_0
+[314/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/nhill_console_autogen/mocs_compilation.cpp.o
+[315/508] Automatic MOC and UIC for target nhill_businessplugin
+[316/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsSubscription_qml.cpp.o
+[317/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SupportPage_qml.cpp.o
+[318/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/nhill_console_qmltyperegistrations.cpp.o
+[319/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_ConsoleNav_qml.cpp.o
+[320/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_ConsoleMain_qml.cpp.o
+[321/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_ConsoleLogin_qml.cpp.o
+[322/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/AnnouncementsPage_qml.cpp.o
+[323/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_ConsoleShell_qml.cpp.o
+[324/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_ConsoleSetup_qml.cpp.o
+[325/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/AuditPage_qml.cpp.o
+[326/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/ErrorsPage_qml.cpp.o
+[327/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/EstablishmentPage_qml.cpp.o
+[328/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/NotificationsPage_qml.cpp.o
+[329/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/EstablishmentsPage_qml.cpp.o
+[330/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/OrdersPage_qml.cpp.o
+[331/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/PlanRulesPage_qml.cpp.o
+[332/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/PlatformReportsPage_qml.cpp.o
+[333/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/PlansPage_qml.cpp.o
+[334/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/PlatformSettingsPage_qml.cpp.o
+[335/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/PromoCodesPage_qml.cpp.o
+[336/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/RequestsPage_qml.cpp.o
+[337/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/ProvidersPage_qml.cpp.o
+[338/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/StatsPage_qml.cpp.o
+[339/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/TicketPage_qml.cpp.o
+[340/508] Running rcc for resource qmake_Nhill_Console
+[341/508] Automatic MOC and UIC for target nhill_console_qmlcache
+[342/508] Running rcc for resource nhill_console_raw_qml_0
+[343/508] Automatic MOC and UIC for target nhill_consoleplugin
+[344/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/nhill_pos_autogen/mocs_compilation.cpp.o
+[345/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/WebhooksPage_qml.cpp.o
+[346/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console.dir/.rcc/qmlcache/nhill_console_pages/TicketsPage_qml.cpp.o
+[347/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/nhill_pos_qmltyperegistrations.cpp.o
+[348/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_PosNav_qml.cpp.o
+[349/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_pages/PosApprovalDialog_qml.cpp.o
+[350/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_PosMain_qml.cpp.o
+[351/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_pages/PosHome_qml.cpp.o
+[352/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_pages/PosPayDialog_qml.cpp.o
+[353/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_pages/PosLogin_qml.cpp.o
+[354/508] Running rcc for resource qmake_Nhill_Pos
+[355/508] Automatic MOC and UIC for target nhill_pos_qmlcache
+[356/508] Running rcc for resource nhill_pos_raw_qml_0
+[357/508] Automatic MOC and UIC for target nhill_posplugin
+[358/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_pages/PosSession_qml.cpp.o
+[359/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos.dir/.rcc/qmlcache/nhill_pos_pages/PosSale_qml.cpp.o
+[360/508] Building CXX object client/CMakeFiles/nhill_client_core.dir/nhill_client_core_autogen/mocs_compilation.cpp.o
+[361/508] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/formatter.cpp.o
+[362/508] Linking CXX static library client/qml/Nhill/Ui/libnhill_ui.a
+[363/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_1.dir/nhill_ui_resources_1_autogen/mocs_compilation.cpp.o
+[364/508] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/session.cpp.o
+[365/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_1.dir/.rcc/qrc_qmake_Nhill_Ui.cpp.o
+[366/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_2.dir/nhill_ui_resources_2_autogen/mocs_compilation.cpp.o
+[367/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin.dir/nhill_uiplugin_autogen/mocs_compilation.cpp.o
+[368/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_2.dir/.rcc/qrc_nhill_ui_raw_qml_0.cpp.o
+[369/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_qmlcache.dir/nhill_ui_qmlcache_autogen/mocs_compilation.cpp.o
+[370/508] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/apiclient.cpp.o
+/home/runner/work/Nhill/Nhill/client/src/core/apiclient.cpp:388:9: warning: ‘QString nhc::{anonymous}::mimeOf(const QString&)’ defined but not used [-Wunused-function]
+  388 | QString mimeOf(const QString& file) {
+      |         ^~~~~~
+[371/508] Linking CXX static library client/qml/Nhill/Business/libnhill_business.a
+[372/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_1.dir/nhill_business_resources_1_autogen/mocs_compilation.cpp.o
+[373/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_1.dir/.rcc/qrc_qmake_Nhill_Business.cpp.o
+[374/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_2.dir/nhill_business_resources_2_autogen/mocs_compilation.cpp.o
+[375/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_2.dir/.rcc/qrc_nhill_business_raw_qml_0.cpp.o
+[376/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin.dir/nhill_uiplugin_Nhill_UiPlugin.cpp.o
+[377/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin.dir/nhill_businessplugin_autogen/mocs_compilation.cpp.o
+[378/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_qmlcache.dir/nhill_business_qmlcache_autogen/mocs_compilation.cpp.o
+[379/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_qmlcache.dir/.rcc/qmlcache/nhill_ui_qmlcache_loader.cpp.o
+[380/508] Linking CXX static library client/qml/Nhill/Console/libnhill_console.a
+[381/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console_resources_1.dir/nhill_console_resources_1_autogen/mocs_compilation.cpp.o
+[382/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console_resources_1.dir/.rcc/qrc_qmake_Nhill_Console.cpp.o
+[383/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console_resources_2.dir/nhill_console_resources_2_autogen/mocs_compilation.cpp.o
+[384/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console_resources_2.dir/.rcc/qrc_nhill_console_raw_qml_0.cpp.o
+[385/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_consoleplugin.dir/nhill_consoleplugin_autogen/mocs_compilation.cpp.o
+[386/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin.dir/nhill_businessplugin_Nhill_BusinessPlugin.cpp.o
+[387/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console_qmlcache.dir/nhill_console_qmlcache_autogen/mocs_compilation.cpp.o
+[388/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_qmlcache.dir/.rcc/qmlcache/nhill_business_qmlcache_loader.cpp.o
+[389/508] Linking CXX static library client/qml/Nhill/Pos/libnhill_pos.a
+[390/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos_resources_1.dir/nhill_pos_resources_1_autogen/mocs_compilation.cpp.o
+[391/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos_resources_1.dir/.rcc/qrc_qmake_Nhill_Pos.cpp.o
+[392/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos_resources_2.dir/nhill_pos_resources_2_autogen/mocs_compilation.cpp.o
+[393/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos_resources_2.dir/.rcc/qrc_nhill_pos_raw_qml_0.cpp.o
+[394/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_posplugin.dir/nhill_posplugin_autogen/mocs_compilation.cpp.o
+[395/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_consoleplugin.dir/nhill_consoleplugin_Nhill_ConsolePlugin.cpp.o
+[396/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos_qmlcache.dir/nhill_pos_qmlcache_autogen/mocs_compilation.cpp.o
+[397/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_console_qmlcache.dir/.rcc/qmlcache/nhill_console_qmlcache_loader.cpp.o
+[398/508] Automatic MOC and UIC for target nhill_client_core_resources_1
+[399/508] Automatic MOC and UIC for target nhill_client_core_resources_2
+[400/508] Running qmlimportscanner for nhill-business
+[401/508] Running qmlimportscanner for nhill-console
+[402/508] Running qmlimportscanner for nhill-pos
+[403/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_posplugin.dir/nhill_posplugin_Nhill_PosPlugin.cpp.o
+[404/508] Linking CXX static library client/qml/Nhill/Ui/libnhill_uiplugin.a
+[405/508] Linking CXX static library client/qml/Nhill/Business/libnhill_businessplugin.a
+[406/508] Running qmlimportscanner for test_client
+[407/508] Linking CXX static library client/qml/Nhill/Console/libnhill_consoleplugin.a
+[408/508] Running qmlimportscanner for test_keychain
+[409/508] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/appcontext.cpp.o
+[410/508] Linking CXX static library client/libnhill_client_core.a
+[411/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_pos_qmlcache.dir/.rcc/qmlcache/nhill_pos_qmlcache_loader.cpp.o
+[412/508] Linking CXX static library client/qml/Nhill/Pos/libnhill_posplugin.a
+[413/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/config.cpp.o
+[414/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/db.cpp.o
+[415/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/migrate.cpp.o
+[416/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/util/crypto.cpp.o
+[417/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/util/mailer.cpp.o
+[418/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/util/zip.cpp.o
+[419/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/pdf/pdf.cpp.o
+[420/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/routes.cpp.o
+[421/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/http/app.cpp.o
+[422/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/setup.cpp.o
+[423/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/jobs/jobs.cpp.o
+[424/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/common.cpp.o
+[425/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/report.cpp.o
+[426/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/codes.cpp.o
+[427/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/activity.cpp.o
+[428/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/members.cpp.o
+[429/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/auth.cpp.o
+[430/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/establishments.cpp.o
+[431/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/subscriptions.cpp.o
+[432/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/entitlements.cpp.o
+[433/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/providers.cpp.o
+[434/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/console.cpp.o
+[435/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/support.cpp.o
+[436/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/catalog.cpp.o
+[437/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/stock.cpp.o
+[438/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/pos.cpp.o
+[439/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/parties.cpp.o
+[440/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/purchases.cpp.o
+[441/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/sales.cpp.o
+[442/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/payments.cpp.o
+[443/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/documents.cpp.o
+[444/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/expenses.cpp.o
+[445/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/__/third_party/qrcodegen/qrcodegen.cpp.o
+[446/508] Automatic MOC and UIC for target nhill-business
+[447/508] Automatic MOC and UIC for target nhill-console
+[448/508] Automatic MOC and UIC for target nhill-pos
+[449/508] Running rcc for resource nhill_assets
+[450/508] Running rcc for resource nhill_translations
+[451/508] Automatic MOC and UIC for target nhill_uiplugin_init
+[452/508] Automatic MOC and UIC for target nhill_businessplugin_init
+[453/508] Automatic MOC and UIC for target nhill_consoleplugin_init
+[454/508] Automatic MOC and UIC for target nhill_posplugin_init
+[455/508] Automatic MOC for target test_client
+[456/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/reports.cpp.o
+[457/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/export.cpp.o
+[458/508] Building CXX object client/CMakeFiles/nhill_client_core_resources_1.dir/nhill_client_core_resources_1_autogen/mocs_compilation.cpp.o
+[459/508] Automatic MOC for target test_keychain
+[460/508] Building CXX object client/CMakeFiles/nhill_client_core_resources_2.dir/nhill_client_core_resources_2_autogen/mocs_compilation.cpp.o
+[461/508] Building CXX object client/CMakeFiles/nhill_client_core_resources_2.dir/.rcc/qrc_nhill_translations.cpp.o
+[462/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin_init.dir/nhill_uiplugin_init_autogen/mocs_compilation.cpp.o
+[463/508] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin_init.dir/nhill_uiplugin_init.cpp.o
+[464/508] Building CXX object client/CMakeFiles/nhill-business.dir/nhill-business_autogen/mocs_compilation.cpp.o
+[465/508] Building CXX object client/CMakeFiles/nhill_client_core_resources_1.dir/.rcc/qrc_nhill_assets.cpp.o
+[466/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin_init.dir/nhill_businessplugin_init_autogen/mocs_compilation.cpp.o
+[467/508] Building CXX object client/CMakeFiles/nhill-business.dir/src/business/main.cpp.o
+[468/508] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin_init.dir/nhill_businessplugin_init.cpp.o
+[469/508] Building CXX object client/CMakeFiles/nhill-console.dir/nhill-console_autogen/mocs_compilation.cpp.o
+[470/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_consoleplugin_init.dir/nhill_consoleplugin_init_autogen/mocs_compilation.cpp.o
+[471/508] Building CXX object client/qml/Nhill/Console/CMakeFiles/nhill_consoleplugin_init.dir/nhill_consoleplugin_init.cpp.o
+[472/508] Building CXX object client/CMakeFiles/nhill-pos.dir/nhill-pos_autogen/mocs_compilation.cpp.o
+[473/508] Building CXX object client/CMakeFiles/nhill-console.dir/src/console/main.cpp.o
+[474/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_posplugin_init.dir/nhill_posplugin_init_autogen/mocs_compilation.cpp.o
+[475/508] Building CXX object client/CMakeFiles/nhill-pos.dir/src/pos/main.cpp.o
+[476/508] Building CXX object client/qml/Nhill/Pos/CMakeFiles/nhill_posplugin_init.dir/nhill_posplugin_init.cpp.o
+[477/508] Building CXX object tests/CMakeFiles/test_common.dir/common/test_int128.cpp.o
+[478/508] Building CXX object tests/CMakeFiles/test_common.dir/common/test_common.cpp.o
+[479/508] Building CXX object server/CMakeFiles/nhill_server_core.dir/src/services/admin.cpp.o
+[480/508] Building CXX object server/CMakeFiles/nhill-server.dir/src/main.cpp.o
+[481/508] Linking CXX static library server/libnhill_server_core.a
+[482/508] Building CXX object tests/server/CMakeFiles/test_server.dir/harness.cpp.o
+[483/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_platform.cpp.o
+[484/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_billing.cpp.o
+[485/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_samples.cpp.o
+[486/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_commerce.cpp.o
+[487/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_activity.cpp.o
+[488/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_console.cpp.o
+[489/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_pos.cpp.o
+[490/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_password.cpp.o
+[491/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_entitlements.cpp.o
+[492/508] Building CXX object tests/client/CMakeFiles/test_client.dir/test_client_autogen/mocs_compilation.cpp.o
+[493/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_erasure.cpp.o
+[494/508] Building CXX object tests/keychain/CMakeFiles/test_keychain.dir/test_keychain_autogen/mocs_compilation.cpp.o
+[495/508] Building CXX object tests/server/CMakeFiles/test_server.dir/test_documents.cpp.o
+[496/508] Building CXX object tests/keychain/CMakeFiles/test_keychain.dir/test_keychain.cpp.o
+[497/508] Linking CXX executable client/nhill-business
+[498/508] Building CXX object tests/server/CMakeFiles/test_setup.dir/test_setup.cpp.o
+[499/508] Building CXX object tests/client/CMakeFiles/test_client.dir/test_client.cpp.o
+[500/508] Linking CXX executable client/nhill-console
+[501/508] Linking CXX executable tests/test_common
+[502/508] Linking CXX executable client/nhill-pos
+[503/508] Linking CXX executable tests/client/test_client
+[504/508] Linking CXX executable tests/server/test_setup
+[505/508] Linking CXX executable tests/keychain/test_keychain
+[506/508] Linking CXX executable server/nhill-server
+[507/508] Linking CXX executable tests/server/test_server
+[13:40:06] ==> Vérification des binaires produits
+[13:40:06]   ok build/server/nhill-server (94758744 octets)
+[13:40:06]   ok build/client/nhill-business (31654488 octets)
+[13:40:06]   ok build/client/nhill-pos (22390904 octets)
+[13:40:06]   ok build/client/nhill-console (26667664 octets)
+[13:40:06] ==> Tests (ctest) — le serveur démarre des grappes PostgreSQL jetables
+Internal ctest changing into directory: /home/runner/work/Nhill/Nhill/build
+Test project /home/runner/work/Nhill/Nhill/build
+    Start 1: common
+1/5 Test #1: common ...........................   Passed    0.04 sec
+    Start 2: server
+2/5 Test #2: server ...........................   Passed   12.26 sec
+    Start 3: setup
+3/5 Test #3: setup ............................   Passed    3.83 sec
+    Start 4: client
+4/5 Test #4: client ...........................   Passed    7.67 sec
+    Start 5: keychain
+5/5 Test #5: keychain .........................   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  23.96 sec
+[13:40:31]   ok tous les tests sont passés
+[13:40:31]   ok Construction terminée : build
+[13:40:31] ==> Installation locale : sudo cmake --install build   ou paquets : scripts/build-deb.sh
