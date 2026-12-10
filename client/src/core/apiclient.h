@@ -120,7 +120,10 @@ private:
     void fetchToFile(const QString& path, const QString& fileName, bool share, const QString& title, const QJSValue& cb);
     void dispatch(Request r, Callback cb);
     void setConnection(ConnectionState s);
-    void tryRefresh(std::function<void(bool)> done);
+    // Outcome of a token refresh: the waiters replay their request, end the session
+    // (server refused the refresh token) or report a network error (nothing is lost).
+    enum class RefreshOutcome { Refreshed, Rejected, Unreachable };
+    void tryRefresh(std::function<void(RefreshOutcome)> done);
     bool urlAllowed(const QUrl& u) const;
     void callJs(const QJSValue& cb, const ApiResult& r);
 
@@ -131,7 +134,7 @@ private:
     int m_pending = 0;
     int m_timeoutMs = 15000;
     bool m_refreshing = false;
-    std::vector<std::function<void(bool)>> m_refreshWaiters;
+    std::vector<std::function<void(RefreshOutcome)>> m_refreshWaiters;
     QTimer m_probe;
     QByteArray m_rights;
     QNetworkAccessManager m_probeNam;   // server checks: separate, never carries tokens

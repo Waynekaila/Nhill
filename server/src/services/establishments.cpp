@@ -15,21 +15,24 @@ namespace v = nhill::validation;
 
 // --------------------------------------------------------------------- images
 
-ImageInfo validateImage(const std::string& b, const std::string& declaredMime) {
-    constexpr size_t kMaxBytes = 2 * 1024 * 1024;
-    if (b.empty()) throw invalid("logo", "empty");
-    if (b.size() > kMaxBytes) throw invalid("logo", "too_large");
-    auto u8 = [&](size_t i) { return static_cast<unsigned char>(b[i]); };
+ImageInfo validateImage(const std::string& b, const std::string& declaredMime, const std::string& field,
+                        size_t maxBytes, int maxDimension) {
+    if (b.empty()) throw invalid(field, "empty");
+    if (b.size() > maxBytes) throw invalid(field, "too_large");
+    // Unsigned: 0xFF << 24 overflowed a signed int (undefined behaviour) on huge PNG sizes.
+    auto u8 = [&](size_t i) { return static_cast<uint32_t>(static_cast<unsigned char>(b[i])); };
     ImageInfo info;
     if (b.size() > 24 && b.compare(0, 8, "\x89PNG\r\n\x1a\n") == 0 && b.compare(12, 4, "IHDR") == 0) {
         info.mime = "image/png";
-        info.width = static_cast<int>((u8(16) << 24) | (u8(17) << 16) | (u8(18) << 8) | u8(19));
-        info.height = static_cast<int>((u8(20) << 24) | (u8(21) << 16) | (u8(22) << 8) | u8(23));
+        const uint32_t w = (u8(16) << 24) | (u8(17) << 16) | (u8(18) << 8) | u8(19);
+        const uint32_t h = (u8(20) << 24) | (u8(21) << 16) | (u8(22) << 8) | u8(23);
+        info.width = w > 1000000u ? -1 : static_cast<int>(w);
+        info.height = h > 1000000u ? -1 : static_cast<int>(h);
     } else if (b.size() > 4 && u8(0) == 0xFF && u8(1) == 0xD8) {
         info.mime = "image/jpeg";
         size_t i = 2;
         while (i + 9 < b.size()) {
-            if (u8(i) != 0xFF) throw invalid("logo", "corrupted_image");
+            if (u8(i) != 0xFF) throw invalid(field, "corrupted_image");
             unsigned char marker = u8(i + 1);
             if (marker == 0xD8 || marker == 0x01 || (marker >= 0xD0 && marker <= 0xD7)) {
                 i += 2;
@@ -42,17 +45,17 @@ ImageInfo validateImage(const std::string& b, const std::string& declaredMime) {
                 info.width = (u8(i + 7) << 8) | u8(i + 8);
                 break;
             }
-            if (len < 2) throw invalid("logo", "corrupted_image");
+            if (len < 2) throw invalid(field, "corrupted_image");
             i += 2 + len;
         }
     } else {
-        throw invalid("logo", "unsupported_format");
+        throw invalid(field, "unsupported_format");
     }
-    if (!declaredMime.empty() && declaredMime.rfind(info.mime, 0) != 0) throw invalid("logo", "content_type_mismatch");
-    if (info.width < 16 || info.height < 16 || info.width > 4096 || info.height > 4096)
-        throw invalid("logo", "bad_dimensions");
+    if (!declaredMime.empty() && declaredMime.rfind(info.mime, 0) != 0) throw invalid(field, "content_type_mismatch");
+    if (info.width < 16 || info.height < 16 || info.width > maxDimension || info.height > maxDimension)
+        throw invalid(field, "bad_dimensions");
     // Final authority: the PDF engine must be able to decode it.
-    if (!pdf::probeImage(b, info.mime)) throw invalid("logo", "corrupted_image");
+    if (!pdf::probeImage(b, info.mime)) throw invalid(field, "corrupted_image");
     return info;
 }
 

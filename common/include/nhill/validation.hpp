@@ -40,6 +40,13 @@ bool isValidCountryCode(std::string_view cc);  // ISO 3166-1 alpha-2 shape
 // UTF-8 aware length in code points; invalid UTF-8 returns nullopt.
 std::optional<size_t> utf8Length(std::string_view s);
 
+// At most maxBytes bytes of s, never cut inside a character, and always valid UTF-8:
+// each byte that does not start a well-formed sequence becomes '?'. Use it wherever a
+// text is shortened before it goes to PostgreSQL (which refuses invalid UTF-8) or to
+// nlohmann::json::dump() (which throws on it). If the text is shortened and ellipsis
+// is not empty, the result ends with it and still fits in maxBytes.
+std::string utf8Truncate(std::string_view s, size_t maxBytes, std::string_view ellipsis = {});
+
 // Name-like free text: trimmed, 1..max code points, no control characters.
 bool isValidText(std::string_view s, size_t maxLen, bool allowEmpty = false);
 

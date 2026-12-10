@@ -2,6 +2,7 @@
 // A member sees the tickets they opened; owners and administrators of the
 // establishment see all of its tickets. Console-internal notes are never returned.
 #include "services/services.hpp"
+#include "nhill/validation.hpp"
 #include "util/crypto.hpp"
 
 #include <regex>
@@ -63,7 +64,7 @@ void recordErrorEvent(db::Pool& pool, const std::string& source, const std::stri
                       const std::optional<std::string>& userId, const std::string& appVersion,
                       const std::string& platform) {
     try {
-        std::string msg = message.substr(0, 2000);
+        std::string msg = nhill::validation::utf8Truncate(message, 2000);
         std::string fp = crypto::sha256Hex(source + "|" + code + "|" + msg.substr(0, 300));
         db::run(pool, std::nullopt, [&](db::Tx& tx) {
             auto r = tx.q(
@@ -72,8 +73,8 @@ void recordErrorEvent(db::Pool& pool, const std::string& source, const std::stri
                 "ON CONFLICT (source, fingerprint) WHERE resolved_at IS NULL DO UPDATE SET occurrences = "
                 "error_events.occurrences + 1, last_seen = now(), context = EXCLUDED.context, "
                 "app_version = COALESCE(EXCLUDED.app_version, error_events.app_version) RETURNING (xmax = 0)",
-                source, level, code.substr(0, 100), msg, fp, context.dump(), establishmentId, userId,
-                appVersion.substr(0, 40), platform.substr(0, 40));
+                source, level, nhill::validation::utf8Truncate(code, 100), msg, fp, context.dump(), establishmentId, userId,
+                nhill::validation::utf8Truncate(appVersion, 40), nhill::validation::utf8Truncate(platform, 40));
             if (!r.empty() && db::boolean(r[0][0]) && level != "warning")
                 tx.q("INSERT INTO admin_notifications (kind, params, establishment_id) VALUES ('new_error', $1::jsonb, $2)",
                      json{{"source", source}, {"code", code}}.dump(), establishmentId);

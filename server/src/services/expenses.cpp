@@ -135,7 +135,7 @@ void registerExpenseRoutes(App& app, Env& env) {
             if (data.compare(0, 5, "%PDF-") != 0) throw invalid("receipt", "corrupted_pdf");
             mime = "application/pdf";
         } else {
-            ImageInfo info = validateImage(data, mime);
+            ImageInfo info = validateImage(data, mime, "receipt", 5 * 1024 * 1024, 8192);
             mime = info.mime;
         }
         db::run(env.pool, ctx.actor.establishmentId, [&](db::Tx& tx) {

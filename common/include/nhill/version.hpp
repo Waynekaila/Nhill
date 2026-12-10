@@ -5,7 +5,7 @@
 namespace nhill {
 
 inline constexpr const char* kProductName = "Nhill";
-inline constexpr const char* kProductVersion = "3.0.0";
+inline constexpr const char* kProductVersion = "3.0.1";
 inline constexpr const char* kApiVersion = "v1";
 // Oldest client version the server accepts (semantic version), announced by GET /meta.
 // 3.0.0: the applications must hide every feature outside the plan of the establishment

@@ -8,6 +8,7 @@
 #include <regex>
 
 #include "nhill/money.hpp"
+#include "nhill/validation.hpp"
 #include "services/entitlements.hpp"
 #include "services/report.hpp"
 #include "services/sales.hpp"
@@ -45,14 +46,14 @@ std::string detailsSummary(Env& env, const std::string& lang, const json& d) {
         }
         if (it.key() == "role") v = env.i18n.t(lang, "role." + v);
         if (v.empty()) continue;
-        if (v.size() > 60) v = v.substr(0, 57) + "...";
+        v = nhill::validation::utf8Truncate(v, 60, "...");
         if (!out.empty()) out += " · ";
         // Readable label when known ("amount" -> "Montant"), technical key otherwise.
         std::string label = env.i18n.t(lang, "detail." + it.key());
         if (label == "detail." + it.key()) label = it.key();
         out += label + " : " + v;
         if (out.size() > 180) {
-            out = out.substr(0, 177) + "...";
+            out = nhill::validation::utf8Truncate(out, 180, "...");
             break;
         }
     }

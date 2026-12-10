@@ -526,8 +526,12 @@ void registerAuthRoutes(App& app, Env& env) {
     app.post("/api/v1/notifications/:id/read", {Access::User}, [&env](Ctx& ctx) {
         std::string id = in::uuidParam(ctx.param("id"));
         db::run(env.pool, std::nullopt, [&](db::Tx& tx) {
-            tx.q("UPDATE notifications SET read_at = COALESCE(read_at, now()) WHERE id = $1 AND establishment_id = $2",
-                 id, ctx.actor.establishmentId);
+            // 3.0.1: only a notification this user can see (their own, or a shared one for
+            // owners and administrators), as in GET /notifications.
+            bool manager = ctx.actor.role == "owner" || ctx.actor.role == "admin";
+            tx.q("UPDATE notifications SET read_at = COALESCE(read_at, now()) WHERE id = $1 AND establishment_id = $2 "
+                 "AND (user_id = $3 OR (user_id IS NULL AND $4))",
+                 id, ctx.actor.establishmentId, ctx.actor.userId, manager);
         });
         ctx.noContent();
     });

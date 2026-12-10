@@ -140,7 +140,9 @@ void Session::restore(const QJSValue& done) {
         r.body = QJsonObject{{QStringLiteral("refresh_token"), refresh}};
         m_api->request(r, [this, done](const ApiResult& res) {
             if (!res.ok) {
-                if (!res.network) forget();   // revoked or expired: no retry with this token
+                // Revoked or expired (4xx): no retry with this token. 3.0.1: a server error
+                // (5xx, e.g. 502 while the server restarts) keeps it, like a network error.
+                if (!res.network && res.status < 500) forget();
                 callJs(done, false);
                 return;
             }

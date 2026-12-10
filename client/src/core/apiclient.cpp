@@ -248,8 +248,20 @@ void ApiClient::dispatch(Request r, Callback cb) {
                 res.errorCode == QLatin1String("invalid_token")) {
                 // Access token expired: refresh once, then replay the same request
                 // (same idempotency key for writes).
-                tryRefresh([this, r, cb](bool ok) mutable {
-                    if (!ok) {
+                tryRefresh([this, r, cb](RefreshOutcome outcome) mutable {
+                    if (outcome == RefreshOutcome::Unreachable) {
+                        // 3.0.1: the server could not be reached to refresh the session. The
+                        // session is still valid: report a network error (the request can be
+                        // retried) instead of signing the user out.
+                        ApiResult offline;
+                        offline.network = true;
+                        offline.uncertain = false;   // the request itself was refused (401), nothing was applied
+                        offline.errorCode = QStringLiteral("network_error");
+                        offline.idempotencyKey = r.idempotencyKey;
+                        cb(offline);
+                        return;
+                    }
+                    if (outcome == RefreshOutcome::Rejected) {
                         ApiResult expired;
                         expired.status = 401;
                         expired.errorCode = QStringLiteral("session_expired");
@@ -271,7 +283,7 @@ void ApiClient::dispatch(Request r, Callback cb) {
     });
 }
 
-void ApiClient::tryRefresh(std::function<void(bool)> done) {
+void ApiClient::tryRefresh(std::function<void(RefreshOutcome)> done) {
     m_refreshWaiters.push_back(std::move(done));
     if (m_refreshing) return;
     m_refreshing = true;
@@ -288,14 +300,19 @@ void ApiClient::tryRefresh(std::function<void(bool)> done) {
             m_access = o.value(QStringLiteral("access_token")).toString();
             m_refresh = o.value(QStringLiteral("refresh_token")).toString();
             emit tokensRefreshed(m_refresh);
-        } else if (!res.network) {
+        } else if (!res.network && res.status < 500) {
+            // Refused by the server (401/400): the refresh token is no longer valid. A 5xx
+            // (server busy or restarting) keeps the tokens, like a network error.
             m_access.clear();
             m_refresh.clear();
             emit tokensChanged();
         }
+        const RefreshOutcome outcome = ok            ? RefreshOutcome::Refreshed
+                                       : res.network || res.status >= 500 ? RefreshOutcome::Unreachable
+                                                     : RefreshOutcome::Rejected;
         auto waiters = std::move(m_refreshWaiters);
         m_refreshWaiters.clear();
-        for (auto& w : waiters) w(ok);
+        for (auto& w : waiters) w(outcome);
     });
 }
 

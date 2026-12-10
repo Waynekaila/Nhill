@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(nhill VERSION 3.0.0 LANGUAGES CXX)
+project(nhill VERSION 3.0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -31,6 +31,14 @@ endif()
 
 if(NHILL_BUILD_TESTS)
     enable_testing()
+endif()
+
+# cpp-httplib: copy of the single header kept in third_party/ (version and digests in its
+# README.md), used by the server and by the client's network tests on Linux. 3.0.1: replaces
+# the distribution package, whose Ubuntu 24.04 version (0.14.3) has unfixed CVEs (risk R1).
+if(UNIX AND NOT ANDROID)
+    add_library(nhill_httplib INTERFACE)
+    target_include_directories(nhill_httplib SYSTEM INTERFACE ${PROJECT_SOURCE_DIR}/third_party/cpp-httplib)
 endif()
 
 add_subdirectory(common)

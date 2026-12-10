@@ -21,6 +21,8 @@
 #include <iostream>
 #include <thread>
 
+#include <pthread.h>
+#include <signal.h>
 #include <unistd.h>
 
 #include "config.hpp"
@@ -35,15 +37,16 @@
 
 namespace {
 
-nh::App* gApp = nullptr;
 std::atomic<bool> gStop{false};
 std::condition_variable gStopCv;
 std::mutex gStopMutex;
 
-void onSignal(int) {
-    gStop = true;
+void requestStop() {
+    {
+        std::lock_guard<std::mutex> lk(gStopMutex);
+        gStop = true;
+    }
     gStopCv.notify_all();
-    if (gApp) gApp->stop();
 }
 
 int usage() {
@@ -169,9 +172,24 @@ int main(int argc, char** argv) {
         profiles.syncToDb(pool);
         nh::App app(cfg, pool);
         nh::registerAll(app, env);
-        gApp = &app;
-        std::signal(SIGINT, onSignal);
-        std::signal(SIGTERM, onSignal);
+        // 3.0.1: SIGINT/SIGTERM are taken by a dedicated thread (sigwait) instead of a
+        // handler: stopping the server and waking the workers lock mutexes, which is not
+        // allowed inside a signal handler. Blocked here, before any other thread starts,
+        // so that every thread inherits the mask.
+        sigset_t stopSignals;
+        sigemptyset(&stopSignals);
+        sigaddset(&stopSignals, SIGINT);
+        sigaddset(&stopSignals, SIGTERM);
+        pthread_sigmask(SIG_BLOCK, &stopSignals, nullptr);
+        std::atomic<bool> signalled{false};
+        std::thread signalWaiter([&] {
+            int sig = 0;
+            sigwait(&stopSignals, &sig);
+            if (gStop) return;  // woken by main() after listen() returned on its own
+            signalled = true;
+            requestStop();
+            app.stop();
+        });
 
         std::thread scheduler;
         if (cfg.jobsIntervalSeconds > 0) {
@@ -199,12 +217,17 @@ int main(int argc, char** argv) {
         nh::log::info(std::string("Nhill server ") + nhill::kProductVersion + " listening on " + cfg.listenAddress +
                       ":" + std::to_string(cfg.listenPort));
         bool ok = app.listen(cfg.listenAddress, cfg.listenPort);
-        gStop = true;
-        gStopCv.notify_all();
+        // 3.0.1: a failure to listen (port taken, address not available) used to end with
+        // status 0 because gStop was set before it was tested: systemd then saw a clean stop.
+        const bool failed = !ok && !signalled;
+        requestStop();
+        if (!signalled) pthread_kill(signalWaiter.native_handle(), SIGTERM);  // wake sigwait()
+        signalWaiter.join();
         nh::jobs::stopEmailWorker();
         if (scheduler.joinable()) scheduler.join();
         if (mailer.joinable()) mailer.join();
-        if (!ok && !gStop) throw std::runtime_error("cannot listen on the configured address");
+        if (failed)
+            throw std::runtime_error("cannot listen on " + cfg.listenAddress + ":" + std::to_string(cfg.listenPort));
         return 0;
     } catch (const std::exception& e) {
         nh::log::error(e.what());

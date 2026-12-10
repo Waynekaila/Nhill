@@ -212,3 +212,24 @@ TEST(LocalTime, DocumentsAreDatedInTheEstablishmentTimeZone) {
     std::string kiri = h.su("SELECT (now() AT TIME ZONE 'Pacific/Kiritimati')::date::text")[0][0].c_str();
     EXPECT_EQ(h.get("/api/v1/sales-documents/" + d2, t.token).body["issue_date"], kiri);
 }
+
+// 3.0.1: details longer than 60 bytes were cut by bytes; a cut accented letter made
+// nlohmann::json::dump() throw, and the whole journal answered 500 to every reader.
+TEST(Activity, LongAccentedDetailsAreShortenedWithoutBreakingTheJournal) {
+    auto& h = Harness::get();
+    Tenant t = createTenant("company");
+    std::string name = "Société";
+    for (int i = 0; i < 40; ++i) name += "é";  // 2-byte characters across the 60-byte cut
+    createCustomer(t, name);
+    auto act = h.get("/api/v1/activity?limit=50", t.token);
+    ASSERT_EQ(act.status, 200) << act.raw;
+    bool found = false;
+    for (const auto& i : act.body["items"]) {
+        if (i["action"] != "party.created") continue;
+        found = true;
+        const std::string d = i["summary"].get<std::string>();
+        EXPECT_NE(d.find("..."), std::string::npos) << d;
+        EXPECT_LE(d.size(), 200u);
+    }
+    EXPECT_TRUE(found) << act.raw;
+}

@@ -2,19 +2,19 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBPQXX REQUIRED IMPORTED_TARGET libpqxx)
 pkg_check_modules(SODIUM REQUIRED IMPORTED_TARGET libsodium)
 pkg_check_modules(PNG REQUIRED IMPORTED_TARGET libpng)
-find_package(OpenSSL REQUIRED)
+find_package(OpenSSL 3.0 REQUIRED)   # 3.0 minimum for cpp-httplib 0.67
 find_package(nlohmann_json 3.10 REQUIRED)
 find_package(Threads REQUIRED)
 # Data export archives (ZIP, DEFLATE).
 find_package(ZLIB REQUIRED)
-pkg_check_modules(HTTPLIB REQUIRED IMPORTED_TARGET cpp-httplib)
 # SMTP delivery of e-mails (password recovery codes, notices): libcurl with TLS.
 pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)
 find_path(HPDF_INCLUDE_DIR hpdf.h REQUIRED)
 find_library(HPDF_LIBRARY NAMES hpdf REQUIRED)
 
-# libpqxx and cpp-httplib from the distribution are compiled libraries built in
-# C++17 mode: the whole project uses C++17 to keep their ABI (see docs/archive/technique.md).
+# libpqxx from the distribution is a compiled library built in C++17 mode: the whole
+# project uses C++17 to keep its ABI (see docs/archive/technique.md). cpp-httplib is the
+# header copy of third_party/cpp-httplib (target nhill_httplib, root CMakeLists.txt).
 
 # Everything except main.cpp goes in a library so that tests link the real code.
 add_library(nhill_server_core STATIC
@@ -59,7 +59,8 @@ target_link_libraries(nhill_server_core PUBLIC
     nhill_common
     PkgConfig::LIBPQXX
     PkgConfig::SODIUM
-    PkgConfig::HTTPLIB
+    nhill_httplib
+    OpenSSL::SSL
     PkgConfig::PNG
     PkgConfig::CURL
     OpenSSL::Crypto
@@ -68,6 +69,9 @@ target_link_libraries(nhill_server_core PUBLIC
     Threads::Threads
     ZLIB::ZLIB
 )
+
+# Same definition in every file that includes httplib.h (calls to payment providers use HTTPS).
+target_compile_definitions(nhill_server_core PUBLIC CPPHTTPLIB_OPENSSL_SUPPORT)
 
 add_executable(nhill-server src/main.cpp)
 target_link_libraries(nhill-server PRIVATE nhill_server_core)

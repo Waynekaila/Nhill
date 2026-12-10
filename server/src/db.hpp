@@ -107,8 +107,11 @@ auto run(Pool& pool, const std::optional<std::string>& tenant, F&& f) -> decltyp
             if (attempt < 3) continue;
             throw;
         } catch (const pqxx::broken_connection&) {
+            // 3.0.1: after a PostgreSQL restart every idle connection of the pool is dead;
+            // one retry let the second dead connection fail the request (500). Each retry
+            // discards the dead connection, so a few attempts reach a fresh one.
             lease.discard();
-            if (attempt < 1) continue;
+            if (attempt < 3) continue;
             throw;
         }
     }

@@ -1,4 +1,5 @@
 #include "services/providers.hpp"
+#include "nhill/validation.hpp"
 
 #include <algorithm>
 #include <ctime>
@@ -314,7 +315,7 @@ Checkout paypalCheckout(Env& env, const Provider& p, const OrderInfo& o) {
                  {"purchase_units",
                   {{{"reference_id", o.id},
                     {"custom_id", o.id},
-                    {"description", o.description.substr(0, 127)},
+                    {"description", nhill::validation::utf8Truncate(o.description, 127)},
                     {"amount", {{"currency_code", o.currency}, {"value", money(o.amountMinor, o.currency)}}}}}},
                  {"payment_source",
                   {{"paypal",

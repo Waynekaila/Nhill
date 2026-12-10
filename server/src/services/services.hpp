@@ -133,12 +133,15 @@ void runEmailWorker(Env& env);
 void stopEmailWorker();
 }  // namespace jobs
 
-// Logo validation (establishments.cpp): returns {mime, width, height} or throws 422.
+// Image validation (establishments.cpp): returns {mime, width, height} or throws 422 on
+// `field`. Defaults are those of the establishment logo; expense receipts (photos taken
+// with a phone) allow 5 MB and 8192 pixels (3.0.1: they were refused above 2 MB, as "logo").
 struct ImageInfo {
     std::string mime;
     int width = 0;
     int height = 0;
 };
-ImageInfo validateImage(const std::string& bytes, const std::string& declaredMime);
+ImageInfo validateImage(const std::string& bytes, const std::string& declaredMime, const std::string& field = "logo",
+                        size_t maxBytes = 2 * 1024 * 1024, int maxDimension = 4096);
 
 }  // namespace nh

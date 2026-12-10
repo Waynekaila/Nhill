@@ -225,3 +225,37 @@ TEST(Validation, Text) {
     EXPECT_FALSE(isValidText("\xC3", 200));  // invalid UTF-8
     EXPECT_FALSE(isValidText(std::string(201, 'x'), 200));
 }
+
+// 3.0.1: shortening a text never cuts a character in two and always yields valid UTF-8
+// (a cut "é" made PostgreSQL refuse the row and nlohmann::json::dump() throw).
+TEST(Validation, Utf8TruncateKeepsCharactersWhole) {
+    using namespace validation;
+    // "é" is 2 bytes: 3 bytes of "éé" keep only the first one.
+    EXPECT_EQ(utf8Truncate("\xC3\xA9\xC3\xA9", 3), "\xC3\xA9");
+    EXPECT_EQ(utf8Truncate("abc", 10), "abc");
+    EXPECT_EQ(utf8Truncate("abc", 0), "");
+    // Ellipsis only when shortened, and the result fits in the limit.
+    EXPECT_EQ(utf8Truncate("abcdef", 6, "..."), "abcdef");
+    EXPECT_EQ(utf8Truncate("abcdefg", 6, "..."), "abc...");
+    std::string accents;
+    for (int i = 0; i < 40; ++i) accents += "\xC3\xA9";  // 80 bytes
+    std::string cut = utf8Truncate(accents, 60, "...");
+    EXPECT_LE(cut.size(), 60u);
+    EXPECT_TRUE(utf8Length(cut).has_value());
+    EXPECT_EQ(cut.substr(cut.size() - 3), "...");
+    // 4-byte character (emoji) at the boundary.
+    EXPECT_EQ(utf8Truncate("a\xF0\x9F\x98\x80", 4), "a");
+    EXPECT_EQ(utf8Truncate("a\xF0\x9F\x98\x80", 5), "a\xF0\x9F\x98\x80");
+}
+
+TEST(Validation, Utf8TruncateRepairsInvalidBytes) {
+    using namespace validation;
+    EXPECT_EQ(utf8Truncate("a\xFF" "b", 10), "a?b");
+    EXPECT_EQ(utf8Truncate("\xC3", 10), "?");            // truncated sequence
+    EXPECT_EQ(utf8Truncate("\xC0\xAF", 10), "??");       // overlong '/'
+    EXPECT_EQ(utf8Truncate("\xED\xA0\x80", 10), "???");  // UTF-16 surrogate
+    for (int b = 0; b < 256; ++b) {
+        std::string s(1, static_cast<char>(b));
+        EXPECT_TRUE(utf8Length(utf8Truncate(s + s + "x", 8)).has_value()) << b;
+    }
+}

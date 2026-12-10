@@ -5,6 +5,7 @@
 #include <condition_variable>
 #include <mutex>
 
+#include "nhill/validation.hpp"
 #include "services/services.hpp"
 #include "util/crypto.hpp"
 #include "util/log.hpp"
@@ -295,13 +296,21 @@ Stats dispatchEmails(Env& env) {
                 return true;
             }
             try {
+                // 3.0.1: the SMTP exchange happens inside this transaction (the row stays
+                // claimed). It may last up to 3 x NH_SMTP_TIMEOUT_SECONDS (60 s by default),
+                // which is the connection's idle_in_transaction_session_timeout (db.cpp):
+                // PostgreSQL could close the connection before the message is marked sent,
+                // and the retry would send it twice. The limit is raised for this transaction.
+                tx.q("SELECT set_config('idle_in_transaction_session_timeout', $1, true)",
+                     std::to_string((env.cfg.smtpTimeoutSeconds * 3 + 30) * 1000));
                 mail::send(env.cfg, renderEmail(env, addr, db::str((*r)[3]), tmpl, json::parse(db::str((*r)[4]))));
                 tx.q("UPDATE email_outbox SET status = 'sent', sent_at = now(), attempts = attempts + 1, "
                      "last_error = NULL, params = " + scrub + " WHERE id = $1", id);
                 ++st.emailsSent;
             } catch (const std::exception& e) {
-                std::string err = e.what();
-                if (err.size() > 300) err.resize(300);
+                // 3.0.1: cut at a character boundary (a cut accented letter made PostgreSQL
+                // refuse the update: the message was then retried forever, attempts unchanged).
+                std::string err = nhill::validation::utf8Truncate(e.what(), 300);
                 tx.q("UPDATE email_outbox SET attempts = attempts + 1, last_error = $2, "
                      "status = CASE WHEN attempts + 1 >= 5 THEN 'failed' ELSE 'pending' END, "
                      "params = CASE WHEN attempts + 1 >= 5 THEN " + scrub + " ELSE params END WHERE id = $1",

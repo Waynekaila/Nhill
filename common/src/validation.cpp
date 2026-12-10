@@ -118,6 +118,60 @@ bool isValidCountryCode(std::string_view cc) {
            std::isupper(static_cast<unsigned char>(cc[1]));
 }
 
+namespace {
+
+// Length of the well-formed UTF-8 sequence starting at s[i] (RFC 3629: no overlong
+// forms, no surrogates, nothing above U+10FFFF), or 0 when there is none.
+size_t utf8SequenceAt(std::string_view s, size_t i) {
+    const auto b = [&](size_t k) { return static_cast<unsigned char>(s[i + k]); };
+    const unsigned char c = b(0);
+    size_t n;
+    unsigned char lo = 0x80, hi = 0xBF;  // allowed range of the second byte
+    if (c < 0x80) return 1;
+    if (c >= 0xC2 && c <= 0xDF) n = 2;
+    else if (c >= 0xE0 && c <= 0xEF) {
+        n = 3;
+        if (c == 0xE0) lo = 0xA0;
+        if (c == 0xED) hi = 0x9F;
+    } else if (c >= 0xF0 && c <= 0xF4) {
+        n = 4;
+        if (c == 0xF0) lo = 0x90;
+        if (c == 0xF4) hi = 0x8F;
+    } else {
+        return 0;
+    }
+    if (i + n > s.size()) return 0;
+    if (b(1) < lo || b(1) > hi) return 0;
+    for (size_t k = 2; k < n; ++k)
+        if ((b(k) & 0xC0) != 0x80) return 0;
+    return n;
+}
+
+}  // namespace
+
+std::string utf8Truncate(std::string_view s, size_t maxBytes, std::string_view ellipsis) {
+    std::string out;
+    out.reserve(std::min(s.size(), maxBytes));
+    // First pass: the whole text, repaired, if it fits.
+    size_t i = 0;
+    for (; i < s.size();) {
+        size_t n = utf8SequenceAt(s, i);
+        if (out.size() + (n ? n : 1) > maxBytes) break;
+        if (n) out.append(s.substr(i, n));
+        else out.push_back('?');
+        i += n ? n : 1;
+    }
+    if (i == s.size() || ellipsis.empty() || ellipsis.size() > maxBytes) return out;
+    // Shortened: make room for the ellipsis, removing whole characters only.
+    while (!out.empty() && out.size() + ellipsis.size() > maxBytes) {
+        size_t k = out.size() - 1;
+        while (k > 0 && (static_cast<unsigned char>(out[k]) & 0xC0) == 0x80) --k;
+        out.resize(k);
+    }
+    out.append(ellipsis);
+    return out;
+}
+
 std::optional<size_t> utf8Length(std::string_view s) {
     size_t count = 0;
     for (size_t i = 0; i < s.size();) {

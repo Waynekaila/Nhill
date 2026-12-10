@@ -189,6 +189,11 @@ private slots:
         m_server.Get("/slow", slow);
         m_server.Post("/api/v1/auth/refresh", [this](const httplib::Request&, httplib::Response& res) {
             ++m_refreshHits;
+            if (m_refreshUnavailable) {   // server restarting behind its proxy
+                res.status = 503;
+                res.set_content("{\"error\":{\"code\":\"busy\"}}", "application/json");
+                return;
+            }
             std::this_thread::sleep_for(std::chrono::milliseconds(150));
             res.set_content("{\"access_token\":\"new-access\",\"refresh_token\":\"new-refresh\"}", "application/json");
         });
@@ -299,6 +304,32 @@ private slots:
         QCOMPARE(keys, (QStringList{QStringLiteral("A"), QStringLiteral("B")}));
     }
 
+    // 3.0.1: a refresh that cannot reach the server (here 503) keeps the session: the
+    // caller gets a network error it can retry, the user is not signed out.
+    void refreshFailureOnServerSideKeepsTheSession() {
+        ApiClient api;
+        api.setBaseUrl(QStringLiteral("http://127.0.0.1:%1").arg(m_port));
+        api.setTokens(QStringLiteral("expired"), QStringLiteral("refresh-keep"));
+        QSignalSpy expired(&api, &ApiClient::sessionExpired);
+        m_refreshUnavailable = true;
+        bool done = false;
+        ApiResult got;
+        ApiClient::Request r;
+        r.method = "POST";
+        r.path = QStringLiteral("/protected");
+        r.body = QJsonObject{};
+        r.idempotencyKey = QStringLiteral("K-503");
+        api.request(r, [&](const ApiResult& res) { got = res; done = true; });
+        QTRY_VERIFY_WITH_TIMEOUT(done, 5000);
+        m_refreshUnavailable = false;
+        QVERIFY(!got.ok);
+        QVERIFY(got.network);
+        QCOMPARE(got.errorCode, QStringLiteral("network_error"));
+        QCOMPARE(got.idempotencyKey, QStringLiteral("K-503"));
+        QCOMPARE(expired.count(), 0);
+        QCOMPARE(api.refreshToken(), QStringLiteral("refresh-keep"));
+    }
+
 private:
     httplib::Server m_server, m_other;
     std::thread m_thread, m_otherThread;
@@ -310,6 +341,7 @@ private:
     QString m_lastKey;
     QStringList m_replayedKeys;
     std::atomic<int> m_slowHits{0}, m_refreshHits{0};
+    std::atomic<bool> m_refreshUnavailable{false};
 #endif
 };
 

@@ -1,4 +1,5 @@
 #include "http/app.hpp"
+#include "nhill/validation.hpp"
 
 #include <dirent.h>
 #include <netinet/in.h>
@@ -50,8 +51,16 @@ void Ctx::json(int status, const nlohmann::json& j) {
 
 void Ctx::file(const std::string& content, const std::string& mime, const std::string& filename, bool inlineDisp) {
     res.status = 200;
+    // 3.0.1: the name is reduced to characters that cannot end the quoted string or the
+    // header (document numbers and register codes are checked today; this keeps it so).
+    std::string safe;
+    for (char c : filename) {
+        unsigned char u = static_cast<unsigned char>(c);
+        safe.push_back(u < 0x20 || u >= 0x7F || c == '"' || c == '\\' || c == '/' || c == ';' ? '_' : c);
+    }
+    if (safe.empty()) safe = "download";
     res.set_header("Content-Disposition",
-                   std::string(inlineDisp ? "inline" : "attachment") + "; filename=\"" + filename + "\"");
+                   std::string(inlineDisp ? "inline" : "attachment") + "; filename=\"" + safe + "\"");
     res.set_content(content, mime);
     responded_ = true;
 }
@@ -239,7 +248,7 @@ httplib::Server::Handler App::wrap(RouteOpts o, Handler h) {
             auto e = last.find_last_not_of(" \t");
             if (b != std::string::npos) ctx.actor.ip = last.substr(b, e - b + 1);
         }
-        ctx.actor.userAgent = req.get_header_value("User-Agent").substr(0, 200);
+        ctx.actor.userAgent = nhill::validation::utf8Truncate(req.get_header_value("User-Agent"), 200);
         auto lang = req.get_header_value("Accept-Language");
         ctx.actor.lang = lang.rfind("en", 0) == 0 ? "en" : "fr";
         try {

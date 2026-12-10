@@ -14,6 +14,7 @@
 #include <ctime>
 
 #include "nhill/money.hpp"
+#include "nhill/validation.hpp"
 #include "services/entitlements.hpp"
 #include "services/providers.hpp"
 #include "services/services.hpp"
@@ -407,7 +408,7 @@ bool applyPaidOrder(Env&, db::Tx& tx, const std::string& orderId, const std::str
 bool failOrder(db::Tx& tx, const std::string& orderId, const std::string& reason, const std::string& actorType) {
     auto o = tx.opt("UPDATE subscription_orders SET status = 'failed', failure_reason = $2 WHERE id = $1 AND "
                     "status = 'pending' RETURNING establishment_id",
-                    orderId, reason.substr(0, 200));
+                    orderId, nhill::validation::utf8Truncate(reason, 200));
     if (!o) return false;
     std::string est = db::str((*o)[0]);
     releasePromo(tx, orderId);

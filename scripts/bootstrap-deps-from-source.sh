@@ -16,14 +16,15 @@
 #       (même version que Qt d'Ubuntu 24.04, pour la compatibilité binaire)
 #     frankosterfeld/qtkeychain 0.14.3, jedisct1/libsodium 1.0.18-RELEASE,
 #     postgres/postgres REL_16_4 (libpq seulement), jtv/libpqxx 7.8.1,
-#     yhirose/cpp-httplib v0.14.3, nlohmann/json v3.11.3,
+#     nlohmann/json v3.11.3,
 #     libharu/libharu v2.4.4, google/googletest v1.14.0
 #   puis installe tout dans un préfixe privé (défaut : /opt/nhill-sdk), sans
 #   toucher aux bibliothèques du système.
 #
 # USAGE
 #   scripts/bootstrap-deps-from-source.sh [--prefix DIR] [--jobs N] [--only LIST] [--dry-run]
-#   LIST : sodium,libpq,pqxx,httplib,json,haru,gtest,qt,keychain (défaut : tout)
+#   LIST : sodium,libpq,pqxx,json,haru,gtest,qt,keychain (défaut : tout)
+#   (3.0.1 : cpp-httplib n'est plus installé, sa copie est dans third_party/cpp-httplib)
 #   Ensuite / then:
 #     export CMAKE_PREFIX_PATH=/opt/nhill-sdk PKG_CONFIG_PATH=/opt/nhill-sdk/lib/pkgconfig
 #     scripts/build-linux.sh
@@ -36,7 +37,7 @@ set -Eeuo pipefail
 
 PREFIX=/opt/nhill-sdk
 JOBS="$(nproc 2>/dev/null || echo 2)"
-ONLY="sodium,libpq,pqxx,httplib,json,haru,gtest,qt,keychain"
+ONLY="sodium,libpq,pqxx,json,haru,gtest,qt,keychain"
 DRY=0
 SRC_CACHE="${NHILL_SRC_CACHE:-$HOME/.cache/nhill-src}"
 QT_VER=6.4.2
