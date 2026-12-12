@@ -409,9 +409,9 @@ D = {
         "Lecture X (session ouverte) ou rapport Z (session clôturée)",
         "X reading (open session) or Z report (closed session)"),
     "POST /api/v1/pos/sales": (
-        "Vente `{session_id, lines, document: receipt|invoice, customer_id?, promo_code?, payments, approval_token?}` → "
+        "Vente `{session_id, lines, document: receipt|invoice, customer_id?, promo_code?, payments, approval_token?, client_time?}` → "
         "`{receipt, change}` ; une facture exige un client identifié",
-        "Sale `{session_id, lines, document: receipt|invoice, customer_id?, promo_code?, payments, approval_token?}` → "
+        "Sale `{session_id, lines, document: receipt|invoice, customer_id?, promo_code?, payments, approval_token?, client_time?}` → "
         "`{receipt, change}`; an invoice requires an identified customer"),
     "GET /api/v1/pos/sales/:id/receipt.pdf": (
         "PDF de la vente : ticket 58/80 mm ou facture A4, même modèle que Nhill Business",

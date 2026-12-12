@@ -2,7 +2,7 @@
 
 *English: [../en/api-reference.md](../en/api-reference.md)*
 
-Document **généré** depuis le code du serveur par `scripts/docs/gen_api_reference.py` (ne pas modifier à la main : modifier le code ou `scripts/docs/api_descriptions.py`, puis relancer le script ; l'intégration continue vérifie que ce fichier est à jour). Version 3.1.0 : 198 points d'accès en fonctionnement normal et 5 en mode installation.
+Document **généré** depuis le code du serveur par `scripts/docs/gen_api_reference.py` (ne pas modifier à la main : modifier le code ou `scripts/docs/api_descriptions.py`, puis relancer le script ; l'intégration continue vérifie que ce fichier est à jour). Version 3.2.0 : 198 points d'accès en fonctionnement normal et 5 en mode installation.
 
 ## Conventions
 
@@ -236,7 +236,7 @@ Document **généré** depuis le code du serveur par `scripts/docs/gen_api_refer
 | POST | `/api/v1/pos/sessions/:id/cash-movements` | Utilisateur | `pos.sell` | `pos` | oui | oui | — | Entrée ou sortie d'espèces (sortie : `pos.cash` ou autorisation) |
 | POST | `/api/v1/pos/sessions/:id/close` | Utilisateur | `pos.sell` | `pos` | oui | oui | — | Clôture `{counted: {moyen: montant}, note}` (espèces obligatoires) |
 | GET | `/api/v1/pos/sessions/:id/report.pdf` | Utilisateur | — | `pos` | — | — | — | Lecture X (session ouverte) ou rapport Z (session clôturée) |
-| POST | `/api/v1/pos/sales` | Utilisateur | `pos.sell` | `pos` | oui | oui | — | Vente `{session_id, lines, document: receipt\|invoice, customer_id?, promo_code?, payments, approval_token?}` → `{receipt, change}` ; une facture exige un client identifié |
+| POST | `/api/v1/pos/sales` | Utilisateur | `pos.sell` | `pos` | oui | oui | — | Vente `{session_id, lines, document: receipt\|invoice, customer_id?, promo_code?, payments, approval_token?, client_time?}` → `{receipt, change}` ; une facture exige un client identifié |
 | GET | `/api/v1/pos/sales/:id/receipt.pdf` | Utilisateur | `pos.sell` | `pos` | — | oui | — | PDF de la vente : ticket 58/80 mm ou facture A4, même modèle que Nhill Business |
 | POST | `/api/v1/pos/sales/:id/return` | Utilisateur | `pos.sell` | `pos` | oui | — | — | Retour `{session_id, reason, lines[{line_no, quantity}], refunds?, restock}` (`pos.refund` ou autorisation) |
 | POST | `/api/v1/pos/sales/:id/void` | Utilisateur | `pos.sell` | `pos` | oui | — | — | Annulation du ticket dans sa session (`pos.void` ou autorisation) |

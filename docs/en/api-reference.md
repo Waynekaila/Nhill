@@ -2,7 +2,7 @@
 
 *Français : [../fr/reference-api.md](../fr/reference-api.md)*
 
-**Generated** from the server's code by `scripts/docs/gen_api_reference.py` (do not edit by hand: change the code or `scripts/docs/api_descriptions.py`, then run the script again; continuous integration checks that this file is up to date). Version 3.1.0: 198 endpoints in normal operation and 5 in setup mode.
+**Generated** from the server's code by `scripts/docs/gen_api_reference.py` (do not edit by hand: change the code or `scripts/docs/api_descriptions.py`, then run the script again; continuous integration checks that this file is up to date). Version 3.2.0: 198 endpoints in normal operation and 5 in setup mode.
 
 ## Conventions
 
@@ -236,7 +236,7 @@
 | POST | `/api/v1/pos/sessions/:id/cash-movements` | User | `pos.sell` | `pos` | yes | yes | — | Cash in or out (out: `pos.cash` or approval) |
 | POST | `/api/v1/pos/sessions/:id/close` | User | `pos.sell` | `pos` | yes | yes | — | Closing `{counted: {method: amount}, note}` (cash required) |
 | GET | `/api/v1/pos/sessions/:id/report.pdf` | User | — | `pos` | — | — | — | X reading (open session) or Z report (closed session) |
-| POST | `/api/v1/pos/sales` | User | `pos.sell` | `pos` | yes | yes | — | Sale `{session_id, lines, document: receipt\|invoice, customer_id?, promo_code?, payments, approval_token?}` → `{receipt, change}`; an invoice requires an identified customer |
+| POST | `/api/v1/pos/sales` | User | `pos.sell` | `pos` | yes | yes | — | Sale `{session_id, lines, document: receipt\|invoice, customer_id?, promo_code?, payments, approval_token?, client_time?}` → `{receipt, change}`; an invoice requires an identified customer |
 | GET | `/api/v1/pos/sales/:id/receipt.pdf` | User | `pos.sell` | `pos` | — | yes | — | Sale PDF: 58/80 mm receipt or A4 invoice, same template as Nhill Business |
 | POST | `/api/v1/pos/sales/:id/return` | User | `pos.sell` | `pos` | yes | — | — | Return `{session_id, reason, lines[{line_no, quantity}], refunds?, restock}` (`pos.refund` or approval) |
 | POST | `/api/v1/pos/sales/:id/void` | User | `pos.sell` | `pos` | yes | — | — | Void the receipt within its session (`pos.void` or approval) |
