@@ -22,10 +22,16 @@ logiciel convient à son activité avant toute décision.
   limites de l'offre d'essai affichées dans l'application ;
 - une démonstration sur les produits de l'Établissement ;
 - l'installation sur ses ordinateurs et téléphones, à distance ou sur place à Kinshasa, et
-  l'import de son catalogue à partir d'un fichier qu'il fournit ;
+  la saisie de ses produits et de son stock de départ (ou leur import à partir d'un fichier
+  qu'il fournit) ;
 - une formation de départ pour chaque personne qui utilisera Nhill, selon son rôle ;
-- un point chaque semaine et l'assistance par le menu « Aide et assistance » et par e-mail
-  à support@nhill.online ;
+- un point chaque semaine, avec le comptage d'une sélection de produits fait avec
+  l'Établissement, et l'assistance par le menu « Aide et assistance » et par e-mail à
+  support@nhill.online ;
+- à la fin de l'essai, un **bilan écrit des écarts** constatés entre ventes, caisse et stock,
+  et des clôtures faites ;
+- si l'Établissement le souhaite, l'accès gratuit de son comptable pendant l'essai, en
+  lecture des journaux ;
 - à la fin, l'export complet des données, que l'Établissement continue ou non.
 
 ## 3. Gratuité et absence d'engagement
@@ -50,6 +56,11 @@ données restent consultables et exportables pendant 90 jours, puis sont supprim
 5.3 Chaque partie peut arrêter l'essai à tout moment en prévenant l'autre par écrit ;
 l'Établissement garde l'export de ses données.
 
+5.4 **Garantie du premier mois.** Si, après son premier mois payé, l'Établissement estime
+que sa caisse et son stock ne sont pas plus clairs qu'avant Nhill, l'Éditeur lui rembourse
+ce mois, dans la limite de 25 $ (ou de son équivalent en francs congolais), sur simple
+demande écrite faite dans les 15 jours qui suivent la fin de ce mois.
+
 ## 6. Documents fiscaux
 
 Nhill **n'est pas un dispositif de facturation agréé ou normalisé par une administration
@@ -68,6 +79,9 @@ essai gratuit).
 L'Éditeur traite les données de l'Établissement comme sous-traitant, dans les conditions
 de l'accord de traitement (document 06), applicable pendant l'essai. L'Établissement
 informe son personnel du journal d'activité (document 17).
+
+Les données de l'Établissement ne sont communiquées à une autorité que sur demande légale
+écrite ; l'Éditeur en informe l'Établissement, sauf si la loi l'interdit.
 
 ## 9. Confidentialité
 
