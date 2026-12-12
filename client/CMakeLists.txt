@@ -10,6 +10,7 @@ qt_add_library(nhill_client_core STATIC
     src/core/apiclient.cpp src/core/apiclient.h
     src/core/session.cpp src/core/session.h
     src/core/formatter.cpp src/core/formatter.h
+    src/core/saleoutbox.cpp src/core/saleoutbox.h
     src/core/appcontext.cpp src/core/appcontext.h src/core/countries_data.inc
 )
 target_include_directories(nhill_client_core PUBLIC src/core)
@@ -81,7 +82,7 @@ set_target_properties(nhill-business PROPERTIES
     QT_ANDROID_TARGET_SDK_VERSION 34
     QT_ANDROID_MIN_SDK_VERSION 24
     QT_ANDROID_VERSION_NAME ${PROJECT_VERSION}
-    QT_ANDROID_VERSION_CODE 30100)   # 3.1.0 — must increase with every Android release
+    QT_ANDROID_VERSION_CODE 30200)   # 3.2.0 — must increase with every Android release
 
 # Nhill Console — creators only (Windows, Linux; never built for Android)
 if(NOT ANDROID)

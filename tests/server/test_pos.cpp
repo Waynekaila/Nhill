@@ -327,3 +327,39 @@ TEST(Isolation, PosSupportAndBillingIdentifiersOfAnotherEstablishmentAreUseless)
     EXPECT_EQ(h.su("SELECT count(*) FROM support_ticket_messages WHERE ticket_id = '" + tid + "'")[0][0].as<int>(), 1);
     EXPECT_EQ(h.su("SELECT name FROM pos_registers WHERE id = '" + a.reg + "'")[0][0].as<std::string>(), "Caisse 1");
 }
+
+// 3.2.0: a sale recorded on a till without connection is sent later with the key and the
+// body of its first attempt. Sent twice (the first attempt did reach the server), it is
+// recorded once; the till time travels with it into the audit trail.
+TEST(Pos, OfflineSaleReplayedWithTheSameKeyIsRecordedOnce) {
+    auto& h = Harness::get();
+    Shop s = shop();
+    std::string sid = openSession(s, s.cashier);
+    const json body = {{"session_id", sid}, {"client_time", "2027-02-01T09:15:00.000Z"},
+                       {"lines", {{{"product_id", s.p1}, {"quantity", "1"}}}},
+                       {"payments", {{{"method", "cash"}, {"amount", "1500.00"}}}}};
+    const std::string key = newKey();
+    auto first = h.post("/api/v1/pos/sales", body, s.cashier, key);
+    ASSERT_EQ(first.status, 201) << first.raw;
+    auto replay = h.post("/api/v1/pos/sales", body, s.cashier, key);
+    ASSERT_EQ(replay.status, 201) << replay.raw;
+    EXPECT_EQ(replay.body["receipt"]["id"], first.body["receipt"]["id"]);
+    auto sess = h.get("/api/v1/pos/sessions/" + sid, s.cashier);
+    EXPECT_EQ(sess.body["sales_count"], 1);
+    auto audit = h.su("SELECT details->>'client_time' FROM audit_log WHERE action = 'pos.sale' AND entity_id = '" +
+                      first.body["receipt"]["id"].get<std::string>() + "'");
+    ASSERT_EQ(audit.size(), 1u);
+    EXPECT_STREQ(audit[0][0].c_str(), "2027-02-01T09:15:00.000Z");
+    // The same key with another body is refused: a queued sale cannot be altered.
+    json other = body;
+    other["lines"][0]["quantity"] = "2";
+    auto altered = h.post("/api/v1/pos/sales", other, s.cashier, key);
+    EXPECT_EQ(altered.status, 409);
+    // A sale sent after the session was closed is refused, never attached elsewhere.
+    auto lateKey = newKey();
+    auto close = post("/api/v1/pos/sessions/" + sid + "/close", {{"counted", {{"cash", "11500.00"}}}}, s.cashier);
+    ASSERT_EQ(close.status, 200) << close.raw;
+    auto late = h.post("/api/v1/pos/sales", body, s.cashier, lateKey);
+    EXPECT_EQ(late.status, 409);
+    EXPECT_EQ(late.body["error"]["code"], "session_closed");
+}

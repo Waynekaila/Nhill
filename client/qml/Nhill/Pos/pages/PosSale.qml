@@ -41,7 +41,10 @@ Rectangle {
     }
     function loadCatalog() {
         if (!PosNav.session) return
-        Api.get("/api/v1/pos/catalog?register_id=" + PosNav.session.register.id, function(r) { if (r.ok) root.catalog = r.data.items; else PosNav.fail(r) })
+        Api.get("/api/v1/pos/catalog?register_id=" + PosNav.session.register.id, function(r) {
+            if (r.ok) root.catalog = r.data.items
+            else if (!r.network) PosNav.fail(r)     // offline (3.2.0): keep selling from the catalogue already loaded
+        })
     }
     function add(p) {
         if (p.track_stock && parseFloat(p.stock) <= 0) PosNav.toast(qsTr("%1: no stock left in this warehouse.").arg(p.name), "warning")
@@ -86,6 +89,11 @@ Rectangle {
             Text { visible: !root.narrow; color: Theme.sidebarMuted; font.family: Theme.font; font.pixelSize: Theme.fs_sm; text: Session.me.user ? Session.me.user.full_name + " · " + Labels.role(Session.role) : ""
                    elide: Text.ElideRight; Layout.maximumWidth: 260 }
             Item { Layout.fillWidth: true }
+            // 3.2.0: sales kept on this till while offline, and sales refused on sending.
+            FbChip { visible: Outbox.count > 0; tone: "warning"
+                     text: Outbox.syncing ? qsTr("Sending %1 sale(s)…").arg(Outbox.count) : qsTr("%1 sale(s) waiting for the network").arg(Outbox.count) }
+            FbChip { visible: Outbox.rejectedCount > 0; tone: "danger"
+                     text: qsTr("%1 offline sale(s) to review").arg(Outbox.rejectedCount) }
             ConnectionBadge {}
             FbButton { text: qsTr("Tickets & cash"); variant: "secondary"; iconName: "receipt"; onClicked: PosNav.window.openSession() }
             FbButton { text: root.narrow ? "" : qsTr("Help"); tip: qsTr("Help"); variant: "secondary"; iconName: "info"; onClicked: supportDialog.open() }

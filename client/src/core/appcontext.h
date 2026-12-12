@@ -8,6 +8,7 @@
 #include "apiclient.h"
 #include "formatter.h"
 #include "session.h"
+#include "saleoutbox.h"
 
 namespace nhc {
 
@@ -86,6 +87,7 @@ public:
     AppContext(QQmlApplicationEngine* engine, QObject* parent = nullptr);
     void registerTypes();
     ApiClient* api() { return &m_api; }
+    SaleOutbox* outbox() { return &m_outbox; }
     Session* session() { return &m_session; }
     Preferences* prefs() { return &m_prefs; }
     void applyLanguage(const QString& lang);
@@ -97,6 +99,7 @@ private:
     ApiClient m_api;
     SecureStore m_store;
     Session m_session;
+    SaleOutbox m_outbox;
     Formatter m_fmt;
     Validator m_check;
     Preferences m_prefs;

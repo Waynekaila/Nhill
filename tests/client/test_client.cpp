@@ -13,6 +13,7 @@
 
 #include "apiclient.h"
 #include "formatter.h"
+#include "saleoutbox.h"
 
 #ifdef NHILL_TEST_HTTPLIB
 #include <httplib.h>
@@ -207,6 +208,21 @@ private slots:
             m_replayedKeys << QString::fromStdString(req.get_header_value("Idempotency-Key"));
             res.set_content("{\"ok\":true}", "application/json");
         });
+        // 3.2.0: till sales queued offline. Key "refuse-..." is refused for good (session
+        // closed); the others are accepted. Every attempt is recorded (key + exact body).
+        m_server.Post("/api/v1/pos/sales", [this](const httplib::Request& req, httplib::Response& res) {
+            const QString key = QString::fromStdString(req.get_header_value("Idempotency-Key"));
+            std::lock_guard<std::mutex> l(m_mutex);
+            m_saleAttempts << qMakePair(key, QByteArray::fromStdString(req.body));
+            if (m_salesDown) { res.status = 503; return; }
+            if (key.startsWith(QLatin1String("refuse-"))) {
+                res.status = 409;
+                res.set_content("{\"error\":{\"code\":\"session_closed\",\"message\":\"closed\"}}", "application/json");
+                return;
+            }
+            res.status = 201;
+            res.set_content("{\"receipt\":{\"number\":\"TK-" + key.toStdString() + "\"},\"change\":\"0.00\"}", "application/json");
+        });
         m_port = m_server.bind_to_any_port("127.0.0.1");
         QVERIFY(m_port > 0);
         m_thread = std::thread([this] { m_server.listen_after_bind(); });
@@ -216,6 +232,81 @@ private slots:
         m_other.stop();
         if (m_thread.joinable()) m_thread.join();
         if (m_otherThread.joinable()) m_otherThread.join();
+    }
+
+    // 3.2.0: a sale queued while offline survives a restart, is sent with the key and the
+    // exact bytes of its first attempt, and a sale refused for good is kept for review.
+    void offlineSalesAreQueuedAndReplayedWithTheSameKeyAndBody() {
+        QStandardPaths::setTestModeEnabled(true);
+        const QString url = QStringLiteral("http://127.0.0.1:%1").arg(m_port);
+        QQmlEngine engine;
+        ApiClient api;
+        api.setBaseUrl(url);
+        api.setTokens(QStringLiteral("access"), QStringLiteral("refresh"));
+        QJSEngine::setObjectOwnership(&api, QJSEngine::CppOwnership);
+        {
+            std::lock_guard<std::mutex> l(m_mutex);
+            m_salesDown = true;
+            m_saleAttempts.clear();
+        }
+        // First attempt, exactly as the till sends it (a JS object from QML).
+        engine.globalObject().setProperty(QStringLiteral("Api"), engine.newQObject(&api));
+        engine.evaluate(QStringLiteral(
+            "var body = { session_id: 's-1', client_time: '2027-02-01T09:15:00.000Z',"
+            " lines: [{ product_id: 'p-1', quantity: '2', discount_bp: 0 }], payments: [{ method: 'cash', amount: '3000.00' }] };"
+            "var first = null; Api.send('POST', '/api/v1/pos/sales', body, function(r) { first = r }, 'key-offline-1')"));
+        QTRY_VERIFY_WITH_TIMEOUT(engine.evaluate(QStringLiteral("first !== null")).toBool(), 5000);
+        QVERIFY(!engine.evaluate(QStringLiteral("first.ok")).toBool());
+        QByteArray firstBytes;
+        {
+            std::lock_guard<std::mutex> l(m_mutex);
+            QCOMPARE(m_saleAttempts.size(), 1);
+            firstBytes = m_saleAttempts.first().second;
+        }
+        {
+            SaleOutbox box(&api);
+            box.setScope(url);
+            QJSEngine::setObjectOwnership(&box, QJSEngine::CppOwnership);
+            engine.globalObject().setProperty(QStringLiteral("Outbox"), engine.newQObject(&box));
+            const QString ref = engine.evaluate(QStringLiteral(
+                "Outbox.enqueue('/api/v1/pos/sales', body, 'key-offline-1', 's-1', 'C1', '3000.00', 'CDF')")).toString();
+            QCOMPARE(ref, QStringLiteral("HL-C1-1"));
+            box.enqueue(QStringLiteral("/api/v1/pos/sales"), QVariantMap{{QStringLiteral("session_id"), QStringLiteral("s-1")}},
+                        QStringLiteral("refuse-1"), QStringLiteral("s-1"), QStringLiteral("C1"), QStringLiteral("10.00"),
+                        QStringLiteral("CDF"));
+            QCOMPARE(box.count(), 2);
+            QCOMPARE(box.countForSession(QStringLiteral("s-1")), 2);
+            box.flush();   // server still down: nothing is lost
+            QTRY_VERIFY_WITH_TIMEOUT(!box.syncing(), 5000);
+            QCOMPARE(box.count(), 2);
+        }
+        // "Restart" of the till: a new outbox reads the same queue.
+        SaleOutbox box(&api);
+        box.setScope(url);
+        QCOMPARE(box.count(), 2);
+        QSignalSpy synced(&box, &SaleOutbox::synced);
+        {
+            std::lock_guard<std::mutex> l(m_mutex);
+            m_salesDown = false;
+            m_saleAttempts.clear();
+        }
+        box.flush();
+        QTRY_COMPARE_WITH_TIMEOUT(box.count(), 0, 5000);
+        QCOMPARE(synced.count(), 1);
+        QCOMPARE(synced.at(0).at(1).toString(), QStringLiteral("TK-key-offline-1"));
+        QCOMPARE(box.rejectedCount(), 1);
+        QCOMPARE(box.rejected().at(0).toMap().value(QStringLiteral("error_code")).toString(), QStringLiteral("session_closed"));
+        {
+            std::lock_guard<std::mutex> l(m_mutex);
+            QCOMPARE(m_saleAttempts.first().first, QStringLiteral("key-offline-1"));
+            QCOMPARE(m_saleAttempts.first().second, firstBytes);   // same bytes: same request hash on the server
+        }
+        box.dismissRejected(0);
+        QCOMPARE(box.rejectedCount(), 0);
+        SaleOutbox again(&api);
+        again.setScope(url);
+        QCOMPARE(again.count(), 0);
+        QCOMPARE(again.rejectedCount(), 0);
     }
 
     // Regression: a JS object passed from QML arrives as QVariant<QJSValue>.
@@ -337,6 +428,8 @@ private:
     QString m_metaAuth;
     std::atomic<const char*> m_rights{nullptr};
     std::mutex m_mutex;
+    QList<QPair<QString, QByteArray>> m_saleAttempts;
+    bool m_salesDown = false;
     QByteArray m_lastBody;
     QString m_lastKey;
     QStringList m_replayedKeys;

@@ -338,7 +338,7 @@ void AppContext::flushErrorReports() {
 }
 
 AppContext::AppContext(QQmlApplicationEngine* engine, QObject* parent)
-    : QObject(parent), m_engine(engine), m_session(&m_api, &m_store) {
+    : QObject(parent), m_engine(engine), m_session(&m_api, &m_store), m_outbox(&m_api) {
     // The console signs in with an administrator token: its errors stay local.
     if (!QCoreApplication::applicationName().contains(QLatin1String("Console")) && !gPrevHandler) {
         gPrevHandler = qInstallMessageHandler(errorCapture);
@@ -347,11 +347,13 @@ AppContext::AppContext(QQmlApplicationEngine* engine, QObject* parent)
         m_errorTimer.start();
     }
     m_api.setBaseUrl(m_prefs.serverUrl());
+    m_outbox.setScope(m_prefs.serverUrl());
     connect(&m_prefs, &Preferences::changed, this, [this] {
         // Another server: the current session (tokens of the previous server) ends here,
         // without any request, so that no token is sent to the new address.
         if (QUrl(m_prefs.serverUrl()) != QUrl(m_api.baseUrl())) m_session.discard();
         m_api.setBaseUrl(m_prefs.serverUrl());
+        m_outbox.setScope(m_prefs.serverUrl());
     });
     connect(&m_prefs, &Preferences::languageChanged, this, [this] { applyLanguage(m_prefs.language()); });
 }
@@ -368,6 +370,7 @@ void AppContext::registerTypes() {
     const char* uri = "Nhill.Core";
     qmlRegisterSingletonInstance(uri, 1, 0, "Api", &m_api);
     qmlRegisterSingletonInstance(uri, 1, 0, "Session", &m_session);
+    qmlRegisterSingletonInstance(uri, 1, 0, "Outbox", &m_outbox);
     qmlRegisterSingletonInstance(uri, 1, 0, "Fmt", &m_fmt);
     qmlRegisterSingletonInstance(uri, 1, 0, "Check", &m_check);
     qmlRegisterSingletonInstance(uri, 1, 0, "Prefs", &m_prefs);

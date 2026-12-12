@@ -4,6 +4,37 @@
 
 Format inspired by "Keep a Changelog"; semantic versioning.
 
+## [3.2.0] — 13 December 2026 (branch `release/3.2.0`)
+
+Offline selling in Nhill POS. API `v1` compatible (optional field added), no migration.
+
+### Nhill POS
+
+- **The till keeps selling without a connection.** A receipt sale (no promo code, discounts
+  within the allowed limit) is kept in a local queue on the till (application data file, one
+  queue per server address, written atomically) with a provisional number
+  `HL-<register>-<n>`, then sent automatically when the network is back (every 20 seconds and
+  as soon as the connection returns), in order.
+- **Never twice**: each sale is sent again with the exact idempotency key and body of its first
+  attempt; if the first attempt had reached the server, it returns the same answer.
+- **Nothing is lost**: a sale refused when sent (session closed, product deactivated…) stays
+  listed in **Tickets & cash** with the reason until a supervisor marks it **Handled**. Closing
+  the register is refused while sales of the session are waiting.
+- "Sales waiting for the network" and "offline sales to review" badges in the till bar; the
+  catalogue already loaded stays usable without an error message.
+
+### Server
+
+- `POST /api/v1/pos/sales` accepts `client_time` (till time, optional), written to the sale's
+  audit entry.
+
+### Tests
+
+- Client: offline queue kept across a restart, sent again with the same key and the same
+  bytes, refused sale kept for review.
+- Server: a sale sent again with the same key is recorded once; the same key with other
+  content is refused (409); a sale arriving after closing is refused (`session_closed`).
+
 ## [3.1.0] — 10 December 2026 (branch `release/3.1.0`)
 
 Form of the standardised invoice (DRC) on sales documents. API `v1` compatible (fields

@@ -50,6 +50,21 @@ Rectangle {
         Text { visible: !!root.s; color: Theme.textMuted; font.family: Theme.font
                text: root.s ? qsTr("Opened %1 by %2 · float %3").arg(Fmt.dateTime(root.s.opened_at)).arg(root.s.opened_by_name).arg(Fmt.money(root.s.opening_float, root.cur))
                               + (root.s.closed_at ? " · " + qsTr("closed %1 by %2").arg(Fmt.dateTime(root.s.closed_at)).arg(root.s.closed_by_name) : "") : "" }
+        // 3.2.0: offline sales still waiting, and offline sales the server refused on sending.
+        Banner { Layout.fillWidth: true; tone: "warning"; visible: Outbox.countForSession(root.sessionId) > 0 || (Outbox.count > 0 && root.open)
+                 text: qsTr("%1 sale(s) recorded without connection are waiting on this till. They are sent automatically when the network is back.").arg(Outbox.count) }
+        Repeater {
+            model: Outbox.rejected
+            delegate: RowLayout {
+                Layout.fillWidth: true
+                spacing: Theme.s2
+                Banner { Layout.fillWidth: true; tone: "danger"
+                         text: qsTr("Offline sale %1 (%2, recorded %3) was refused by the server: %4. Record it again or refund the customer.")
+                               .arg(modelData.ref).arg(Fmt.money(modelData.total, modelData.currency)).arg(Fmt.dateTime(modelData.recorded_at))
+                               .arg(modelData.error_message || modelData.error_code) }
+                FbButton { visible: PosNav.can("pos.supervise"); text: qsTr("Handled"); variant: "secondary"; onClicked: Outbox.dismissRejected(index) }
+            }
+        }
         GridLayout {
             Layout.fillWidth: true
             columns: root.width < 1000 ? 2 : 4
@@ -175,6 +190,12 @@ Rectangle {
             return false
         }
         function confirmSubmit() {
+            // 3.2.0: sales recorded offline must reach the server before the Z report.
+            if (Outbox.countForSession(root.sessionId) > 0) {
+                Outbox.flush()
+                PosNav.toast(qsTr("%1 sale(s) recorded offline have not been sent yet. Close the register once the network is back.").arg(Outbox.countForSession(root.sessionId)), "warning")
+                return
+            }
             if (!cashCounted()) { PosNav.toast(qsTr("Enter the cash counted in the drawer (0 if the drawer is empty)."), "warning"); return }
             submit()
         }

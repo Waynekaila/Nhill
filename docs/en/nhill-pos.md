@@ -58,8 +58,18 @@ Till supervisor role; owner, administrator and manager can also sell).
   withdrawal, closing another cashier's session without the permission): a supervisor types
   **their own** e-mail and password; the approval is used once and recorded in the log with
   their name.
-- **Network cut while validating**: press **Validate** again; the sale is not recorded
-  twice.
+- **Network cut while validating** (3.2.0): the till keeps selling. A receipt sale (no promo
+  code, discounts within the allowed limit) is **saved on the till** with a provisional number
+  `HL-<register>-<n>`; the change is shown and given back as usual. The sale is **sent
+  automatically** when the network is back, with the same idempotency key: it is never
+  recorded twice, and the till time is kept in the audit log. A badge at the top of the
+  screen shows the waiting sales. The receipt is printed from **Tickets & cash** once sent.
+- **Offline, the network is still needed for**: an invoice, a promo code, a discount above the
+  limit (supervisor approval), and **closing** the register, refused while sales of the
+  session are waiting. The application must stay open: signing in needs the network.
+- **Offline sale refused when sent** (session closed elsewhere, product deactivated…): it stays
+  listed in **Tickets & cash** with the reason; a supervisor handles it (new payment or
+  refund) and marks it **Handled**.
 
 ## 4. Tickets & cash
 

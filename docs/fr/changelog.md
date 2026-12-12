@@ -4,6 +4,40 @@
 
 Format inspiré de « Keep a Changelog » ; numérotation sémantique.
 
+## [3.2.0] — 13 décembre 2026 (branche `release/3.2.0`)
+
+Vente hors ligne dans Nhill POS. API `v1` compatible (champ facultatif ajouté), aucune
+migration.
+
+### Nhill POS
+
+- **La caisse continue de vendre sans connexion.** Une vente au ticket (sans code promo,
+  remises dans la limite autorisée) est gardée dans une file locale de la caisse (fichier de
+  données de l'application, une file par adresse de serveur, écrit de façon atomique) avec
+  un numéro provisoire `HL-<caisse>-<n>`, puis envoyée automatiquement au retour du réseau
+  (toutes les 20 secondes et dès que la connexion revient), dans l'ordre.
+- **Jamais deux fois** : chaque vente est renvoyée avec la clé d'idempotence et le corps
+  exacts de sa première tentative ; si la première tentative avait atteint le serveur, il
+  renvoie la même réponse.
+- **Rien n'est perdu** : une vente refusée à l'envoi (session clôturée, produit désactivé…)
+  reste listée dans **Tickets et caisse** avec la raison, jusqu'à ce qu'un superviseur la
+  marque **Traité**. La clôture de la caisse est refusée tant que des ventes de la session
+  attendent l'envoi.
+- Badges « ventes en attente du réseau » et « ventes hors ligne à vérifier » dans la barre
+  de la caisse ; le catalogue déjà chargé reste utilisable sans message d'erreur.
+
+### Serveur
+
+- `POST /api/v1/pos/sales` accepte `client_time` (heure de la caisse, facultatif), inscrit
+  au journal d'audit de la vente.
+
+### Tests
+
+- Client : file hors ligne conservée après redémarrage, renvoi avec la même clé et les
+  mêmes octets, vente refusée conservée pour vérification.
+- Serveur : vente renvoyée avec la même clé enregistrée une seule fois ; même clé avec un
+  autre contenu refusée (409) ; vente arrivée après la clôture refusée (`session_closed`).
+
 ## [3.1.0] — 10 décembre 2026 (branche `release/3.1.0`)
 
 Forme de la facture normalisée (RDC) sur les documents de vente. API `v1` compatible (champs

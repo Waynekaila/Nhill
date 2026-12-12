@@ -4118,6 +4118,10 @@
 <context>
     <name>PosPayDialog</name>
     <message>
+        <source>No connection: sale %1 (%2) is saved on this till and will be sent automatically when the network is back. Hand over the change; the receipt can be printed from &quot;Tickets &amp; cash&quot; once it is sent.</source>
+        <translation>No connection: sale %1 (%2) is saved on this till and will be sent automatically when the network is back. Hand over the change; the receipt can be printed from &quot;Tickets &amp; cash&quot; once it is sent.</translation>
+    </message>
+    <message>
         <source>Sale recorded</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4180,6 +4184,18 @@
 </context>
 <context>
     <name>PosSale</name>
+    <message>
+        <source>Sending %1 sale(s)…</source>
+        <translation>Sending %1 sale(s)…</translation>
+    </message>
+    <message>
+        <source>%1 sale(s) waiting for the network</source>
+        <translation>%1 sale(s) waiting for the network</translation>
+    </message>
+    <message>
+        <source>%1 offline sale(s) to review</source>
+        <translation>%1 offline sale(s) to review</translation>
+    </message>
     <message>
         <source>%1: no stock left in this warehouse.</source>
         <translation type="unfinished"></translation>
@@ -4331,6 +4347,22 @@
 </context>
 <context>
     <name>PosSession</name>
+    <message>
+        <source>%1 sale(s) recorded offline have not been sent yet. Close the register once the network is back.</source>
+        <translation>%1 sale(s) recorded offline have not been sent yet. Close the register once the network is back.</translation>
+    </message>
+    <message>
+        <source>%1 sale(s) recorded without connection are waiting on this till. They are sent automatically when the network is back.</source>
+        <translation>%1 sale(s) recorded without connection are waiting on this till. They are sent automatically when the network is back.</translation>
+    </message>
+    <message>
+        <source>Offline sale %1 (%2, recorded %3) was refused by the server: %4. Record it again or refund the customer.</source>
+        <translation>Offline sale %1 (%2, recorded %3) was refused by the server: %4. Record it again or refund the customer.</translation>
+    </message>
+    <message>
+        <source>Handled</source>
+        <translation>Handled</translation>
+    </message>
     <message>
         <source>Damaged item (demo)</source>
         <translation type="unfinished"></translation>

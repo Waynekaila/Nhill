@@ -63,8 +63,20 @@ vendre).
   une sortie d'espèces, la clôture de la session d'un autre caissier sans la permission) :
   un superviseur saisit **son propre** e-mail et **son** mot de passe ; la validation ne
   sert qu'une fois et est inscrite au journal avec son nom.
-- **Coupure réseau pendant la validation** : appuyer de nouveau sur **Valider** ; la vente
-  n'est pas enregistrée deux fois.
+- **Coupure réseau pendant la validation** (3.2.0) : la caisse continue de vendre. Une vente
+  au ticket (sans code promo, remises dans la limite autorisée) est **enregistrée sur la
+  caisse** avec un numéro provisoire `HL-<caisse>-<n>` ; la monnaie s'affiche et se rend
+  normalement. La vente est **envoyée automatiquement** au retour du réseau, avec la même clé
+  d'idempotence : elle n'est jamais enregistrée deux fois, et l'heure de la caisse est
+  conservée au journal. Un badge en haut de l'écran indique les ventes en attente. Le ticket
+  s'imprime depuis **Tickets et caisse** une fois la vente envoyée.
+- **Hors ligne, il faut le réseau pour** : une facture, un code promo, une remise au-delà de
+  la limite (validation d'un superviseur), et la **clôture** de la caisse, refusée tant que
+  des ventes de la session attendent l'envoi. L'application doit rester ouverte : la
+  connexion de l'utilisateur, elle, demande le réseau.
+- **Vente hors ligne refusée à l'envoi** (session clôturée ailleurs, produit désactivé…) :
+  elle reste listée dans **Tickets et caisse** avec la raison ; un superviseur la traite
+  (nouvel encaissement ou remboursement) puis la marque **Traité**.
 
 ## 4. Tickets et caisse
 

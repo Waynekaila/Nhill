@@ -4581,6 +4581,10 @@
 <context>
     <name>PosPayDialog</name>
     <message>
+        <source>No connection: sale %1 (%2) is saved on this till and will be sent automatically when the network is back. Hand over the change; the receipt can be printed from &quot;Tickets &amp; cash&quot; once it is sent.</source>
+        <translation>Pas de connexion : la vente %1 (%2) est enregistrée sur cette caisse et sera envoyée automatiquement au retour du réseau. Rendez la monnaie ; le ticket pourra être imprimé depuis « Tickets et caisse » une fois la vente envoyée.</translation>
+    </message>
+    <message>
         <source>Sale recorded</source>
         <translation>Vente enregistrée</translation>
     </message>
@@ -4659,6 +4663,18 @@
 </context>
 <context>
     <name>PosSale</name>
+    <message>
+        <source>Sending %1 sale(s)…</source>
+        <translation>Envoi de %1 vente(s)…</translation>
+    </message>
+    <message>
+        <source>%1 sale(s) waiting for the network</source>
+        <translation>%1 vente(s) en attente du réseau</translation>
+    </message>
+    <message>
+        <source>%1 offline sale(s) to review</source>
+        <translation>%1 vente(s) hors ligne à vérifier</translation>
+    </message>
     <message>
         <source>%1: no stock left in this warehouse.</source>
         <translation>%1 : plus de stock dans ce dépôt.</translation>
@@ -4810,6 +4826,22 @@
 </context>
 <context>
     <name>PosSession</name>
+    <message>
+        <source>%1 sale(s) recorded offline have not been sent yet. Close the register once the network is back.</source>
+        <translation>%1 vente(s) enregistrée(s) hors ligne ne sont pas encore envoyées. Clôturez la caisse au retour du réseau.</translation>
+    </message>
+    <message>
+        <source>%1 sale(s) recorded without connection are waiting on this till. They are sent automatically when the network is back.</source>
+        <translation>%1 vente(s) enregistrée(s) sans connexion attendent sur cette caisse. Elles sont envoyées automatiquement au retour du réseau.</translation>
+    </message>
+    <message>
+        <source>Offline sale %1 (%2, recorded %3) was refused by the server: %4. Record it again or refund the customer.</source>
+        <translation>La vente hors ligne %1 (%2, enregistrée le %3) a été refusée par le serveur : %4. Enregistrez-la de nouveau ou remboursez le client.</translation>
+    </message>
+    <message>
+        <source>Handled</source>
+        <translation>Traité</translation>
+    </message>
     <message>
         <source>Damaged item (demo)</source>
         <translation>Article endommagé (démo)</translation>

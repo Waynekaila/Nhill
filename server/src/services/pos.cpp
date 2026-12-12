@@ -893,6 +893,7 @@ void registerPosRoutes(App& app, Env& env) {
         // invoice type, numbering and template as Nhill Business).
         const std::string docType = in::optEnum(b, "document", {"receipt", "invoice"}).value_or("receipt");
         if (docType == "invoice") entitlements::requireFeature(ctx.actor, entitlements::key::kInvoices);
+        const std::optional<std::string> clientTime = in::optStr(b, "client_time", 40);
         auto [status, body] = db::run(env.pool, ctx.actor.establishmentId, [&](db::Tx& tx) {
             return idempotent(tx, ctx, [&]() -> Result {
                 Session s = loadSession(tx, ctx.actor, sid, true);
@@ -984,7 +985,10 @@ void registerPosRoutes(App& app, Env& env) {
                 audit(tx, ctx.actor, "pos.sale", "sales_document", id,
                       {{"number", doc["number"]}, {"doc_type", docType}, {"session_id", sid}, {"total", money(totals.totalMinor, s.currency)},
                        {"change_minor", change}, {"approved_by", approver ? json(*approver) : json(nullptr)},
-                       {"promo", promoId ? json(*promoId) : json(nullptr)}});
+                       {"promo", promoId ? json(*promoId) : json(nullptr)},
+                       // 3.2.0: time on the till when the sale was made (differs from the
+                       // server time for a sale recorded offline and sent later).
+                       {"client_time", clientTime ? json(*clientTime) : json(nullptr)}});
                 return {201, {{"receipt", loadSalesDocument(tx, id)}, {"change", money(change, s.currency)}}};
             });
         });

@@ -7,6 +7,9 @@ import Nhill.Pos
 
 // Payment of the ticket with one or several methods. Cash may be tendered above the
 // amount: the change is computed by the server and shown here.
+// 3.2.0: when the server cannot be reached, a plain sale (receipt, no promo code,
+// discounts within the cashier's limit) is kept in the local queue (Outbox) and sent
+// automatically when the connection comes back, with the same idempotency key.
 FbDialog {
     id: dlg
     property var sale: null
@@ -24,6 +27,15 @@ FbDialog {
     readonly property bool invoiceAllowed: Session.has("sales.invoices") && !!sale && !!sale.customer
     readonly property string paid: { rev; return Fmt.sum(payments.map(function(p) { return p.amount || "0" }), cur) }
     readonly property string remaining: sale ? Fmt.sum([sale.totals.total, "-" + paid], cur) : "0"
+    // A sale that can wait for the network: receipt only, no promo code, every discount
+    // within the limit that needs no supervisor approval.
+    readonly property bool offlineEligible: !!sale && !asInvoice && !sale.promo && !!PosNav.config &&
+        sale.cart.every(function(it) { return !it.discount_bp || it.discount_bp <= PosNav.config.settings.max_discount_bp })
+    function offlineChange() {
+        var parts = []
+        payments.forEach(function(p) { if (p.kind === "cash" && p.tendered && p.amount) { parts.push(p.tendered); parts.push("-" + p.amount) } })
+        return parts.length ? Fmt.sum(parts, cur) : "0"
+    }
     function start() {
         result = null; busy = false; key = Api.newIdempotencyKey(); asInvoice = false
         var cash = PosNav.config.payment_methods.filter(function(m) { return m.kind === "cash" })[0]
@@ -41,7 +53,7 @@ FbDialog {
     function removeAt(i) { var p = payments.slice(); p.splice(i, 1); payments = p }
     function submit() {
         busy = true
-        var body = { session_id: PosNav.session.id, lines: sale.cart.map(function(it) { return { product_id: it.product.id, quantity: String(it.qty), discount_bp: it.discount_bp } }),
+        var body = { session_id: PosNav.session.id, client_time: new Date().toISOString(), lines: sale.cart.map(function(it) { return { product_id: it.product.id, quantity: String(it.qty), discount_bp: it.discount_bp } }),
                      payments: payments.filter(function(p) { return p.amount && !Fmt.isZero(p.amount) }).map(function(p) {
                          var x = { method: p.method, amount: p.amount }; if (p.kind === "cash" && p.tendered) x.tendered = p.tendered; return x }) }
         if (sale.customer) body.customer_id = sale.customer.id
@@ -50,6 +62,15 @@ FbDialog {
         var done = function(r) {
             dlg.busy = false
             if (r.ok) { dlg.result = r.data; return }
+            // No connection: the sale is kept locally and sent when the network is back.
+            if ((r.network || r.uncertain) && dlg.offlineEligible) {
+                var ref = Outbox.enqueue("/api/v1/pos/sales", body, dlg.key, PosNav.session.id, PosNav.session.register.code,
+                                         sale.totals.total, cur)
+                if (ref) {
+                    dlg.result = { offline: true, receipt: { number: ref, doc_type: "receipt", total: sale.totals.total }, change: dlg.offlineChange() }
+                    return
+                }
+            }
             // Uncertain network failure: the same key is retried, never applied twice.
             if (r.uncertain) PosNav.toast(qsTr("Connection lost: press Validate again, the sale will not be recorded twice."), "warning")
             else PosNav.fail(r)
@@ -125,7 +146,10 @@ FbDialog {
         visible: !!dlg.result
         Layout.fillWidth: true
         spacing: Theme.s3
-        Banner { Layout.fillWidth: true; tone: "success"
+        Banner { Layout.fillWidth: true; tone: "warning"; visible: !!dlg.result && !!dlg.result.offline
+                 text: !dlg.result ? "" : qsTr("No connection: sale %1 (%2) is saved on this till and will be sent automatically when the network is back. Hand over the change; the receipt can be printed from \"Tickets & cash\" once it is sent.")
+                       .arg(dlg.result.receipt.number).arg(Fmt.money(dlg.result.receipt.total, dlg.cur)) }
+        Banner { Layout.fillWidth: true; tone: "success"; visible: !!dlg.result && !dlg.result.offline
                  text: !dlg.result ? "" : dlg.result.receipt.doc_type === "invoice"
                        ? qsTr("Invoice %1 — %2").arg(dlg.result.receipt.number).arg(Fmt.money(dlg.result.receipt.total, dlg.cur))
                        : qsTr("Receipt %1 — %2").arg(dlg.result.receipt.number).arg(Fmt.money(dlg.result.receipt.total, dlg.cur)) }
@@ -139,7 +163,7 @@ FbDialog {
     footer: [
         FbButton { visible: !dlg.result; text: qsTr("Validate"); iconName: "check"; busy: dlg.busy; enabled: Fmt.isZero(dlg.remaining) && !dlg.busy; onClicked: dlg.submit() },
         FbButton { visible: !dlg.result; text: qsTr("Back"); variant: "secondary"; onClicked: dlg.close() },
-        FbButton { visible: !!dlg.result; text: dlg.result && dlg.result.receipt.doc_type === "invoice" ? qsTr("Print the invoice (A4)") : qsTr("Print the receipt")
+        FbButton { visible: !!dlg.result && !dlg.result.offline; text: dlg.result && dlg.result.receipt.doc_type === "invoice" ? qsTr("Print the invoice (A4)") : qsTr("Print the receipt")
                    iconName: "download"; variant: "secondary"
                    onClicked: dlg.printReceipt(dlg.result.receipt.doc_type === "invoice" ? "a4" : "ticket") },
         FbButton { visible: !!dlg.result && dlg.result.receipt.doc_type === "invoice"; text: qsTr("Ticket"); iconName: "download"; variant: "ghost"
