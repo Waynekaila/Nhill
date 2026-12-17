@@ -1,0 +1,132 @@
+Dec 17 14:26:40 runnervmdxvd2 systemd[1]: Starting caddy.service - Caddy...
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: caddy.HomeDir=/var/lib/caddy
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: caddy.AppDataDir=/var/lib/caddy/.local/share/caddy
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: caddy.AppConfigDir=/var/lib/caddy/.config/caddy
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: caddy.ConfigAutosavePath=/var/lib/caddy/.config/caddy/autosave.json
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: caddy.Version=2.6.2
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: runtime.GOOS=linux
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: runtime.GOARCH=amd64
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: runtime.Compiler=gc
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: runtime.NumCPU=4
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: runtime.GOMAXPROCS=4
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: runtime.Version=go1.22.2
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: os.Getwd=/
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: LANG=C.UTF-8
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: SGX_AESM_ADDR=1
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: NOTIFY_SOCKET=/run/systemd/notify
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: USER=caddy
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: LOGNAME=caddy
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: HOME=/var/lib/caddy
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: INVOCATION_ID=c03197e1776846a89fd75fb6aa72aac7
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: JOURNAL_STREAM=10:21083
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: SYSTEMD_EXEC_PID=3964
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/system.slice/caddy.service/memory.pressure
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.8000522,"msg":"using provided configuration","config_file":"/etc/caddy/Caddyfile","config_adapter":""}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.801811,"logger":"admin","msg":"admin endpoint started","address":"localhost:2019","enforce_origin":false,"origins":["//[::1]:2019","//127.0.0.1:2019","//localhost:2019"]}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"warn","ts":1797517600.8019092,"logger":"http","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":80}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.8019276,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0002403f0"}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.8019912,"logger":"tls","msg":"cleaning storage unit","description":"FileStorage:/var/lib/caddy/.local/share/caddy"}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.8020098,"logger":"tls","msg":"finished cleaning storage units"}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.8020375,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.8021228,"msg":"autosaved config (load with --resume flag)","file":"/var/lib/caddy/.config/caddy/autosave.json"}
+Dec 17 14:26:40 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517600.8021524,"msg":"serving initial configuration"}
+Dec 17 14:26:40 runnervmdxvd2 systemd[1]: Started caddy.service - Caddy.
+Dec 17 14:26:56 runnervmdxvd2 systemd[1]: Starting nhill-server.service - Nhill API server...
+Dec 17 14:26:56 runnervmdxvd2 nhill-server[9339]: no database configured: nothing to migrate (the server starts in setup mode)
+Dec 17 14:26:56 runnervmdxvd2 systemd[1]: Started nhill-server.service - Nhill API server.
+Dec 17 14:26:56 runnervmdxvd2 nhill-server[9341]:   Nhill server is in SETUP MODE (no database configured).
+Dec 17 14:26:56 runnervmdxvd2 nhill-server[9341]:   Open Nhill Console, choose the server address and enter this setup token
+Dec 17 14:26:56 runnervmdxvd2 nhill-server[9341]:   (valid 60 minutes, new token at each restart):
+Dec 17 14:26:56 runnervmdxvd2 nhill-server[9341]:       KtWa8GC2u41GSaxrPTXH5zq9
+Dec 17 14:26:56 runnervmdxvd2 nhill-server[9341]: {"ts":"2026-12-17T14:26:56Z","level":"info","msg":"setup mode listening on 127.0.0.1:8080"}
+Dec 17 14:26:57 runnervmdxvd2 systemd[1]: Stopping nhill-server.service - Nhill API server...
+Dec 17 14:26:57 runnervmdxvd2 systemd[1]: nhill-server.service: Deactivated successfully.
+Dec 17 14:26:57 runnervmdxvd2 systemd[1]: Stopped nhill-server.service - Nhill API server.
+Dec 17 14:26:58 runnervmdxvd2 systemd[1]: Starting nhill-server.service - Nhill API server...
+Dec 17 14:26:58 runnervmdxvd2 nhill-server[9531]: applied: 0, already applied: 15
+Dec 17 14:26:58 runnervmdxvd2 systemd[1]: Started nhill-server.service - Nhill API server.
+Dec 17 14:26:58 runnervmdxvd2 nhill-server[9534]: {"ts":"2026-12-17T14:26:58Z","level":"info","msg":"compliance profile registered: CD v3"}
+Dec 17 14:26:58 runnervmdxvd2 nhill-server[9534]: {"ts":"2026-12-17T14:26:58Z","level":"info","msg":"compliance profile registered: INTL v2"}
+Dec 17 14:26:58 runnervmdxvd2 nhill-server[9534]: {"ts":"2026-12-17T14:26:58Z","level":"info","msg":"e-mail transport 'log': e-mails are NOT delivered (password recovery codes included); set NH_EMAIL_TRANSPORT=smtp"}
+Dec 17 14:26:58 runnervmdxvd2 nhill-server[9534]: {"ts":"2026-12-17T14:26:58Z","level":"info","msg":"Nhill server 3.2.0 listening on 127.0.0.1:8080"}
+Dec 17 14:26:59 runnervmdxvd2 systemd[1]: Starting nhill-backup.service - Nhill encrypted database backup...
+Dec 17 14:27:00 runnervmdxvd2 nhill-backup.sh[9740]: backup written: /var/backups/nhill/archives/nhill-20261217T142659Z.dump.age (324K)
+Dec 17 14:27:00 runnervmdxvd2 systemd[1]: nhill-backup.service: Deactivated successfully.
+Dec 17 14:27:00 runnervmdxvd2 systemd[1]: Finished nhill-backup.service - Nhill encrypted database backup.
+Dec 17 14:27:00 runnervmdxvd2 systemd[1]: Reloading caddy.service - Caddy...
+Dec 17 14:27:00 runnervmdxvd2 caddy[9847]: {"level":"info","ts":1797517620.2297323,"msg":"using provided configuration","config_file":"/etc/caddy/Caddyfile","config_adapter":""}
+Dec 17 14:27:00 runnervmdxvd2 caddy[9847]: {"level":"warn","ts":1797517620.2300303,"logger":"caddyfile","msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2321405,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2019","uri":"/load","remote_ip":"127.0.0.1","remote_port":"52924","headers":{"Accept-Encoding":["gzip"],"Cache-Control":["must-revalidate"],"Content-Length":["1216"],"Content-Type":["application/json"],"Origin":["http://localhost:2019"],"User-Agent":["Go-http-client/1.1"]}}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.232751,"logger":"admin","msg":"admin endpoint started","address":"localhost:2019","enforce_origin":false,"origins":["//localhost:2019","//[::1]:2019","//127.0.0.1:2019"]}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.233039,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc000242bd0"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2340076,"logger":"http","msg":"server is listening only on the HTTPS port but has no TLS connection policies; adding one to enable TLS","server_name":"srv0","https_port":443}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.234024,"logger":"http","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"warn","ts":1797517620.2406297,"logger":"pki.ca.local","msg":"installing root certificate (you might be prompted for password)","path":"storage:pki/authorities/local/root.crt"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.240737,"msg":"not NSS security databases found"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2407415,"msg":"define JAVA_HOME environment variable to use the Java trust"}
+Dec 17 14:27:00 runnervmdxvd2 sudo[9856]: pam_unix(sudo:auth): conversation failed
+Dec 17 14:27:00 runnervmdxvd2 sudo[9856]: pam_unix(sudo:auth): auth could not identify password for [caddy]
+Dec 17 14:27:00 runnervmdxvd2 sudo[9856]:    caddy : user NOT in sudoers ; PWD=/ ; USER=root ; COMMAND=/usr/bin/tee /usr/local/share/ca-certificates/Caddy_Local_Authority_-_2026_ECC_Root_96492462744466611937273665993732610550.crt
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"error","ts":1797517620.245358,"logger":"pki.ca.local","msg":"failed to install root certificate","error":"failed to execute sudo: exit status 1","certificate_file":"storage:pki/authorities/local/root.crt"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2454307,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2454824,"msg":"connection doesn't allow setting of send buffer size. Not a *net.UDPConn?. See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details."}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2455716,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2456064,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2456105,"logger":"http","msg":"enabling automatic TLS certificate management","domains":["api.nhill-ci.test"]}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2457616,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc0002403f0"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2458327,"logger":"tls.obtain","msg":"acquiring lock","identifier":"api.nhill-ci.test"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2458742,"msg":"autosaved config (load with --resume flag)","file":"/var/lib/caddy/.config/caddy/autosave.json"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.245913,"logger":"admin.api","msg":"load complete"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2465663,"logger":"tls.obtain","msg":"lock acquired","identifier":"api.nhill-ci.test"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2466528,"logger":"tls.obtain","msg":"obtaining certificate","identifier":"api.nhill-ci.test"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2474463,"logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"api.nhill-ci.test"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2474666,"logger":"tls.obtain","msg":"releasing lock","identifier":"api.nhill-ci.test"}
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"warn","ts":1797517620.2477787,"logger":"tls","msg":"stapling OCSP","error":"no OCSP stapling for [api.nhill-ci.test]: no OCSP server specified in certificate","identifiers":["api.nhill-ci.test"]}
+Dec 17 14:27:00 runnervmdxvd2 systemd[1]: Reloaded caddy.service - Caddy.
+Dec 17 14:27:00 runnervmdxvd2 caddy[3964]: {"level":"info","ts":1797517620.2517362,"logger":"admin","msg":"stopped previous server","address":"localhost:2019"}
+Dec 17 14:27:02 runnervmdxvd2 systemd[1]: Starting nhill-backup.service - Nhill encrypted database backup...
+Dec 17 14:27:02 runnervmdxvd2 nhill-backup.sh[10290]: backup written: /var/backups/nhill/archives/nhill-20261217T142702Z.dump.age (324K)
+Dec 17 14:27:02 runnervmdxvd2 systemd[1]: nhill-backup.service: Deactivated successfully.
+Dec 17 14:27:02 runnervmdxvd2 systemd[1]: Finished nhill-backup.service - Nhill encrypted database backup.
+Dec 17 14:27:04 runnervmdxvd2 systemd[1]: Starting nhill-backup.service - Nhill encrypted database backup...
+Dec 17 14:27:04 runnervmdxvd2 nhill-backup.sh[10434]: backup written: /var/backups/nhill/archives/nhill-20261217T142704Z.dump.age (324K)
+Dec 17 14:27:04 runnervmdxvd2 systemd[1]: nhill-backup.service: Deactivated successfully.
+Dec 17 14:27:04 runnervmdxvd2 systemd[1]: Finished nhill-backup.service - Nhill encrypted database backup.
+Dec 17 14:27:04 runnervmdxvd2 systemd[1]: Stopping nhill-server.service - Nhill API server...
+Dec 17 14:27:04 runnervmdxvd2 systemd[1]: nhill-server.service: Deactivated successfully.
+Dec 17 14:27:04 runnervmdxvd2 systemd[1]: Stopped nhill-server.service - Nhill API server.
+Dec 17 14:27:07 runnervmdxvd2 systemd[1]: Starting nhill-server.service - Nhill API server...
+Dec 17 14:27:07 runnervmdxvd2 nhill-server[10785]: applied: 0, already applied: 15
+Dec 17 14:27:07 runnervmdxvd2 systemd[1]: Started nhill-server.service - Nhill API server.
+Dec 17 14:27:07 runnervmdxvd2 nhill-server[10788]: {"ts":"2026-12-17T14:27:07Z","level":"info","msg":"e-mail transport 'log': e-mails are NOT delivered (password recovery codes included); set NH_EMAIL_TRANSPORT=smtp"}
+Dec 17 14:27:07 runnervmdxvd2 nhill-server[10788]: {"ts":"2026-12-17T14:27:07Z","level":"info","msg":"Nhill server 3.2.0 listening on 127.0.0.1:8080"}
+Dec 17 14:27:08 runnervmdxvd2 systemd[1]: Stopping nhill-server.service - Nhill API server...
+Dec 17 14:27:08 runnervmdxvd2 systemd[1]: nhill-server.service: Deactivated successfully.
+Dec 17 14:27:08 runnervmdxvd2 systemd[1]: Stopped nhill-server.service - Nhill API server.
+Dec 17 14:27:09 runnervmdxvd2 systemd[1]: Starting nhill-server.service - Nhill API server...
+Dec 17 14:27:09 runnervmdxvd2 nhill-server[10946]: applied: 0, already applied: 15
+Dec 17 14:27:09 runnervmdxvd2 systemd[1]: Started nhill-server.service - Nhill API server.
+Dec 17 14:27:09 runnervmdxvd2 nhill-server[10949]: {"ts":"2026-12-17T14:27:09Z","level":"info","msg":"e-mail transport 'log': e-mails are NOT delivered (password recovery codes included); set NH_EMAIL_TRANSPORT=smtp"}
+Dec 17 14:27:09 runnervmdxvd2 nhill-server[10949]: {"ts":"2026-12-17T14:27:09Z","level":"info","msg":"Nhill server 3.2.0 listening on 127.0.0.1:8080"}
+Dec 17 14:27:10 runnervmdxvd2 systemd[1]: Stopping nhill-server.service - Nhill API server...
+Dec 17 14:27:10 runnervmdxvd2 systemd[1]: nhill-server.service: Deactivated successfully.
+Dec 17 14:27:10 runnervmdxvd2 systemd[1]: Stopped nhill-server.service - Nhill API server.
+Dec 17 14:27:10 runnervmdxvd2 systemd[1]: Starting nhill-server.service - Nhill API server...
+Dec 17 14:27:10 runnervmdxvd2 nhill-server[11095]: {"ts":"2026-12-17T14:27:10Z","level":"error","msg":"the database was migrated by a newer version of Nhill (migration 9999_newer_version unknown to this server): install that version, or restore the copy of the database taken before the update"}
+Dec 17 14:27:10 runnervmdxvd2 systemd[1]: nhill-server.service: Control process exited, code=exited, status=1/FAILURE
+Dec 17 14:27:10 runnervmdxvd2 systemd[1]: nhill-server.service: Failed with result 'exit-code'.
+Dec 17 14:27:10 runnervmdxvd2 systemd[1]: Failed to start nhill-server.service - Nhill API server.
+Dec 17 14:27:16 runnervmdxvd2 systemd[1]: nhill-server.service: Scheduled restart job, restart counter is at 1.
+Dec 17 14:27:16 runnervmdxvd2 systemd[1]: Starting nhill-server.service - Nhill API server...
+Dec 17 14:27:16 runnervmdxvd2 nhill-server[11104]: {"ts":"2026-12-17T14:27:16Z","level":"error","msg":"the database was migrated by a newer version of Nhill (migration 9999_newer_version unknown to this server): install that version, or restore the copy of the database taken before the update"}
+Dec 17 14:27:16 runnervmdxvd2 systemd[1]: nhill-server.service: Control process exited, code=exited, status=1/FAILURE
+Dec 17 14:27:16 runnervmdxvd2 systemd[1]: nhill-server.service: Failed with result 'exit-code'.
+Dec 17 14:27:16 runnervmdxvd2 systemd[1]: Failed to start nhill-server.service - Nhill API server.
+Dec 17 14:27:18 runnervmdxvd2 systemd[1]: Stopped nhill-server.service - Nhill API server.
+Dec 17 14:27:18 runnervmdxvd2 systemd[1]: Starting nhill-server.service - Nhill API server...
+Dec 17 14:27:18 runnervmdxvd2 nhill-server[11120]: applied: 0, already applied: 15
+Dec 17 14:27:18 runnervmdxvd2 systemd[1]: Started nhill-server.service - Nhill API server.
+Dec 17 14:27:18 runnervmdxvd2 nhill-server[11123]: {"ts":"2026-12-17T14:27:18Z","level":"info","msg":"e-mail transport 'log': e-mails are NOT delivered (password recovery codes included); set NH_EMAIL_TRANSPORT=smtp"}
+Dec 17 14:27:18 runnervmdxvd2 nhill-server[11123]: {"ts":"2026-12-17T14:27:18Z","level":"info","msg":"Nhill server 3.2.0 listening on 127.0.0.1:8080"}
