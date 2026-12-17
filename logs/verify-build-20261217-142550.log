@@ -1,0 +1,17 @@
+[14:25:50] ==> Journal : /__w/Nhill/Nhill/build/logs/verify-build-20261217-142550.log
+[14:25:50] ==> Paquets Debian
+[14:25:50]   ok nhill-business_3.2.0-1_amd64.deb (3.2.0-1)
+[14:25:50]   ok nhill-console_3.2.0-1_amd64.deb (3.2.0-1)
+[14:25:50]   ok nhill-pos_3.2.0-1_amd64.deb (3.2.0-1)
+[14:25:50]   ok nhill-server_3.2.0-1_amd64.deb (3.2.0-1)
+[14:25:50]   ok SHA256SUMS conformes : /__w/Nhill/Nhill/dist/linux/ubuntu-24.04
+[14:25:50] ==> Installateurs Windows
+[14:25:50] attention: aucun installateur Windows (non construit)
+[14:25:50] ==> APK Android
+[14:25:50] attention: aucun APK (non construit)
+[14:25:50] ==> Site vitrine
+[14:25:50] attention: archive du site absente (non construite)
+[14:25:50] ==> PDF de documentation
+124 PDF attendus, 0 problème(s)
+[14:25:50]   ok PDF présents et à jour
+[14:25:50]   ok Vérification terminée : conforme.
