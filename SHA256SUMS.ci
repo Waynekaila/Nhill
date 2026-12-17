@@ -1,0 +1,10 @@
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *./ABSENT.txt
+b617912dfa9d427d67165d9d2f3c7b2f24d73801733cd01c6d407bfcff0a3073 *./RUN-INFO.txt
+cd367b81444e21806c2e1d789f0d4e9afd89f777de436528ae89bd9e309e3cc0 *./SHA256SUMS
+db7662f93fadc97fb85a3a77a516b1be4c13ffcffdffde030265f2382ef1c053 *./build-windows-err.txt
+2adec37fefcb3c7e19a10f2c90f616cef29ae1c6416eaa4393c927706ed91407 *./build-windows-log.txt
+91cca3dff437db645671a4540b6e92465eae5712112999e610b4f8d7ae6a93aa *./keychain-test-log.txt
+98fe0f528dfe10718246477bb68e7b1e5b9bfdc15ef88b0af64005c11f3a55aa *./nhill-business-3.2.0-setup.exe
+e1410ce8dab1b6332e17193c470cfc55ae01e70d3c23bb47d13e470b2ffa528b *./nhill-console-3.2.0-setup.exe
+f10cdea7831a1a87091ad29a0d4d27b1003dcf5587bdc84294fc1cc066acddd4 *./nhill-pos-3.2.0-setup.exe
+fdd85afd80b9ed30232b60c4932e88c5c7533ffe8c56826bba99258a707db175 *./qtkeychain-log.txt
