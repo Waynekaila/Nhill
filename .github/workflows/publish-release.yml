@@ -35,6 +35,7 @@ jobs:
           set -euo pipefail
           V="${{ steps.req.outputs.version }}"
           mkdir -p out
+          find art -type f -printf '%s %p\n'
           find art/windows -name "*-${V}-setup.exe" -exec cp {} out/ \;
           find art/android -name "*.apk" | while read -r f; do cp "$f" "out/nhill-business-${V}-arm64-v8a.apk"; done
           for d in debian-13 ubuntu-24.04; do
