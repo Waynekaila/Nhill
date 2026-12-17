@@ -1,0 +1,6 @@
+workflow : docs-website
+job      : site-backend-postgresql 
+état     : success
+commit   : f4a44c2a6bb2e18db505e566df1bfa90f841e430 (refs/heads/release/3.2.0)
+exécution: https://github.com/Waynekaila/Nhill/actions/runs/50066520107
+date UTC : 2026-12-17T13:42:26Z
