@@ -1,0 +1,6 @@
+workflow : linux-packages
+job      : install-test debian-13
+état     : success
+commit   : 2408140b9be718507c5f3c0adb3008a72fa6e78f (refs/heads/release/3.2.0)
+exécution: https://github.com/Waynekaila/Nhill/actions/runs/50072649305
+date UTC : 2026-12-17T14:27:00Z
