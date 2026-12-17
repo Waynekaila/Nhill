@@ -36,10 +36,11 @@ jobs:
           V="${{ steps.req.outputs.version }}"
           mkdir -p out
           find art -type f -printf '%s %p\n'
-          find art/windows -name "*-${V}-setup.exe" -exec cp {} out/ \;
+          # Nhill Console is private: never published.
+          for a in business pos; do find art/windows -name "nhill-${a}-${V}-setup.exe" -exec cp {} out/ \; ; done
           find art/android -name "*.apk" | while read -r f; do cp "$f" "out/nhill-business-${V}-arm64-v8a.apk"; done
           for d in debian-13 ubuntu-24.04; do
-            find "art/$d" -name "*.deb" | while read -r f; do
+            find "art/$d" -name "*.deb" ! -name "nhill-console*" | while read -r f; do
               b=$(basename "$f" .deb); cp "$f" "out/${b}_${d}.deb"; done
           done
           ls -l out
