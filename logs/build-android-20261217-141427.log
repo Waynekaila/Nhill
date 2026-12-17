@@ -1,0 +1,680 @@
+[14:14:27] ==> Journal : /home/runner/work/Nhill/Nhill/build/logs/build-android-20261217-141427.log
+[14:14:27] ==> Contrôle de l'environnement
+[14:14:27]   ok espace disque : 83 Go libres dans /home/runner/work/Nhill/Nhill
+[14:14:27] ==> Construction de l'APK
+-- Android toolchain file within NDK detected: /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /usr/local/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:2 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /usr/local/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:146 (include)
+  CMakeLists.txt:2 (project)
+
+
+-- Android toolchain file within NDK detected: /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  CMakeLists.txt:2 (project)
+
+
+-- The CXX compiler identification is Clang 14.0.7
+-- Detecting CXX compiler ABI info
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-4p8UQf/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-4p8UQf/CMakeLists.txt:4 (project)
+
+
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/lib/android/sdk/ndk/25.2.9519653/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-ZlmOcG/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-ZlmOcG/CMakeLists.txt:4 (project)
+
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-CfI8QH/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-CfI8QH/CMakeLists.txt:4 (project)
+
+
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-QJGWNa/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-QJGWNa/CMakeLists.txt:4 (project)
+
+
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Performing Test HAVE_EGL
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-VPYWKR/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-VPYWKR/CMakeLists.txt:4 (project)
+
+
+-- Performing Test HAVE_EGL - Success
+-- Found EGL: /usr/local/lib/android/sdk/ndk/25.2.9519653/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include (found version "1.5")
+-- Performing Test HAVE_GLESv2
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-BWiglw/CMakeLists.txt:4 (project)
+
+
+CMake Deprecation Warning at /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/25.2.9519653/build/cmake/android.toolchain.cmake:54 (include)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6/qt.toolchain.cmake:80 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/3.31.6/CMakeSystem.cmake:6 (include)
+  /home/runner/work/Nhill/Nhill/build/android/CMakeFiles/CMakeScratch/TryCompile-BWiglw/CMakeLists.txt:4 (project)
+
+
+-- Performing Test HAVE_GLESv2 - Success
+-- Found GLESv2: /usr/local/lib/android/sdk/ndk/25.2.9519653/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
+-- Found WrapVulkanHeaders: /usr/local/lib/android/sdk/ndk/25.2.9519653/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
+-- Nhill client: QtKeychain found, refresh tokens stored in the OS keychain
+CMake Warning (dev) at /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:2702 (message):
+  Qt policy QTP0001 is not set: ':/qt/qml/' is the default resource prefix
+  for QML modules.  Check https://doc.qt.io/qt-6/qt-cmake-policy-qtp0001.html
+  for policy details.  Use the qt_policy command to set the policy and
+  suppress this warning.
+
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:445 (__qt_internal_setup_policy)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:686 (qt6_add_qml_module)
+  client/qml/Nhill/Ui/CMakeLists.txt:3 (qt_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:2702 (message):
+  Qt policy QTP0001 is not set: ':/qt/qml/' is the default resource prefix
+  for QML modules.  Check https://doc.qt.io/qt-6/qt-cmake-policy-qtp0001.html
+  for policy details.  Use the qt_policy command to set the policy and
+  suppress this warning.
+
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:445 (__qt_internal_setup_policy)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:686 (qt6_add_qml_module)
+  client/qml/Nhill/Business/CMakeLists.txt:4 (qt_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:2702 (message):
+  Qt policy QTP0001 is not set: ':/qt/qml/' is the default resource prefix
+  for QML modules.  Check https://doc.qt.io/qt-6/qt-cmake-policy-qtp0001.html
+  for policy details.  Use the qt_policy command to set the policy and
+  suppress this warning.
+
+Call Stack (most recent call first):
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:445 (__qt_internal_setup_policy)
+  /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:686 (qt6_add_qml_module)
+  client/qml/Nhill/Console/CMakeLists.txt:4 (qt_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring 'nhill-business' for the following Android ABIs: arm64-v8a (default)
+-- Found android platform plugin at: /home/runner/work/_temp/qt/6.5.3/android_arm64_v8a/./plugins/platforms/libplugins_platforms_qtforandroid_arm64-v8a.so
+-- Configuring done (0.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/runner/work/Nhill/Nhill/build/android
+QtKeychain : session mémorisée, chiffrée par le Keystore Android
+[0/2] Re-checking globbed directories...
+[1/288] Generating Theme.qml
+[2/288] Generating Labels.qml
+[3/288] Generating Icon.qml
+[4/288] Generating FbButton.qml
+[5/288] Generating LogoMark.qml
+[6/288] Generating FbTextField.qml
+[7/288] Generating FbComboBox.qml
+[8/288] Generating FbIconButton.qml
+[9/288] Generating FbTextArea.qml
+[10/288] Generating FbSwitch.qml
+[11/288] Generating Field.qml
+[12/288] Generating FbCard.qml
+[13/288] Generating FbChip.qml
+[14/288] Generating FbDialog.qml
+[15/288] Generating EmptyState.qml
+[16/288] Generating Banner.qml
+[17/288] Generating Notifier.qml
+[18/288] Generating SectionTitle.qml
+[19/288] Generating FbConfirm.qml
+[20/288] Generating KpiTile.qml
+[21/288] Generating SearchField.qml
+[22/288] Generating MoneyField.qml
+[23/288] Generating DateField.qml
+[24/288] Generating DataTable.qml
+[25/288] Generating FbPage.qml
+[26/288] Generating ConnectionBadge.qml
+[27/288] Generating TabStrip.qml
+[28/288] Generating SupportCenter.qml
+[29/288] Generating PasswordRecoveryDialog.qml
+[30/288] Generating RememberMeSwitch.qml
+[31/288] Generating PasswordChangeRequiredDialog.qml
+[32/288] Generating Main.qml
+[33/288] Generating ServerAddressForm.qml
+[34/288] Generating Nav.qml
+[35/288] Generating Shell.qml
+[36/288] Generating NotificationsButton.qml
+[37/288] Generating dialogs/PartyDialog.qml
+[38/288] Generating GlobalSearch.qml
+[39/288] Generating Tour.qml
+[40/288] Generating dialogs/PaymentDialog.qml
+[41/288] Generating onboarding/LoginPage.qml
+[42/288] Generating dialogs/ProductDialog.qml
+[43/288] Generating onboarding/OnboardingFrame.qml
+[44/288] Generating onboarding/WelcomePage.qml
+[45/288] Generating pages/ActivityPage.qml
+[46/288] Generating onboarding/JoinPage.qml
+[47/288] Generating onboarding/CreatePage.qml
+[48/288] Generating pages/DashboardPage.qml
+[49/288] Generating pages/DocumentEditorPage.qml
+[50/288] Generating pages/DocumentPage.qml
+[51/288] Generating pages/ExpensesPage.qml
+[52/288] Generating pages/PartiesPage.qml
+[53/288] Generating pages/PaymentsPage.qml
+[54/288] Generating pages/PartyPage.qml
+[55/288] Generating pages/PurchaseEditorPage.qml
+[56/288] Generating pages/ReportsPage.qml
+[57/288] Generating pages/ProductsPage.qml
+[58/288] Generating pages/PurchasesPage.qml
+[59/288] Generating pages/SalesPage.qml
+[60/288] Generating pages/SettingsAccount.qml
+[61/288] Generating pages/SettingsCode.qml
+[62/288] Generating pages/SettingsEstablishment.qml
+[63/288] Generating pages/SettingsFinance.qml
+[64/288] Generating pages/SettingsPage.qml
+[65/288] Generating pages/SettingsTeam.qml
+[66/288] Generating pages/SettingsPos.qml
+[67/288] Generating pages/SettingsSubscription.qml
+[68/288] Generating pages/StockPage.qml
+[69/288] Generating pages/SupportPage.qml
+[70/288] Automatic MOC and UIC for target nhill_ui
+[71/288] Generating nhill_fr.qm
+Updating '/home/runner/work/Nhill/Nhill/build/android/client/nhill_fr.qm'...
+    Generated 2169 translation(s) (2169 finished and 0 unfinished)
+[72/288] Running AUTOMOC file extraction for target nhill_ui
+[73/288] Automatic MOC and UIC for target nhill_business
+[74/288] Running AUTOMOC file extraction for target nhill_business
+[75/288] Generating nhill_en.qm
+Updating '/home/runner/work/Nhill/Nhill/build/android/client/nhill_en.qm'...
+    Generated 16 translation(s) (16 finished and 0 unfinished)
+    Ignored 1955 untranslated source text(s)
+[76/288] Running moc --collect-json for target nhill_ui
+[77/288] Running moc --collect-json for target nhill_business
+[78/288] Automatic MOC and UIC for target nhill_ui_resources_1
+[79/288] Generating .rcc/qmlcache/nhill_ui_qmlcache_loader.cpp
+[80/288] Automatic QML type registration for target nhill_ui
+[81/288] Automatic QML type registration for target nhill_business
+[82/288] Automatic MOC and UIC for target nhill_ui_resources_2
+[83/288] Generating .rcc/qmlcache/nhill_ui_Theme_qml.cpp
+[84/288] Generating .rcc/qmlcache/nhill_ui_Labels_qml.cpp
+[85/288] Generating .rcc/qmlcache/nhill_ui_Icon_qml.cpp
+[86/288] Building CXX object common/CMakeFiles/nhill_common.dir/src/establishment_code.cpp.o
+[87/288] Generating .rcc/qmlcache/nhill_ui_LogoMark_qml.cpp
+[88/288] Generating .rcc/qmlcache/nhill_ui_FbButton_qml.cpp
+[89/288] Generating .rcc/qmlcache/nhill_ui_FbIconButton_qml.cpp
+[90/288] Generating .rcc/qmlcache/nhill_ui_FbTextField_qml.cpp
+[91/288] Generating .rcc/qmlcache/nhill_ui_FbTextArea_qml.cpp
+[92/288] Generating .rcc/qmlcache/nhill_ui_FbComboBox_qml.cpp
+[93/288] Generating .rcc/qmlcache/nhill_ui_FbSwitch_qml.cpp
+[94/288] Generating .rcc/qmlcache/nhill_ui_Field_qml.cpp
+[95/288] Generating .rcc/qmlcache/nhill_ui_FbCard_qml.cpp
+[96/288] Building CXX object common/CMakeFiles/nhill_common.dir/src/validation.cpp.o
+[97/288] Generating .rcc/qmlcache/nhill_ui_FbChip_qml.cpp
+[98/288] Generating .rcc/qmlcache/nhill_ui_FbDialog_qml.cpp
+[99/288] Generating .rcc/qmlcache/nhill_ui_FbConfirm_qml.cpp
+[100/288] Generating .rcc/qmlcache/nhill_ui_Notifier_qml.cpp
+[101/288] Generating .rcc/qmlcache/nhill_ui_EmptyState_qml.cpp
+[102/288] Generating .rcc/qmlcache/nhill_ui_SectionTitle_qml.cpp
+[103/288] Generating .rcc/qmlcache/nhill_ui_SearchField_qml.cpp
+[104/288] Generating .rcc/qmlcache/nhill_ui_Banner_qml.cpp
+[105/288] Generating .rcc/qmlcache/nhill_ui_KpiTile_qml.cpp
+[106/288] Generating .rcc/qmlcache/nhill_ui_MoneyField_qml.cpp
+[107/288] Generating .rcc/qmlcache/nhill_ui_ConnectionBadge_qml.cpp
+[108/288] Generating .rcc/qmlcache/nhill_ui_DateField_qml.cpp
+[109/288] Generating .rcc/qmlcache/nhill_ui_TabStrip_qml.cpp
+[110/288] Generating .rcc/qmlcache/nhill_ui_FbPage_qml.cpp
+[111/288] Building CXX object common/CMakeFiles/nhill_common.dir/src/money.cpp.o
+[112/288] Linking CXX static library common/libnhill_common.a
+[113/288] Generating .rcc/qmlcache/nhill_ui_RememberMeSwitch_qml.cpp
+[114/288] Generating .rcc/qmlcache/nhill_ui_DataTable_qml.cpp
+[115/288] Generating .rcc/qmlcache/nhill_ui_SupportCenter_qml.cpp
+[116/288] Generating .rcc/qmlcache/nhill_ui_PasswordChangeRequiredDialog_qml.cpp
+[117/288] Generating .rcc/qmlcache/nhill_ui_PasswordRecoveryDialog_qml.cpp
+[118/288] Generating .rcc/qmlcache/nhill_ui_ServerAddressForm_qml.cpp
+[119/288] Generating .rcc/qmlcache/nhill_business_Nav_qml.cpp
+[120/288] Generating .rcc/qmlcache/nhill_business_Tour_qml.cpp
+[121/288] Generating .rcc/qmlcache/nhill_business_NotificationsButton_qml.cpp
+[122/288] Generating .rcc/qmlcache/nhill_business_GlobalSearch_qml.cpp
+[123/288] Generating .rcc/qmlcache/nhill_business_Shell_qml.cpp
+[124/288] Generating .rcc/qmlcache/nhill_business_Main_qml.cpp
+[125/288] Generating .rcc/qmlcache/nhill_business_dialogs/PartyDialog_qml.cpp
+[126/288] Generating .rcc/qmlcache/nhill_business_dialogs/PaymentDialog_qml.cpp
+[127/288] Generating .rcc/qmlcache/nhill_business_dialogs/ProductDialog_qml.cpp
+[128/288] Generating .rcc/qmlcache/nhill_business_onboarding/CreatePage_qml.cpp
+[129/288] Generating .rcc/qmlcache/nhill_business_onboarding/OnboardingFrame_qml.cpp
+[130/288] Generating .rcc/qmlcache/nhill_business_onboarding/WelcomePage_qml.cpp
+[131/288] Generating .rcc/qmlcache/nhill_business_onboarding/JoinPage_qml.cpp
+[132/288] Generating .rcc/qmlcache/nhill_business_pages/ActivityPage_qml.cpp
+[133/288] Generating .rcc/qmlcache/nhill_business_onboarding/LoginPage_qml.cpp
+[134/288] Generating .rcc/qmlcache/nhill_business_pages/DashboardPage_qml.cpp
+[135/288] Generating .rcc/qmlcache/nhill_business_pages/PartiesPage_qml.cpp
+[136/288] Generating .rcc/qmlcache/nhill_business_pages/PartyPage_qml.cpp
+[137/288] Generating .rcc/qmlcache/nhill_business_pages/PaymentsPage_qml.cpp
+[138/288] Generating .rcc/qmlcache/nhill_business_pages/DocumentEditorPage_qml.cpp
+[139/288] Generating .rcc/qmlcache/nhill_business_pages/ExpensesPage_qml.cpp
+[140/288] Generating .rcc/qmlcache/nhill_business_pages/PurchasesPage_qml.cpp
+[141/288] Generating .rcc/qmlcache/nhill_business_pages/DocumentPage_qml.cpp
+[142/288] Generating .rcc/qmlcache/nhill_business_pages/PurchaseEditorPage_qml.cpp
+[143/288] Generating .rcc/qmlcache/nhill_business_pages/ProductsPage_qml.cpp
+[144/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsCode_qml.cpp
+[145/288] Generating .rcc/qmlcache/nhill_business_pages/ReportsPage_qml.cpp
+[146/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsPage_qml.cpp
+[147/288] Generating .rcc/qmlcache/nhill_business_pages/SalesPage_qml.cpp
+[148/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsFinance_qml.cpp
+[149/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsAccount_qml.cpp
+[150/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsEstablishment_qml.cpp
+[151/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsSubscription_qml.cpp
+[152/288] Automatic MOC and UIC for target nhill_business_resources_1
+[153/288] Generating .rcc/qmlcache/nhill_business_qmlcache_loader.cpp
+[154/288] Automatic MOC and UIC for target nhill_business_resources_2
+[155/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsPos_qml.cpp
+[156/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/nhill_ui_autogen/mocs_compilation.cpp.o
+[157/288] Generating .rcc/qmlcache/nhill_business_pages/StockPage_qml.cpp
+[158/288] Generating .rcc/qmlcache/nhill_business_pages/SupportPage_qml.cpp
+[159/288] Generating .rcc/qmlcache/nhill_business_pages/SettingsTeam_qml.cpp
+[160/288] Automatic MOC and UIC for target nhill_client_core
+[161/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/nhill_ui_qmltyperegistrations.cpp.o
+[162/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_LogoMark_qml.cpp.o
+[163/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Icon_qml.cpp.o
+[164/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Theme_qml.cpp.o
+[165/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Labels_qml.cpp.o
+[166/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbButton_qml.cpp.o
+[167/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbTextField_qml.cpp.o
+[168/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbIconButton_qml.cpp.o
+[169/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbTextArea_qml.cpp.o
+[170/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbSwitch_qml.cpp.o
+[171/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbComboBox_qml.cpp.o
+[172/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Field_qml.cpp.o
+[173/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbCard_qml.cpp.o
+[174/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbChip_qml.cpp.o
+[175/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbConfirm_qml.cpp.o
+[176/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbDialog_qml.cpp.o
+[177/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Notifier_qml.cpp.o
+[178/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_SearchField_qml.cpp.o
+[179/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_EmptyState_qml.cpp.o
+[180/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_SectionTitle_qml.cpp.o
+[181/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_Banner_qml.cpp.o
+[182/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_KpiTile_qml.cpp.o
+[183/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_DateField_qml.cpp.o
+[184/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_MoneyField_qml.cpp.o
+[185/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_ConnectionBadge_qml.cpp.o
+[186/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_FbPage_qml.cpp.o
+[187/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_DataTable_qml.cpp.o
+[188/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_TabStrip_qml.cpp.o
+[189/288] Automatic MOC and UIC for target nhill_uiplugin
+[190/288] Running rcc for resource qmake_Nhill_Ui
+[191/288] Automatic MOC and UIC for target nhill_ui_qmlcache
+[192/288] Running rcc for resource nhill_ui_raw_qml_0
+[193/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/nhill_business_autogen/mocs_compilation.cpp.o
+[194/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_SupportCenter_qml.cpp.o
+[195/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_RememberMeSwitch_qml.cpp.o
+[196/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_PasswordRecoveryDialog_qml.cpp.o
+[197/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_ServerAddressForm_qml.cpp.o
+[198/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui.dir/.rcc/qmlcache/nhill_ui_PasswordChangeRequiredDialog_qml.cpp.o
+[199/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Nav_qml.cpp.o
+[200/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/nhill_business_qmltyperegistrations.cpp.o
+[201/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Main_qml.cpp.o
+[202/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_GlobalSearch_qml.cpp.o
+[203/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Tour_qml.cpp.o
+[204/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_NotificationsButton_qml.cpp.o
+[205/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_dialogs/PartyDialog_qml.cpp.o
+[206/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_dialogs/ProductDialog_qml.cpp.o
+[207/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_dialogs/PaymentDialog_qml.cpp.o
+[208/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_Shell_qml.cpp.o
+[209/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/CreatePage_qml.cpp.o
+[210/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/LoginPage_qml.cpp.o
+[211/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/OnboardingFrame_qml.cpp.o
+[212/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ActivityPage_qml.cpp.o
+[213/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/JoinPage_qml.cpp.o
+[214/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_onboarding/WelcomePage_qml.cpp.o
+[215/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ExpensesPage_qml.cpp.o
+[216/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/DocumentPage_qml.cpp.o
+[217/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/DashboardPage_qml.cpp.o
+[218/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/DocumentEditorPage_qml.cpp.o
+[219/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PartyPage_qml.cpp.o
+[220/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PaymentsPage_qml.cpp.o
+[221/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PartiesPage_qml.cpp.o
+[222/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PurchaseEditorPage_qml.cpp.o
+[223/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/PurchasesPage_qml.cpp.o
+[224/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ProductsPage_qml.cpp.o
+[225/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/ReportsPage_qml.cpp.o
+[226/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsAccount_qml.cpp.o
+[227/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SalesPage_qml.cpp.o
+[228/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsPage_qml.cpp.o
+[229/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsFinance_qml.cpp.o
+[230/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsCode_qml.cpp.o
+[231/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/StockPage_qml.cpp.o
+[232/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsEstablishment_qml.cpp.o
+[233/288] Running rcc for resource qmake_Nhill_Business
+[234/288] Automatic MOC and UIC for target nhill_business_qmlcache
+[235/288] Running rcc for resource nhill_business_raw_qml_0
+[236/288] Automatic MOC and UIC for target nhill_businessplugin
+[237/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SupportPage_qml.cpp.o
+[238/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsPos_qml.cpp.o
+[239/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsSubscription_qml.cpp.o
+[240/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business.dir/.rcc/qmlcache/nhill_business_pages/SettingsTeam_qml.cpp.o
+[241/288] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/formatter.cpp.o
+[242/288] Linking CXX static library client/qml/Nhill/Ui/libnhill_ui_arm64-v8a.a
+[243/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_1.dir/nhill_ui_resources_1_autogen/mocs_compilation.cpp.o
+[244/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_1.dir/.rcc/qrc_qmake_Nhill_Ui.cpp.o
+[245/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_2.dir/nhill_ui_resources_2_autogen/mocs_compilation.cpp.o
+[246/288] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/session.cpp.o
+[247/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin.dir/nhill_uiplugin_autogen/mocs_compilation.cpp.o
+[248/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_resources_2.dir/.rcc/qrc_nhill_ui_raw_qml_0.cpp.o
+[249/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_qmlcache.dir/nhill_ui_qmlcache_autogen/mocs_compilation.cpp.o
+[250/288] Building CXX object client/CMakeFiles/nhill_client_core.dir/nhill_client_core_autogen/mocs_compilation.cpp.o
+[251/288] Linking CXX static library client/qml/Nhill/Business/libnhill_business_arm64-v8a.a
+[252/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_1.dir/nhill_business_resources_1_autogen/mocs_compilation.cpp.o
+[253/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_1.dir/.rcc/qrc_qmake_Nhill_Business.cpp.o
+[254/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_2.dir/nhill_business_resources_2_autogen/mocs_compilation.cpp.o
+[255/288] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/saleoutbox.cpp.o
+[256/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin.dir/nhill_businessplugin_autogen/mocs_compilation.cpp.o
+[257/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_resources_2.dir/.rcc/qrc_nhill_business_raw_qml_0.cpp.o
+[258/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_qmlcache.dir/nhill_business_qmlcache_autogen/mocs_compilation.cpp.o
+[259/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin.dir/nhill_uiplugin_Nhill_UiPlugin.cpp.o
+[260/288] Automatic MOC and UIC for target nhill_client_core_resources_1
+[261/288] Automatic MOC and UIC for target nhill_client_core_resources_2
+[262/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin.dir/nhill_businessplugin_Nhill_BusinessPlugin.cpp.o
+[263/288] Running rcc for resource nhill_translations
+[264/288] Automatic MOC and UIC for target nhill_uiplugin_init
+[265/288] Automatic MOC and UIC for target nhill_businessplugin_init
+[266/288] Building CXX object client/CMakeFiles/nhill_client_core_resources_2.dir/nhill_client_core_resources_2_autogen/mocs_compilation.cpp.o
+[267/288] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/apiclient.cpp.o
+/home/runner/work/Nhill/Nhill/client/src/core/apiclient.cpp:155:10: warning: misleading indentation; statement is not part of the previous 'else' [-Wmisleading-indentation]
+    emit connectionStateChanged();
+         ^
+/home/runner/work/Nhill/Nhill/client/src/core/apiclient.cpp:154:5: note: previous statement is here
+    else m_probe.stop();
+    ^
+1 warning generated.
+[268/288] Running rcc for resource nhill_assets
+[269/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin_init.dir/nhill_uiplugin_init_autogen/mocs_compilation.cpp.o
+[270/288] Building CXX object client/CMakeFiles/nhill_client_core_resources_1.dir/nhill_client_core_resources_1_autogen/mocs_compilation.cpp.o
+[271/288] Building CXX object client/CMakeFiles/nhill_client_core_resources_2.dir/.rcc/qrc_nhill_translations.cpp.o
+[272/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin_init.dir/nhill_businessplugin_init_autogen/mocs_compilation.cpp.o
+[273/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_ui_qmlcache.dir/.rcc/qmlcache/nhill_ui_qmlcache_loader.cpp.o
+[274/288] Linking CXX static library client/qml/Nhill/Ui/libnhill_uiplugin_arm64-v8a.a
+[275/288] Building CXX object client/qml/Nhill/Ui/CMakeFiles/nhill_uiplugin_init.dir/nhill_uiplugin_init.cpp.o
+[276/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_business_qmlcache.dir/.rcc/qmlcache/nhill_business_qmlcache_loader.cpp.o
+[277/288] Linking CXX static library client/qml/Nhill/Business/libnhill_businessplugin_arm64-v8a.a
+[278/288] Building CXX object client/qml/Nhill/Business/CMakeFiles/nhill_businessplugin_init.dir/nhill_businessplugin_init.cpp.o
+[279/288] Building CXX object client/CMakeFiles/nhill_client_core.dir/src/core/appcontext.cpp.o
+[280/288] Linking CXX static library client/libnhill_client_core_arm64-v8a.a
+[281/288] Automatic MOC and UIC for target nhill-business
+[282/288] Building CXX object client/CMakeFiles/nhill-business.dir/nhill-business_autogen/mocs_compilation.cpp.o
+[283/288] Building CXX object client/CMakeFiles/nhill_client_core_resources_1.dir/.rcc/qrc_nhill_assets.cpp.o
+[284/288] Building CXX object client/CMakeFiles/nhill-business.dir/src/business/main.cpp.o
+[285/288] Linking CXX shared module client/libnhill-business_arm64-v8a.so
+[286/288] Copying nhill-business binary to apk folder
+[287/288] Creating APK for nhill-business
+Generating Android Package
+  Input file: /home/runner/work/Nhill/Nhill/build/android/client/android-nhill-business-deployment-settings.json
+  Output directory: /home/runner/work/Nhill/Nhill/build/android/client/android-build/
+  Application binary: nhill-business
+  Android build platform: android-34-ext12
+  Install to device: No
+Warning: QML import could not be resolved in any of the import paths: QtQuick.Controls.Windows
+Warning: QML import could not be resolved in any of the import paths: QtQuick.Controls.macOS
+Warning: QML import could not be resolved in any of the import paths: QtQuick.Controls.iOS
+Warning: QML import could not be resolved in any of the import paths: Nhill.Core
+Warning: QML import could not be resolved in any of the import paths: Nhill.Ui
+Warning: QML import could not be resolved in any of the import paths: Nhill.Console
+Warning: QML import could not be resolved in any of the import paths: Nhill.Business
+Warning: QML import could not be resolved in any of the import paths: Nhill.Pos
+Downloading https://services.gradle.org/distributions/gradle-8.0-bin.zip
+...........10%............20%............30%............40%............50%............60%...........70%............80%............90%............100%
+
+Welcome to Gradle 8.0!
+
+For more details see https://docs.gradle.org/8.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+WARNING:We recommend using a newer Android Gradle plugin to use compileSdk = 34
+
+This Android Gradle plugin (7.4.1) was tested up to compileSdk = 33
+
+This warning can be suppressed by adding
+    android.suppressUnsupportedCompileSdk=34
+to this project's gradle.properties
+
+The build will continue, but you are strongly encouraged to update your project to
+use a newer Android Gradle Plugin that has been tested with compileSdk = 34
+> Task :preBuild UP-TO-DATE
+> Task :preReleaseBuild UP-TO-DATE
+> Task :compileReleaseAidl NO-SOURCE
+
+> Task :compileReleaseRenderscript
+The RenderScript APIs are deprecated. They will be removed in Android Gradle plugin 9.0. See the following link for a guide to migrate from RenderScript: https://developer.android.com/guide/topics/renderscript/migrate
+
+> Task :generateReleaseBuildConfig
+> Task :javaPreCompileRelease
+> Task :generateReleaseResValues
+> Task :checkReleaseAarMetadata
+> Task :mapReleaseSourceSetPaths
+> Task :generateReleaseResources
+> Task :createReleaseCompatibleScreenManifests
+> Task :extractDeepLinksRelease
+> Task :mergeReleaseResources
+
+> Task :processReleaseMainManifest
+package="cd.nhill.business" found in source AndroidManifest.xml: /home/runner/work/Nhill/Nhill/build/android/client/android-build/AndroidManifest.xml.
+Setting the namespace via a source AndroidManifest.xml's package attribute is deprecated.
+Please instead set the namespace (or testNamespace) in the module's build.gradle file, as described here: https://developer.android.com/studio/build/configure-app-module#set-namespace
+This migration can be done automatically using the AGP Upgrade Assistant, please refer to https://developer.android.com/studio/build/agp-upgrade-assistant for more information.
+
+> Task :processReleaseManifest
+> Task :extractProguardFiles
+> Task :mergeReleaseJniLibFolders
+> Task :checkReleaseDuplicateClasses
+> Task :mergeReleaseNativeLibs
+> Task :processReleaseManifestForPackage
+> Task :stripReleaseDebugSymbols
+> Task :mergeReleaseArtProfile
+> Task :mergeReleaseShaders
+> Task :compileReleaseShaders NO-SOURCE
+> Task :generateReleaseAssets UP-TO-DATE
+> Task :mergeReleaseAssets
+> Task :extractReleaseNativeSymbolTables
+> Task :compressReleaseAssets
+> Task :processReleaseJavaRes NO-SOURCE
+> Task :desugarReleaseFileDependencies
+> Task :processReleaseResources
+> Task :mergeReleaseJavaResource
+> Task :mergeReleaseNativeDebugMetadata
+> Task :mergeExtDexRelease
+
+> Task :compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :dexBuilderRelease
+> Task :collectReleaseDependencies
+> Task :sdkReleaseDependencyData
+> Task :writeReleaseAppMetadata
+> Task :writeReleaseSigningConfigVersions
+> Task :optimizeReleaseResources
+> Task :mergeDexRelease
+> Task :compileReleaseArtProfile
+> Task :packageRelease
+> Task :createReleaseApkListingFileRedirect
+> Task :lintVitalAnalyzeRelease
+> Task :lintVitalReportRelease
+> Task :lintVitalRelease
+> Task :assembleRelease
+
+BUILD SUCCESSFUL in 47s
+41 actionable tasks: 41 executed
+Android package built successfully in 48.403 ms.
+  -- File: /home/runner/work/Nhill/Nhill/build/android/client/android-build//build/outputs/apk/release/android-build-release-unsigned.apk
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+	for: CN=Android Debug, O=Android, C=US
+[Storing /home/runner/.android/debug.keystore]
+attention : APK signé avec la clé de DÉBOGAGE (installable, non publiable)
+APK : QtKeychain (Keystore Android) présent
+APK : /home/runner/work/Nhill/Nhill/dist/android/nhill-business-3.2.0-arm64-v8a.apk  (installation : adb install -r "/home/runner/work/Nhill/Nhill/dist/android/nhill-business-3.2.0-arm64-v8a.apk")
+[14:15:52] ==> Vérification
+[14:15:52]   ok dist/android/nhill-business-3.2.0-arm64-v8a.apk (17318992 octets)
+[14:15:52]   ok sommes de contrôle : /home/runner/work/Nhill/Nhill/dist/android/SHA256SUMS
